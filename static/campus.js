@@ -36,6 +36,31 @@ P.syllabus = async (main) => {
   draw();
 };
 
+// ---------- my subjects: exam dates, and each subject to study on its own ----------
+const subjectCard = (s) => h("a", { class: "card oldcard", href: "#/subject/" + s.key, style: lineStyle(s.key) }, h("i", { class: "st" }), h("div", { class: "tight" }, h("b", {}, s.name),
+  h("span", { class: "small num" }, s.date ? `${day(s.date)}, ${daysLeft(s.date)}` : "No exam date yet"), h("span", { class: "soft small num" }, `${s.done} of ${plural(s.units, "unit")} done${s.back ? ", back paper" : ""}`)));
+P.subjects = async (main) => {
+  const d = await api("subjects"), dates = {}, list = h("div", { class: "grid2" }), box = h("div"), note = h("p", { class: "small", role: "status" });
+  const btn = h("button", { class: "btn main", onclick: async () => { btn.disabled = true; try { draw(await api("subjects", { dates })); note.textContent = "Saved. Your roadmap and daily plan follow these dates now."; } catch (e) { toast(e.message); } btn.disabled = false; } }, "Save dates");
+  const draw = (x) => { list.replaceChildren(...x.subjects.map(subjectCard)); for (const s of x.subjects) dates[s.key] = s.date; box.replaceChildren(examRows(x.subjects, (k, v) => { dates[k] = v; note.textContent = "Not saved yet"; })); };
+  if (!d.subjects.length) return main.replaceChildren(head("My subjects"), h("p", { class: "note" }, "No subject chosen yet. ", h("a", { href: "#/setup/papers" }, "Choose your subjects")));
+  draw(d);
+  const missing = d.subjects.some((x) => x.in_plan && !x.asked);       // then the dates come first
+  const cards = h("section", { class: "stack" }, list, h("div", {}, h("a", { class: "btn small", href: "#/setup/papers" }, "Change subjects and backs")));
+  const dateBox = h("section", { class: "card stack" }, h("h2", {}, "Exam dates"), h("p", { class: "soft" }, d.goal === "semester" ? "Leave a date empty if AKTU has not announced it." : "Your goal is not the semester exam now, so the roadmap does not use these dates."), box, h("div", { class: "row" }, btn, note), h("a", { href: "#/circulars" }, "Look for the date sheet in AKTU circulars"));
+  main.replaceChildren(head("My subjects", "Open any subject and study it, or set its exam date. The nearest exam comes first."), h("div", { class: "cols", style: "grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))" }, missing ? [dateBox, cards] : [cards, dateBox]));
+};
+P.subject = async (main, key) => {
+  const d = await api("subject/" + key), m = d.mine, n = d.units.find((u) => u.id === d.next), first = n || d.units[0];
+  const unit = (u) => h("li", { class: "unit" }, h("div", { class: "tight" }, h("h3", {}, `Unit ${u.n}: ${u.title}`), h("p", { class: "soft" }, u.keywords.slice(0, 8).join(", ") + "."), h("span", { class: "small soft num" }, `About ${u.hours} h. ${u.done ? "Completed." : `Your level ${pct(u.mastery)}.`}`)),
+    h("div", { class: "row", style: "gap:8px" }, h("a", { class: "btn small main", href: "#/topic/" + u.id, "aria-label": "Study " + u.title }, u.done ? "Revise" : "Study"), h("a", { class: "btn small", href: "#/check/" + u.id, "aria-label": "Quiz on " + u.title }, "Quiz"), u.videos ? h("a", { class: "btn small", href: "#/library/" + u.id, "aria-label": "Lectures on " + u.title }, plural(u.videos, "lecture")) : ""));
+  main.replaceChildren(h("div", { style: lineStyle(key) }, h("section", { class: "now", style: "margin-bottom:24px" }, h("div", { class: "row" }, h("span", { class: "tag" }, d.code), m && m.back && h("span", { class: "tag" }, "Back paper"), m && h("span", { class: "tag" }, m.date ? `Exam ${day(m.date)}, ${daysLeft(m.date)}` : "No exam date yet")),
+      h("h1", { tabindex: -1 }, d.name), h("p", {}, n ? `Start with unit ${n.n}: ${n.title}.` : "You know every unit. Revise, or practise the old papers."), h("div", { class: "row" }, h("a", { class: "btn sun", href: "#/topic/" + first.id }, n ? "Start learning" : "Revise unit 1"), timerButton(first.id, true), m && h("a", { class: "btn ghost", href: "#/subjects" }, m.date ? "Change exam date" : "Add exam date"))),
+    h("div", { class: "cols" }, h("div", { class: "stack lg" }, h("section", { class: "card field" }, h("h2", {}, "All units"), h("ol", { class: "units" }, d.units.map(unit))), h("section", {}, h("div", { class: "title-row" }, h("h2", {}, `Videos and notes for unit ${first.n}`), h("a", { href: "#/topic/" + first.id }, "See all")), resourceList(d.resources, first.id))),
+      h("div", { class: "stack" }, h("section", { class: "card field stack" }, h("h2", {}, "Most important questions"), d.top.length ? [d.old && h("p", { class: "soft small" }, `From the old subject ${d.old}. Match it with your syllabus.`), h("ul", { class: "qs" }, d.top.map((r) => h("li", {}, h("b", {}, r.title), h("span", { class: "soft small num" }, `Unit ${r.unit}, in ${r.papers} of ${plural(d.papers, "paper")}`), r.ask.map((q) => h("span", { class: "small" }, q))))), h("a", { href: "#/papers/" + key }, "All important questions and papers")] : h("p", { class: "soft" }, "I found no real old paper of this subject yet.")),
+        h("section", { class: "card field stack" }, h("h2", {}, "Syllabus"), h("div", {}, ext(d.pdf, "Official AKTU syllabus (PDF)", "btn small")), h("a", { href: "#/subjects" }, "All my subjects"))))));
+};
+
 // ---------- old papers and what matters most in them ----------
 const LEVEL = { must: ["Do first", "bad"], next: ["Do next", "warn"], later: ["If time is left", ""] };
 P.papers = async (main, key) => key ? onePaper(main, key) : paperList(main);

@@ -432,6 +432,54 @@ class Web(unittest.TestCase):
         lv = {t["id"]: t["mastery"] for g in self.call(c, "dashboard")["gaps"] for t in g["topics"]}
         self.assertLess(lv["DBMS.2"], 0.3)                            # a routine change does not reset what the AI learned
 
+    def test_exam_date_of_each_subject(self):
+        on = lambda n: (TODAY + dt.timedelta(days=n)).isoformat()
+        c = self.make(who={"papers": ["DBMS", "WT", "DAA"], "backlogs": ["M1"]}, exam_date=on(90))
+        d = self.call(c, "dashboard")
+        self.assertEqual([(s["key"], s["asked"], s["date"]) for s in d["subjects"]], [("DBMS", False, ""), ("WT", False, ""), ("DAA", False, ""), ("M1", False, "")])
+        self.assertEqual((d["plan"]["exams"], d["plan"]["days_left"]), ([], 90))                  # the older single date still works
+        r = self.call(c, "subjects", {"dates": {"DAA": on(10), "WT": on(20), "DBMS": "", "M1": on(5), "OS": on(4), "x": 1}})
+        self.assertEqual([(s["key"], s["days"], s["asked"], s["back"]) for s in r["subjects"]], [("M1", 5, True, True), ("DAA", 10, True, False), ("WT", 20, True, False), ("DBMS", None, True, False)])
+        d = self.call(c, "dashboard")
+        self.assertEqual([x["key"] for x in d["plan"]["exams"]], ["DAA", "WT"])                      # M1 is not in this goal
+        self.assertTrue(d["next"]["topic"].startswith("DAA.") or d["next"]["kind"] == "foundation")
+        self.call(c, "subjects", {"dates": {"WT": on(3)}})                                         # a changed date changes the plan
+        goal = [i for i in self.call(c, "roadmap")["plan"]["items"] if i["kind"] == "goal"]
+        self.assertEqual((goal[0]["topic"][:3], goal[0]["exam"]), ("WT.", on(3)))
+        for bad in (on(-1), "soon", 5, on(4000)):
+            self.call(c, "subjects", {"dates": {"WT": bad}}, ok=400)
+        me = self.call(c, "me")["profile"]
+        self.assertEqual(me["exam_dates"]["WT"], on(3))
+        self.call(c, "goal", {**me, "hours": 3})                                                  # other settings keep the dates
+        self.assertEqual(self.call(c, "me")["profile"]["exam_dates"], me["exam_dates"])
+        self.call(c, "subjects", day=TODAY + dt.timedelta(days=1))
+        with A.app.app_context():
+            db.run("UPDATE profiles SET exam_dates=? WHERE user_id=?", A.json.dumps({"WT": on(-2), "DAA": on(9)}), c.uid)
+            db.get().commit()
+        d = self.call(c, "dashboard")
+        self.assertEqual((d["subjects"][-1]["key"], d["plan"]["over"]), ("WT", False))
+        self.assertNotIn("WT.", [i["topic"][:3] for i in self.call(c, "roadmap")["plan"]["items"] if i["kind"] == "goal"])
+        self.call(c, "subjects", {"dates": {"WT": on(-2), "DAA": on(8)}})                          # a passed date may stay
+        with A.app.app_context():
+            db.run("UPDATE profiles SET exam_dates=? WHERE user_id=?", A.json.dumps({k: on(-1) for k in ("WT", "DAA", "DBMS")}), c.uid)
+            db.get().commit()
+        d = self.call(c, "dashboard")
+        self.assertEqual((d["next"], d["plan"]["over"]), (None, True))
+        self.call(c, "roadmap")
+        self.call(c, "mentor", {"text": "Exam tak ho jayega?"})
+
+    def test_study_one_subject(self):
+        c = self.make(goal="gate", who={"papers": ["DBMS"], "backlogs": ["M1"]})
+        self.assertEqual({s["key"] for s in self.call(c, "subjects")["subjects"]}, {"DBMS", "M1"})
+        d = self.call(c, "subject/DBMS")
+        self.assertEqual([u["n"] for u in d["units"]], list(range(1, len(d["units"]) + 1)))
+        self.assertTrue(d["next"] and d["resources"] and d["top"] and d["mine"])
+        self.assertIsNone(self.call(c, "subject/OS")["mine"])                                      # any subject can be opened
+        self.call(c, "subject/NOPE", ok=404)
+        for k, s in SUBJECTS.items():
+            if s["sems"]:
+                self.call(c, "subject/" + k)
+
     def test_rest_days_keep_the_streak(self):
         off = (TODAY - dt.timedelta(days=2)).weekday()
         c = self.make(study_days=[d for d in range(7) if d != off])
@@ -679,6 +727,28 @@ class Engine(unittest.TestCase):
             for d in (1, 2, 3):
                 self.assertGreater(knowledge.posterior(p, True, d), p)
                 self.assertLess(knowledge.posterior(p, False, d), p)
+
+    def test_nearest_exam_comes_first(self):
+        w, state = goal_weights(goal_groups("semester", 5, ["DBMS", "WT", "DAA"])), {t: 0.1 for t in TOPICS}
+        on = lambda n: TODAY + dt.timedelta(days=n)
+        exams = {"DBMS": on(60), "WT": on(20), "DAA": on(40)}
+        plan = planner.build(state, w, [], 3, TODAY, None, exams=exams)
+        must = [i for i in plan["items"] if not i["optional"]]
+        goal = [i for i in must if i["kind"] == "goal"]
+        seen = list(dict.fromkeys(i["topic"].split(".")[0] for i in goal))
+        self.assertEqual(seen, ["WT", "DAA", "DBMS"])
+        for k, i in enumerate(must):
+            for p in TOPICS[i["topic"]]["prereqs"]:
+                self.assertIn(p, [x["topic"] for x in must[:k]])
+        for i in goal:
+            self.assertLess(i["end"], exams[i["topic"].split(".")[0]].isoformat())
+        tight = planner.build(state, w, [], 1, TODAY, on(30), exams={"WT": on(3), "DAA": on(12)})        # DBMS uses the common date
+        must = [i for i in tight["items"] if not i["optional"]]
+        self.assertGreater(tight["skipped"], 0)
+        self.assertEqual({i["topic"].split(".")[0] for i in must if i["kind"] == "goal"}, {"WT", "DAA", "DBMS"})
+        for i in must:
+            if i["exam"]:
+                self.assertLess(i["end"], i["exam"])
 
     def test_plan_respects_prerequisites(self):
         w = goal_weights(goal_groups("gate"))

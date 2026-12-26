@@ -1,5 +1,5 @@
 "use strict";
-const NAV = [["", "Home", "today"], ["roadmap", "Roadmap", "roadmap"], ["videos", "Videos", "videos"], ["syllabus", "Syllabus", "syllabus"], ["papers", "Old papers", "papers"], ["mentor", "AI mentor", "mentor"], ["study", "Study log", "study"], ["friends", "Classmates", "friends"], ["chat", "Chat", "chat"], ["circulars", "AKTU circulars", "bellpin"], ["insights", "AI insights", "insights"], ["help", "Help", "help"], ["profile", "Profile", "profile"]];
+const NAV = [["", "Home", "today"], ["roadmap", "Roadmap", "roadmap"], ["subjects", "My subjects", "book"], ["videos", "Videos", "videos"], ["syllabus", "Syllabus", "syllabus"], ["papers", "Old papers", "papers"], ["mentor", "AI mentor", "mentor"], ["study", "Study log", "study"], ["friends", "Classmates", "friends"], ["chat", "Chat", "chat"], ["circulars", "AKTU circulars", "bellpin"], ["insights", "AI insights", "insights"], ["help", "Help", "help"], ["profile", "Profile", "profile"]];
 const ADMIN_NAV = [["admin", "Overview", "insights"], ["admin/students", "Students", "friends"], ["admin/help", "Help requests", "help"], ["admin/account", "Account", "profile"]];
 const isAdmin = () => S.me.user.role === "admin";
 
@@ -8,7 +8,7 @@ async function logout() { await api("logout", {}); S.me = null; location.hash = 
 
 function shell() {
   const nav = isAdmin() ? ADMIN_NAV : NAV, link = ([r, t, i]) => h("a", { href: "#/" + r, "data-r": r }, icon(i), t);
-  const small = isAdmin() ? ADMIN_NAV : [NAV[0], NAV[1], NAV[2], ["mentor", "Mentor", "mentor"], ["more", "More", "more"]];
+  const small = isAdmin() ? ADMIN_NAV : [NAV[0], NAV[1], ["videos", "Videos", "videos"], ["mentor", "Mentor", "mentor"], ["more", "More", "more"]];
   document.getElementById("app").replaceChildren(h("div", { class: "shell" },
     h("aside", { class: "side" }, h("a", { class: "brand", href: "#/" }, buddy(), h("span", {}, "Intelligent Recommendation System for ", h("span", { style: "white-space:nowrap" }, "E-Learning"), " Platforms")), h("nav", { class: "nav", "aria-label": "Main" }, nav.map(link))),
     h("div", {}, h("header", { class: "top" }, h("a", { class: "brand", href: "#/" }, buddy(), h("span", {}, "E-Learning Recommender")),

@@ -4,7 +4,7 @@ const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const SLOTS = { morning: ["Morning", "5 am to 11 am", "sun"], afternoon: ["Afternoon", "12 pm to 4 pm", "bolt"], evening: ["Evening", "5 pm to 8 pm", "book"], night: ["Night", "9 pm to midnight", "moon"] };
 const LEVELS = ["New to me", "Basics", "Comfortable", "Strong"], SKILL_LEVELS = ["", "Basic", "Good", "Strong"];
 const AIMS = { pass: ["Just clear it", "Covers more units, stops at the basics"], good: ["Score well", "A solid level in every unit"], top: ["Be a topper", "Goes deeper before moving on"] };
-const SECTIONS = { me: ["name", "college", "class"], papers: ["class", "papers", "backs", "pick", "levels"], skills: ["marks", "skills", "aim"], goal: ["goal", "pick", "levels", "exam"], routine: ["routine", "tools", "style", "habits"], privacy: ["privacy"] };
+const SECTIONS = { me: ["name", "college", "class"], papers: ["class", "papers", "backs", "pick", "levels", "exam"], skills: ["marks", "skills", "aim"], goal: ["goal", "pick", "levels", "exam"], routine: ["routine", "tools", "style", "habits"], privacy: ["privacy"] };
 const WHOLE = ["name", "college", "class", "papers", "backs", "marks", "skills", "aim", "routine", "tools", "style", "habits", "goal", "pick", "levels", "exam", "privacy", "ready"];
 const LISTS = ["subjects", "papers", "interests", "backlogs", "hard", "career", "difficulty", "best_time", "format"];
 // AKTU renamed the first-year papers for students who joined in 2026: old paper -> new paper
@@ -186,14 +186,33 @@ function setupSteps(o, d, changed) {
         return [h("div", { class: "card field stack" }, h("h3", {}, "Or just tell me in Hindi, Hinglish or English"), about, h("div", { class: "row" }, h("button", { type: "button", class: "btn small", onclick: () => load(true).catch((e) => toast(e.message)) }, "Read my text"), out)), rows];
       }, ok: () => "", say: () => d.hard.length ? `${plural(d.hard.length, "hard topic")} will get more time.` : "Anything left blank counts as new to you." },
 
-    exam: { title: () => d.goal === "skill" ? "By when do you want to finish?" : "When is your exam?", hint: "I fit the plan to your real days and keep time for revision.",
+    exam: { title: () => d.goal === "skill" ? "By when do you want to finish?" : d.goal === "semester" ? "When is each exam?" : "When is your exam?",
+      hint: () => d.goal === "semester" ? "The nearest exam comes first in your plan. Leave a date empty if AKTU has not announced it, and add it later from My subjects." : "I fit the plan to your real days and keep time for revision.",
+      skip: () => d.section === "papers" && d.goal !== "semester",
       draw: () => {
+        const far = (block("How far do you want to go?", one("target", Object.entries(AIMS).map(([k, v]) => [k, ...v]))));
+        if (d.goal === "semester") {
+          for (const k of d.subjects) d.exam_dates[k] ||= "";
+          const order = h("div", { "aria-live": "polite" }), rough = h("div", { class: "stack" }), other = h("input", { type: "date", min: localDate(), value: d.exam_date, oninput: (e) => { d.exam_date = e.target.value; changed(); } });
+          rough.append(block("For subjects without a date", field("Exams start around (optional)", other), "Only a rough guess, so the plan knows how much time there is."));
+          const paint = () => {
+            const known = d.subjects.filter((k) => d.exam_dates[k] >= localDate()).sort((a, b) => d.exam_dates[a] < d.exam_dates[b] ? -1 : 1);
+            rough.hidden = d.subjects.every((k) => d.exam_dates[k]);
+            order.replaceChildren(known.length ? h("div", { class: "note stack", style: "gap:6px" }, h("b", {}, "Your exams in order"), h("ol", { style: "padding-left:22px" }, known.map((k) => h("li", {}, `${subjectName(k)}, ${day(d.exam_dates[k])}: ${daysLeft(d.exam_dates[k])}`)))) : "");
+          };
+          paint();
+          return [examRows(d.subjects.map((k) => ({ key: k, name: paper(k).name, code: paper(k).code, back: d.backlogs.includes(k), date: d.exam_dates[k] })), (k, v) => { d.exam_dates[k] = v; paint(); changed(); }), order, rough, far];
+        }
         const date = h("input", { type: "date", min: inDays(1), value: d.exam_date, oninput: (e) => { d.exam_date = e.target.value; quick.replaceChildren(pills()); info(); changed(); } }), quick = h("div"), note = h("p", { class: "note", "aria-live": "polite" });
         const pills = () => choices("chips", [[14, "2 weeks"], [30, "1 month"], [60, "2 months"], [90, "3 months"], [180, "6 months"], [0, "Not decided"]], (n) => n ? d.exam_date === inDays(n) : !d.exam_date, (n) => { d.exam_date = date.value = n ? inDays(n) : ""; info(); changed(); });
         const info = () => { const n = d.exam_date ? studyDaysUntil(d.exam_date, d.study_days) : 0; note.textContent = n ? `${plural(n, "study day")} left. At ${d.hours} h a day that is about ${Math.round(n * d.hours)} hours.` : "No date yet. I will order the topics and you can add a date later."; };
         quick.append(pills()); info();
-        return [quick, field("Or pick the exact date", date), note, d.goal !== "skill" && block("How far do you want to go?", one("target", Object.entries(AIMS).map(([k, v]) => [k, ...v])))];
-      }, ok: () => d.exam_date && d.exam_date <= localDate() ? "The date must be in the future" : "" },
+        return [quick, field("Or pick the exact date", date), note, d.goal !== "skill" && far];
+      }, ok: () => {
+        const saved = S.me.profile.exam_dates || {}, past = d.goal === "semester" && d.subjects.find((k) => d.exam_dates[k] && d.exam_dates[k] < localDate() && d.exam_dates[k] !== saved[k]);
+        if (past) return `The exam date of ${subjectName(past)} has already passed`;
+        return d.exam_date && d.exam_date <= localDate() && (d.goal !== "semester" || d.exam_date !== S.me.profile.exam_date) ? "The date must be in the future" : "";
+      }, say: () => { const n = d.goal === "semester" ? d.subjects.filter((k) => !d.exam_dates[k]).length : 0; return n ? `${plural(n, "subject")} without a date.` : ""; } },
 
     routine: { title: "When do you study?", hint: "Pick what you can really keep. Your streak depends on it.",
       draw: () => {
@@ -228,8 +247,10 @@ function setupSteps(o, d, changed) {
       draw: () => {
         const names = d.goal === "gate" ? "GATE CS" : d.goal === "skill" ? o.tracks.find((t) => t.id === d.track).name : d.subjects.map(subjectName).join(", ");
         const hard = (d.groups || []).filter((g) => d.hard.includes(g.id)).map((g) => g.name), strong = Object.entries(d.skills).filter(([, v]) => v > 1).map(([k]) => o.skills.find((s) => s.id === k).name);
+        const dated = d.subjects.filter((k) => d.exam_dates[k] >= localDate()).sort((a, b) => d.exam_dates[a] < d.exam_dates[b] ? -1 : 1);
         const track = d.interests.length && o.tracks.find((t) => t.id === d.interests[0]).name, off = DAYS.filter((_, i) => !d.study_days.includes(i));
-        const rows = [["papers", `${d.branch}, semester ${d.semester}`, d.papers.map(subjectName).join(", ") || "No subjects chosen."], ["goal", names, d.exam_date ? `Finish by ${day(d.exam_date)}. ${plural(studyDaysUntil(d.exam_date, d.study_days), "study day")} left.` : "No date yet, so only the order matters."],
+        const rows = [["papers", `${d.branch}, semester ${d.semester}`, d.papers.map(subjectName).join(", ") || "No subjects chosen."], ["goal", names, d.goal === "semester" ? "" : d.exam_date ? `Finish by ${day(d.exam_date)}. ${plural(studyDaysUntil(d.exam_date, d.study_days), "study day")} left.` : "No date yet, so only the order matters."],
+          d.goal === "semester" && ["exam", dated.length ? `First exam: ${subjectName(dated[0])}, ${day(d.exam_dates[dated[0]])}` : d.exam_date ? `Exams start around ${day(d.exam_date)}` : "No exam date yet", dated.length ? `${dated.length} of ${plural(d.subjects.length, "subject")} with a date. The nearest exam comes first.` : "Add the dates when AKTU announces them. Your plan follows them."],
           ["routine", `${d.hours} h a day, ${d.study_days.length} days a week`, `In ${d.session}-minute sittings, best in the ${d.best_time.join(" and ")}.${off.length ? ` ${off.join(", ")} off.` : ""}`],
           ["levels", hard.length ? `More time for ${hard.join(", ")}` : "Equal time for every topic", strong.length ? `Less time where you are already good: ${strong.join(", ")}.` : "The quiz will find what you already know."],
           d.backlogs.length && ["backs", `Backs: ${d.backlogs.map(subjectName).join(", ")}`, "Marked as weak, so they get more time."],
@@ -240,6 +261,16 @@ function setupSteps(o, d, changed) {
   };
 }
 let steps;
+const daysTo = (date) => Math.round((new Date(date + "T12:00") - new Date(localDate() + "T12:00")) / 864e5);
+const daysLeft = (date) => { const n = daysTo(date); return n < 0 ? "exam over" : n === 0 ? "exam today" : n === 1 ? "exam tomorrow" : `${n} days left`; };
+// one row and one date for each subject
+function examRows(rows, set) {
+  return h("div", { class: "exams" }, rows.map((r) => {
+    const left = h("span", { class: "small num" }), tell = (v) => { left.textContent = v ? daysLeft(v) : "Not announced yet"; }; tell(r.date);
+    return h("div", { class: "exam", style: lineStyle(r.key) }, h("i"), h("div", { class: "tight" }, h("b", {}, r.name), h("span", { class: "soft small" }, r.code, r.back ? ", back paper" : "")),
+      h("div", { class: "tight" }, h("input", { type: "date", min: localDate(), value: r.date || "", "aria-label": "Exam date of " + r.name, oninput: (e) => { tell(e.target.value); set(r.key, e.target.value); } }), left));
+  }));
+}
 
 async function setupPage(app, section) {
   const o = await opts(), p = S.me.profile, fresh = !p.goal, key = "setup3-" + S.me.user.key;
@@ -247,7 +278,7 @@ async function setupPage(app, section) {
   const d = { name: S.me.user.name, phone: "", city: "", gender: "", college: "", living: "", section: "", roll: "", grad_year: "", cgpa: "", track: "", goal: "", exam_date: "", target: "good", show_to: "college", extra: {},
     ...Object.fromEntries(Object.entries(p).filter(([, v]) => v !== null)), branch: p.branch || o.branches[0], skills: { ...(p.skills || {}) }, ratings: { ...(p.ratings || {}) }, study_days: p.study_days && p.study_days.length ? [...p.study_days] : [0, 1, 2, 3, 4, 5, 6],
     share: fresh || !!p.share, chat: !!p.chat, notify_class: !!p.notify_class, notify_videos: !!p.notify_videos, notify_aktu: !!p.notify_aktu };
-  d.extra = { ...(p.extra || {}) };
+  d.extra = { ...(p.extra || {}) }; d.exam_dates = { ...(p.exam_dates || {}) };
   for (const k of LISTS) d[k] = [...(p[k] || [])];
   if (d.papers.length) { d.papersFor = [d.branch, d.semester, firstYear(d)].join("|"); if (p.goal === "semester") d.pickedFor = [...d.papers, "|", ...d.backlogs.filter((k) => !d.papers.includes(k))].join(); }
   if (!whole && !d.roll && !list.includes("class")) list.unshift("class");          // roll number and subjects are needed since the last update

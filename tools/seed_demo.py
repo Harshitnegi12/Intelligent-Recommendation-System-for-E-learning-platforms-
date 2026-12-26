@@ -49,7 +49,8 @@ def main():
         groups = A.goal_groups(goal, sem, subs, "dsa" if sem == 3 else "aiml")
         call(c, "goal", {"goal": goal, "subjects": subs, "track": "dsa" if sem == 3 else "aiml", "hours": 2, "language": "hi", "best_time": ["evening", "night"], "session": 45, "target": "good",
                          "study_days": list(range(7)), "difficulty": ["time", "exam"], "hard": ["DBMS"],
-                         "exam_date": (dt.date.today() + dt.timedelta(days=40)).isoformat(), "ratings": {g["id"]: rng.choice([0, 1, 1, 2]) for g in groups}})
+                         "exam_date": (dt.date.today() + dt.timedelta(days=40)).isoformat(),
+                         "exam_dates": {k: (dt.date.today() + dt.timedelta(days=30 + 4 * i)).isoformat() for i, k in enumerate(subs)}, "ratings": {g["id"]: rng.choice([0, 1, 1, 2]) for g in groups}})
         with A.app.app_context():      # past study days; today is left for the live demo
             for back in range(streak, 0, -1):
                 d = (dt.date.today() - dt.timedelta(days=back)).isoformat()

@@ -137,7 +137,10 @@ def answer(message, ctx, weights):
             out["text"] = say("Roadmap poora ho chuka hai.", "Your roadmap is already complete.")
         else:
             text = say(f"{plan['pace']:g} ghante roz ke hisaab se roadmap {_date(plan['finish'])} tak poora hoga.", f"At {plan['pace']:g} hours a day you finish on {_date(plan['finish'])}.")
-            if plan["days_left"] and plan["days_left"] > 0:
+            if plan.get("exams"):
+                x = plan["exams"][0]
+                text += say(f" Sabse pehla exam {x['name']} ka hai, {_date(x['date'])} ko.", f" Your next exam is {x['name']} on {_date(x['date'])}.")
+            elif plan["days_left"] and plan["days_left"] > 0:
                 text += say(f" Exam mein {plan['days_left']} din bache hain.", f" You have {plan['days_left']} days until the exam.")
             if plan["skipped"]:
                 text += say(f" Sab kuch fit nahi ho raha, isliye {plan['skipped']} topics 'time bache toh' list mein hain.", f" Not everything fits, so {plan['skipped']} topics are marked 'if time is left'.")

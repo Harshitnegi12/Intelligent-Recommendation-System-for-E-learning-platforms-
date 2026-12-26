@@ -283,11 +283,11 @@ def profile(uid=None):
     if not row:
         return None
     p = dict(row)
-    for k in ("interests", "subjects", "ratings", "weights", "backlogs", "skills", "study_days", "hard", "basis", "papers", "extra"):
+    for k in ("interests", "subjects", "ratings", "weights", "backlogs", "skills", "study_days", "hard", "basis", "papers", "extra", "exam_dates"):
         p[k] = json.loads(p[k]) if p[k] else None
     for k in ("difficulty", "best_time", "format", "career"):         # one word in old rows, a list in new ones
         p[k] = json.loads(p[k]) if (p[k] or "").startswith("[") else personal.picks(p[k])
-    p["papers"], p["extra"] = p["papers"] or [], p["extra"] or {}
+    p["papers"], p["extra"], p["exam_dates"] = p["papers"] or [], p["extra"] or {}, p["exam_dates"] or {}
     p["show_to"] = p["show_to"] or ("college" if p["share"] else "none")
     return p
 
@@ -301,6 +301,41 @@ def need_goal():
 
 def groups_of(p):
     return goal_groups(p["goal"], p["semester"], p["subjects"], p["track"])
+
+
+def subjects_of(p):
+    """The student's subjects with their back papers, each once."""
+    return [k for k in dict.fromkeys((p["papers"] or []) + (p["backlogs"] or []) + (p["subjects"] or [])) if k in SUBJECTS and SUBJECTS[k]["sems"]]
+
+
+def exams_of(p):
+    """The exam dates this student knows: {subject: date}."""
+    return {k: dt.date.fromisoformat(p["exam_dates"][k]) for k in subjects_of(p) if p["exam_dates"].get(k)}
+
+
+def coming_groups(p, day):
+    """The goal without the subjects whose exam is over."""
+    over = {k for k, d in exams_of(p).items() if d < day} if p["goal"] == "semester" else set()
+    return [x for x in groups_of(p) if x["id"] not in over]
+
+
+def read_exam_dates(given, p, allowed):
+    """{subject: "2027-01-05", or "" while AKTU has not announced it}. A date that has passed may stay, but not be added."""
+    out = {k: v for k, v in p["exam_dates"].items() if k in allowed}
+    for k, v in given.items() if isinstance(given, dict) else ():
+        if k not in allowed or (v or "") == out.get(k):
+            continue
+        if v:
+            name = SUBJECTS[k]["name"]
+            try:
+                date = dt.date.fromisoformat(v)
+            except (ValueError, TypeError):
+                raise Fail(f"The exam date of {name} is not valid")
+            if not today() <= date <= today() + dt.timedelta(days=1100):
+                raise Fail(f"The exam date of {name} must be today or later" if date < today() else f"Check the year in the exam date of {name}")
+            v = date.isoformat()
+        out[k] = v or ""
+    return out
 
 
 def mastery(uid):
@@ -897,9 +932,10 @@ def api_goal():
         save_mastery(g.user["id"], state)
     keep = {**p, **d}
     changed = (p["goal"], p["subjects"], p["track"]) != (goal, subjects, track)
-    db.run("""UPDATE profiles SET goal=?,subjects=?,track=?,exam_date=?,hours=?,language=?,format=?,ratings=?,about=?,quiz_done=?,
+    dates = read_exam_dates(d.get("exam_dates"), p, set(subjects_of({**p, "subjects": subjects})))
+    db.run("""UPDATE profiles SET goal=?,subjects=?,track=?,exam_date=?,exam_dates=?,hours=?,language=?,format=?,ratings=?,about=?,quiz_done=?,
               basis=?,hard=?,study_days=?,best_time=?,session=?,target=?,difficulty=?,onboarded=2 WHERE user_id=?""",
-           goal, json.dumps(subjects), track, exam, hours, lang, fmt, json.dumps(ratings), about, 0 if changed else p["quiz_done"],
+           goal, json.dumps(subjects), track, exam, json.dumps(dates), hours, lang, fmt, json.dumps(ratings), about, 0 if changed else p["quiz_done"],
            json.dumps(basis), json.dumps(listed(keep, "hard", {x["id"] for x in groups})), json.dumps(sorted(listed(keep, "study_days", range(7)))),
            json.dumps(listed(keep, "best_time", personal.TIMES)), one_of(keep, "session", personal.SESSIONS) or 45, one_of(keep, "target", personal.TARGETS) or "good",
            json.dumps(listed(keep, "difficulty", personal.PROBLEMS)), g.user["id"])
@@ -1013,13 +1049,16 @@ def make_plan(p, uid, day):
         pace = max(0.5, round((stats["pace"] + p["hours"]) / 2, 2))   # meet halfway between plan and reality
     done = [r["topic"] for r in db.all("SELECT topic FROM done WHERE user_id=?", uid)]
     exam = dt.date.fromisoformat(p["exam_date"]) if p["exam_date"] else None
-    groups = groups_of(p)
-    plan = planner.build(mastery(uid), personal.weights(goal_weights(groups), groups, p), done, pace, day, exam, p["study_days"], personal.bar(p))
+    groups, exams = coming_groups(p, day), exams_of(p) if p["goal"] == "semester" else {}
+    plan = planner.build(mastery(uid), personal.weights(goal_weights(groups), groups, p), done, pace, day, exam, p["study_days"], personal.bar(p), exams)
     said = personal.said(groups, p)
     for i in plan["items"]:
         if i["topic"] in said:
             i["why"], i["said"] = f"{said[i['topic']]} {i['why']}", True
-    plan.update(hours_per_day=p["hours"], pace=pace, adjusted=pace != p["hours"], exam_date=p["exam_date"])
+    plan.update(hours_per_day=p["hours"], pace=pace, adjusted=pace != p["hours"], exam_date=p["exam_date"],
+                exams=[{"key": k, "name": SUBJECTS[k]["name"], "date": d.isoformat(), "days": (d - day).days} for k, d in sorted(exams.items(), key=lambda x: x[1])
+                       if d >= day and k in p["subjects"]],
+                over=p["goal"] == "semester" and not groups)
     return plan, stats
 
 
@@ -1043,7 +1082,7 @@ def api_dashboard():
     p, uid, day = need_goal(), g.user["id"], today()
     plan, stats = make_plan(p, uid, day)
     state = mastery(uid)
-    weights = goal_weights(groups_of(p))
+    weights = goal_weights(coming_groups(p, day) or groups_of(p))
     ready = sum(w * state[t] for t, w in weights.items())
     reviews = due_reviews(uid, day)
     if reviews and once(uid, "revise", day.isoformat()):
@@ -1052,7 +1091,7 @@ def api_dashboard():
     nxt = plan["items"][0] if plan["items"] else None
     res = resources_for(nxt["topic"], p, state)[:3] if nxt else []
     return jsonify(plan={k: v for k, v in plan.items() if k not in ("items", "known")}, next=nxt, upcoming=plan["items"][1:4],
-                   resources=res, readiness=round(ready, 3), gaps=gaps(p, state), stats=stats, reviews=reviews,
+                   resources=res, readiness=round(ready, 3), gaps=gaps(p, state), stats=stats, reviews=reviews, subjects=subject_rows(p, state, day),
                    watching=continue_list(uid)[:3], new_videos=new_videos(p)[:4], quiz_done=bool(p["quiz_done"]),
                    sessions={"minutes": p["session"], "count": max(1, round(p["hours"] * 60 / p["session"]))}, career=personal.career_step(p, state),
                    onboarded=(p["onboarded"] or 0) >= 2, papers_chosen=bool(p["papers"]), tip=personal.tip_of_the_day(p, day),
@@ -1109,6 +1148,56 @@ def api_topic(tid):
                           "prereqs": [{"id": x, "title": TOPICS[x]["title"], "mastery": round(state[x], 3)} for x in t["prereqs"]],
                           "done": dict(done) if done else None},
                    resources=resources_for(tid, p, state), library_count=library.count(tid), asked=pyq.of_unit(t["subject"], t["unit"]))
+
+
+def subject_rows(p, state, day):
+    """The student's subjects for the lists: nearest exam first, then those without a date, then the ones that are over."""
+    done = {r["topic"] for r in db.all("SELECT topic FROM done WHERE user_id=?", p["user_id"])}
+    dates, rows = exams_of(p), []
+    for k in subjects_of(p):
+        units = SUBJECTS[k]["topics"]
+        rows.append({"key": k, "name": SUBJECTS[k]["name"], "code": paper_code(k, p["branch"], p["semester"], p["grad_year"]), "back": k in (p["backlogs"] or []),
+                     "date": dates[k].isoformat() if k in dates else "", "days": (dates[k] - day).days if k in dates else None, "asked": k in p["exam_dates"],
+                     "in_plan": p["goal"] == "semester" and k in p["subjects"], "units": len(units), "done": sum(t in done for t in units),
+                     "mastery": round(sum(state[t] for t in units) / len(units), 3)})
+    return sorted(rows, key=lambda r: (1, 0) if r["days"] is None else (2, -r["days"]) if r["days"] < 0 else (0, r["days"]))
+
+
+@app.get("/api/subjects")
+@student
+def api_subjects():
+    p = need_goal()
+    return jsonify(subjects=subject_rows(p, mastery(g.user["id"]), today()), goal=p["goal"])
+
+
+@app.post("/api/subjects")
+@student
+def api_subject_dates():
+    """Save the exam dates. The roadmap is made from them each time it is opened, so it follows at once."""
+    p = need_goal()
+    dates = read_exam_dates(body().get("dates"), p, set(subjects_of(p)))
+    db.run("UPDATE profiles SET exam_dates=? WHERE user_id=?", json.dumps(dates), g.user["id"])
+    return api_subjects()
+
+
+@app.get("/api/subject/<key>")
+@student
+def api_subject(key):
+    """One subject to study on its own: units, videos and what old papers ask."""
+    p = need_goal()
+    if key not in SUBJECTS or not SUBJECTS[key]["sems"]:
+        raise Fail("Unknown subject", 404)
+    s, state, day = SUBJECTS[key], mastery(g.user["id"]), today()
+    done = {r["topic"] for r in db.all("SELECT topic FROM done WHERE user_id=?", g.user["id"])}
+    units = [{"id": t, "n": TOPICS[t]["unit"], "title": TOPICS[t]["title"], "keywords": TOPICS[t]["keywords"], "hours": TOPICS[t]["hours"],
+              "mastery": round(state[t], 3), "done": t in done, "videos": library.count(t)} for t in s["topics"]]
+    nxt = next((u["id"] for u in units if not u["done"] and u["mastery"] < personal.bar(p)), None)
+    old = pyq.subject(key)
+    top = [{"title": r["title"], "unit": r["unit"], "papers": r["papers"], "ask": [q["text"] for q in r["ask"][:2]]} for r in old["ranking"][:5]] if old else []
+    row = next((r for r in subject_rows(p, state, day) if r["key"] == key), None)
+    return jsonify(key=key, name=s["name"], code=paper_code(key, p["branch"], p["semester"], p["grad_year"]), pdf=syllabus_link(key, p["branch"], p["semester"], p["grad_year"]),
+                   mine=row, units=units, next=nxt, resources=resources_for(nxt or units[0]["id"], p, state)[:3],
+                   papers=len(old["papers"]) if old else 0, old=SUBJECTS[old["of"]]["name"] if old and old["borrowed"] else None, top=top)
 
 
 def unit_id(key, unit):

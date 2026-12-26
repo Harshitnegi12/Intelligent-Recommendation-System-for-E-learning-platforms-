@@ -47,6 +47,8 @@ The code for email OTP is ready: a 6-digit code at sign-up and for a forgotten o
 - Adaptive AI quiz, skill gaps, dated roadmap, revision reminders
 - Lecture library: about 3,100 videos from GateWay Classes, Multi Atoms and Multi Atoms Plus (list taken from YouTube on 26 December 2026), searchable by subject and unit. New uploads are added automatically while the app is running
 - Choose your subjects: AKTU's paper list for each branch and semester with electives, and back papers from any semester, found by old names too (Maths 1, M2, M4, Physics)
+- Exam date for each subject and back paper: the nearest exam comes first in the roadmap and the daily plan, and both follow every changed date
+- My subjects: open any subject and study it on its own, with its units, videos, quiz and most important questions
 - Syllabus page: every paper unit by unit, with a link to AKTU's own PDF
 - Old papers: 595 real AKTU papers of the last ten sessions (2016-17 to 2025-26). For each subject the AI shows the most important questions topic by topic, with the years and marks, puts your weak topics first if you want, and links every paper
 - AKTU circulars: the newest list from the university's website, checked every 3 hours while the app runs, with a notification for exam, result and form notices

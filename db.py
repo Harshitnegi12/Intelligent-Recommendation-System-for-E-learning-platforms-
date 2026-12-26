@@ -110,7 +110,7 @@ NEW_COLUMNS = {"gender": "TEXT", "city": "TEXT", "section": "TEXT", "living": "T
                "skills": "TEXT DEFAULT '{}'", "career": "TEXT", "study_days": "TEXT DEFAULT '[]'", "best_time": "TEXT",
                "session": "INTEGER DEFAULT 45", "target": "TEXT DEFAULT 'good'", "difficulty": "TEXT", "hard": "TEXT DEFAULT '[]'",
                "basis": "TEXT", "onboarded": "INTEGER DEFAULT 0", "papers": "TEXT DEFAULT '[]'", "extra": "TEXT DEFAULT '{}'",
-               "show_to": "TEXT", "chat": "INTEGER DEFAULT 1", "notify_aktu": "INTEGER DEFAULT 1"}
+               "show_to": "TEXT", "chat": "INTEGER DEFAULT 1", "notify_aktu": "INTEGER DEFAULT 1", "exam_dates": "TEXT DEFAULT '{}'"}
 
 
 TICKET_ABOUT = "ALTER TABLE tickets ADD COLUMN about INTEGER"      # the student a report is about
