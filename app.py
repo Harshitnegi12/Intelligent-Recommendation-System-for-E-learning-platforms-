@@ -24,7 +24,7 @@ import circulars
 import db
 import feeds
 import mailer
-from engine import knowledge, language, library, mentor, personal, planner, quiz, recommender
+from engine import knowledge, language, library, mentor, personal, planner, pyq, quiz, recommender
 from engine.content import (BRANCHES as PLAN, DATA, GOALS, Q_BY_TOPIC, QUESTIONS, RESOURCES, SUBJECTS, TOPICS, goal_groups, goal_weights,
                             paper_code, papers_for, syllabus_link)
 
@@ -40,23 +40,40 @@ BRANCHES = [b["name"] for b in PLAN["branches"]]
 SHOW_TO = {"college": "Everyone in my college", "class": "Only my branch and semester", "none": "Nobody"}
 MILESTONES = [7, 30, 50, 100, 150, 200, 250, 300, 365]
 ADMIN_ID = re.compile(r"[a-z0-9][a-z0-9._-]{3,39}")
-EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+EMAIL = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$")
 DUMMY = generate_password_hash("not-a-real-password")
 
 
+ONLINE = bool(os.environ.get("VERCEL"))        # Vercel sets this by itself; on your laptop it is never there
+
+
 def secret_key():
+    """The key that signs logins. Made once and kept in instance/, or in the database when there are no files online."""
     if os.environ.get("SECRET_KEY"):
         return os.environ["SECRET_KEY"]
+    if db.URL:
+        con = db.connect()
+        try:
+            con.execute("INSERT INTO facts VALUES('secret',?) ON CONFLICT DO NOTHING", (secrets.token_hex(32),))
+            con.commit()
+            return con.execute("SELECT value FROM facts WHERE key='secret'").fetchone()["value"]
+        finally:
+            con.close()
+    if ONLINE:
+        return secrets.token_hex(32)     # no database yet, so nobody can log in anyway
     f = db.INSTANCE / "secret.key"
     if not f.exists():
         f.write_text(secrets.token_hex(32))
     return f.read_text(encoding="utf-8").strip()
 
 
+NO_DATABASE = ONLINE and not db.URL
+if not NO_DATABASE:
+    db.init()
 app = Flask(__name__)
 app.json.sort_keys = False      # choices keep the order they are written in
 app.config.update(SECRET_KEY=secret_key(), SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_HTTPONLY=True,
-                  SESSION_COOKIE_SECURE=os.environ.get("HTTPS") == "1", MAX_CONTENT_LENGTH=64 * 1024,
+                  SESSION_COOKIE_SECURE=ONLINE or os.environ.get("HTTPS") == "1", MAX_CONTENT_LENGTH=64 * 1024,
                   PERMANENT_SESSION_LIFETIME=dt.timedelta(days=30))
 
 
@@ -69,6 +86,13 @@ class Fail(Exception):
 @app.errorhandler(Fail)
 def on_fail(e):
     return jsonify(error=e.message), e.status
+
+
+@app.errorhandler(db.Error)
+def on_db_error(e):
+    """A value of the wrong kind in a request is the sender's mistake. Everything else is logged for the owner, without details for the visitor."""
+    app.logger.exception("database error")
+    return jsonify(error="That could not be saved. Please check it and try again."), 400 if db.bad_value(e) else 500
 
 
 @app.errorhandler(404)
@@ -87,6 +111,9 @@ def close(exc):
 
 @app.before_request
 def guard():
+    if NO_DATABASE:
+        return ("The app is online, but its database is not connected yet. In Vercel open Storage, create a Neon database, "
+                "connect it to this project and deploy again."), 503
     # every change must come from our own page: browsers do not let other sites send this header
     if request.method != "GET" and request.headers.get("X-App") != "1":
         raise Fail("Request blocked", 403)
@@ -101,9 +128,18 @@ def headers(r):
         "default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; "
         "frame-src https://www.youtube.com https://www.youtube-nocookie.com; img-src 'self' data: https://i.ytimg.com; "
         "style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+    if ONLINE:
+        r.headers["Strict-Transport-Security"] = "max-age=31536000"
     if request.path.startswith("/api/"):
         r.headers["Cache-Control"] = "no-store"
     return r
+
+
+def visitor():
+    """The visitor's address. Vercel stands in between and writes the real one in this header, replacing anything the visitor sent."""
+    if ONLINE:
+        return request.headers.get("X-Forwarded-For", "").split(",")[0].strip()[:45]
+    return request.remote_addr or ""
 
 
 def now():
@@ -274,8 +310,7 @@ def mastery(uid):
 
 
 def save_mastery(uid, changes):
-    db.get().executemany("INSERT INTO mastery VALUES(?,?,?) ON CONFLICT(user_id,topic) DO UPDATE SET p=excluded.p",
-                         [(uid, t, p) for t, p in changes.items()])
+    db.many("INSERT INTO mastery VALUES(?,?,?) ON CONFLICT(user_id,topic) DO UPDATE SET p=excluded.p", [(uid, t, p) for t, p in changes.items()])
 
 
 # ---------- notifications ----------
@@ -284,7 +319,7 @@ def notify(uid, kind, message, link=""):
 
 
 def once(uid, kind, key):
-    return db.run("INSERT OR IGNORE INTO events VALUES(?,?,?,?)", uid, kind, key, now()).rowcount == 1
+    return db.run("INSERT INTO events VALUES(?,?,?,?) ON CONFLICT DO NOTHING", uid, kind, key, now()).rowcount == 1
 
 
 def tell_classmates(uid, kind, message, close_only=True):
@@ -327,7 +362,7 @@ def add_videos(videos, source):
     fresh = []
     for v in videos:
         if v["topic"] in TOPICS and re.fullmatch(r"[\w-]{11}", v["id"]):
-            if db.run("INSERT OR IGNORE INTO videos VALUES(?,?,?,?,?,?,?,?)", v["id"], v["title"][:200], v["channel"][:80],
+            if db.run("INSERT INTO videos VALUES(?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING", v["id"], v["title"][:200], v["channel"][:80],
                       v["topic"], v["lang"], v["published"], source, now()).rowcount:
                 fresh.append(v)
     recent = (dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=7)).isoformat()
@@ -356,8 +391,8 @@ def interest_topics(p):
 # ---------- study time and streak ----------
 def add_study(uid, day, seconds, topic, source, hours):
     d = day.isoformat()
-    db.run("INSERT OR IGNORE INTO day_target VALUES(?,?,?)", uid, d, hours * 3600)
-    row = db.one("SELECT id FROM study WHERE user_id=? AND day=? AND topic IS ? AND source=?", uid, d, topic, source) if source == "video" else None
+    db.run("INSERT INTO day_target VALUES(?,?,?) ON CONFLICT DO NOTHING", uid, d, hours * 3600)
+    row = db.one("SELECT id FROM study WHERE user_id=? AND day=? AND topic IS NOT DISTINCT FROM ? AND source=?", uid, d, topic, source) if source == "video" else None
     if row:
         db.run("UPDATE study SET seconds=seconds+? WHERE id=?", seconds, row["id"])
     else:
@@ -462,14 +497,16 @@ def set_admin(name, login, password):
         db.run("DELETE FROM attempts WHERE key=?", "login:" + login)
     else:
         db.run("INSERT INTO users(name,email,pw,role,created,ver) VALUES(?,?,?,'admin',?,?)", name, login, pw, now(), first_ver())
-    (db.INSTANCE / "ADMIN_LOGIN.txt").unlink(missing_ok=True)      # the password an older version made no longer works
+    if not db.URL:
+        (db.INSTANCE / "ADMIN_LOGIN.txt").unlink(missing_ok=True)      # the password an older version made no longer works
     return login
 
 
 def me_json():
     u = user_row()
     if not u:
-        return {"user": None, "email_ready": mailer.ready(), "demo": bool(os.environ.get("APP_DEMO"))}
+        waiting = db.one("SELECT email FROM signups WHERE id=?", session["signup"]) if session.get("signup") else None
+        return {"user": None, "verify": waiting["email"] if waiting else None, "email_ready": mailer.ready(), "demo": bool(os.environ.get("APP_DEMO"))}
     p = profile() if u["role"] == "student" else None
     if p:
         for k in ("weights", "basis", "college_key"):
@@ -485,23 +522,101 @@ def api_me():
     return jsonify(me_json())
 
 
+TAKEN = "This email is already registered. Log in, or wait if the admin has not approved you yet."
+
+
 @app.post("/api/signup")
 def api_signup():
     d = body()
-    limit("signup:" + (request.remote_addr or ""), 200, 3600, "Too many sign-ups from here. Try again in an hour.")
+    limit("signup:" + visitor(), 200, 3600, "Too many sign-ups from here. Try again in an hour.")
     name = text(d, "name", 80, True, "your name")
     email = text(d, "email", 120, True, "email").lower()
     if not EMAIL.match(email):
         raise Fail("That email address does not look right")
     pw = check_password_rule(d.get("password"))
     if db.one("SELECT 1 FROM users WHERE email=?", email):
-        raise Fail("This email already has an account. Log in or reset the password.", 409)
-    cur = db.run("INSERT INTO users(name,email,pw,created,ver) VALUES(?,?,?,?,?)", name, email, generate_password_hash(pw), now(), first_ver())
-    db.run("INSERT INTO profiles(user_id) VALUES(?)", cur.lastrowid)
-    hit("signup:" + (request.remote_addr or ""))
-    sign_in(db.one("SELECT * FROM users WHERE id=?", cur.lastrowid))
-    g.pop("user", None)
-    return jsonify(me_json())
+        raise Fail(TAKEN, 409)
+    if mailer.ready():           # the account is made only after the code from the email comes back
+        send_signup_code(secrets.token_hex(16), name, email, generate_password_hash(pw))
+        return jsonify(verify=email)
+    hit("signup:" + visitor())
+    return new_student(name, email, generate_password_hash(pw))
+
+
+def new_student(name, email, pw):
+    """The account is kept, but nobody can log in to it before the admin approves it."""
+    cur = db.new_id("INSERT INTO users(name,email,pw,created,ver,active,approved) VALUES(?,?,?,?,?,0,0)", name, email, pw, now(), first_ver())
+    db.run("INSERT INTO profiles(user_id) VALUES(?)", cur)
+    session.pop("signup", None)
+    clear_join_notes()           # one notification for all who wait, not one for each
+    n = waiting_count()
+    tell_admins(f"{first_name(name)} wants to join." + (f" {n} students are waiting for you." if n > 1 else " Approve or refuse the account."), "join", "admin/students")
+    return jsonify(waiting=email)
+
+
+def waiting_count():
+    return db.one("SELECT COUNT(*) n FROM users WHERE role='student' AND approved=0")["n"]
+
+
+def clear_join_notes():
+    db.run("DELETE FROM notifications WHERE kind='join' AND seen=0 AND user_id IN (SELECT id FROM users WHERE role='admin')")
+
+
+def remove_student(u):
+    db.run("UPDATE tickets SET about=NULL WHERE about=?", u["id"])       # the number can be used again by a new account
+    db.run("DELETE FROM tickets WHERE email=?", u["email"])
+    db.run("DELETE FROM signups WHERE email=?", u["email"])
+    db.run("DELETE FROM users WHERE id=?", u["id"])
+
+
+def send_signup_code(sid, name, email, pw):
+    """Email a code and keep the new student's details aside. Only the browser that filled the form holds `sid`, so nobody else can finish it."""
+    limit("codes:" + visitor(), 60, 3600, "Too many codes requested from here. Try again in an hour.")
+    limit("otp:" + email, 5, 3600, "Too many codes requested for this email. Try again in an hour.")
+    hit("codes:" + visitor())
+    hit("otp:" + email)
+    code = f"{secrets.randbelow(10**6):06d}"
+    if not mailer.send(email, "Your code to create your account", f"Hi,\n\nYour code is {code}. It works for 10 minutes.\n"       # no name: anyone can type anything there
+                       "If you did not try to create an account, ignore this email.", wait=True):
+        raise Fail("The email could not be sent. Check the address and try again.", 502)
+    t = time.time()
+    db.run("DELETE FROM signups WHERE created<?", t - 86400)
+    db.put("signups", id=sid, name=name, email=email, pw=pw, hash=code_hash(sid, code), expires=t + 600, tries=0, created=t)
+    session["signup"] = sid
+
+
+def waiting_signup():
+    row = db.one("SELECT * FROM signups WHERE id=?", session.get("signup") or "")
+    if not row:
+        raise Fail("Please fill in the sign-up form again.", 404)
+    return row
+
+
+@app.post("/api/signup/verify")
+def api_signup_verify():
+    row = waiting_signup()
+    code = text(body(), "code", 20, True, "the code").replace(" ", "")
+    if row["tries"] >= 5 or row["expires"] < time.time():
+        raise Fail("This code does not work any more. Send a new one.")
+    # counted before the check, so many guesses at the same moment cannot slip through
+    if not db.run("UPDATE signups SET tries=tries+1 WHERE id=? AND tries<5", row["id"]).rowcount:
+        raise Fail("This code does not work any more. Send a new one.")
+    db.get().commit()
+    if not secrets.compare_digest(row["hash"], code_hash(row["id"], code)):
+        raise Fail("That code is wrong. Check the newest email.")
+    db.run("DELETE FROM signups WHERE email=?", row["email"])
+    if db.one("SELECT 1 FROM users WHERE email=?", row["email"]):
+        raise Fail(TAKEN, 409)
+    return new_student(row["name"], row["email"], row["pw"])
+
+
+@app.post("/api/signup/again")
+def api_signup_again():
+    row = waiting_signup()
+    if time.time() - row["created"] < 45:
+        raise Fail("A code was just sent. Wait a minute before you ask again.", 429)
+    send_signup_code(row["id"], row["name"], row["email"], row["pw"])
+    return jsonify(verify=row["email"])
 
 
 @app.post("/api/login")
@@ -509,13 +624,17 @@ def api_login():
     d = body()
     email = text(d, "email", 120).lower()
     limit("login:" + email, 8, 600, "Too many wrong tries. Wait 10 minutes or reset your password.")
+    limit("from:" + visitor(), 100, 600, "Too many wrong tries from here. Wait 10 minutes.")      # one person guessing many accounts
     u = db.one("SELECT * FROM users WHERE email=?", email)
     ok = check_password_hash(u["pw"] if u else DUMMY, str(d.get("password") or ""))
     if not (u and ok):
         hit("login:" + email)
+        hit("from:" + visitor())
         raise Fail("Wrong email or password", 401)
+    if not u["approved"]:
+        raise Fail("The admin has not approved your account yet. Try again later with this same email and password.", 403)
     if not u["active"]:
-        raise Fail("This account is paused. Ask the admin for help.", 403)
+        raise Fail("The admin has blocked this account from logging in. Ask the admin for help.", 403)
     db.run("DELETE FROM attempts WHERE key=?", "login:" + email)
     sign_in(u)
     g.pop("user", None)
@@ -534,8 +653,27 @@ def code_hash(uid, code):
 
 def new_code(uid, kind, minutes):
     code = f"{secrets.randbelow(10**6):06d}" if kind == "otp" else secrets.token_hex(4).upper()
-    db.run("INSERT OR REPLACE INTO codes VALUES(?,?,?,?,0,?)", uid, kind, code_hash(uid, code), time.time() + minutes * 60, time.time())
+    db.put("codes", user_id=uid, kind=kind, hash=code_hash(uid, code), expires=time.time() + minutes * 60, tries=0, created=time.time())
     return code
+
+
+def email_code(u, wait=False):
+    return mailer.send(u["email"], "Your password reset code",
+                       f"Hi {first_name(u['name'])},\n\nYour code is {new_code(u['id'], 'otp', 10)}. It works for 10 minutes.\n"
+                       "If you did not ask for this, ignore this email.", wait)
+
+
+@app.post("/api/password/code")
+@student
+def api_password_code():
+    """A logged-in student who does not remember the old password gets a code on their own email."""
+    email = g.user["email"]
+    limit("otp:" + email, 5, 3600, "Too many codes requested. Try again in an hour or ask the admin.")
+    hit("otp:" + email)
+    sent = email_code(g.user, wait=True)
+    if mailer.ready() and not sent:
+        raise Fail("The email could not be sent. Try again, or ask the admin for a code.", 502)
+    return jsonify(email=email, sent=sent)
 
 
 @app.post("/api/forgot")
@@ -547,10 +685,7 @@ def api_forgot():
     if u:
         last = db.one("SELECT created FROM codes WHERE user_id=? AND kind='otp'", u["id"])
         if not last or time.time() - last["created"] > 45:
-            code = new_code(u["id"], "otp", 10)
-            mailer.send(email, "Your password reset code",
-                        f"Hi {first_name(u['name'])},\n\nYour code is {code}. It works for 10 minutes.\n"
-                        "If you did not ask for this, ignore this email.")
+            email_code(u)
     return jsonify(ok=True, email_ready=mailer.ready())   # same answer whether or not the account exists
 
 
@@ -612,9 +747,11 @@ def api_admin_account():
 @app.delete("/api/account")
 @student
 def api_delete_account():
+    limit(f"pw:{g.user['id']}", 8, 600, "Too many wrong tries. Wait 10 minutes.")
     if not check_password_hash(g.user["pw"], str(body().get("password") or "")):
+        hit(f"pw:{g.user['id']}")
         raise Fail("Password is wrong")
-    db.run("DELETE FROM users WHERE id=?", g.user["id"])
+    remove_student(g.user)
     session.clear()
     return jsonify(ok=True)
 
@@ -799,9 +936,9 @@ def api_quiz_start():
         queue = [quiz.next_question(mastery(g.user["id"]), goal_weights(groups_of(p)), [], 99)[0]]
         total = quiz.LENGTH[p["goal"]]
         total = min(total, sum(len(Q_BY_TOPIC[t]) for t in goal_weights(groups_of(p))))
-    cur = db.run("INSERT INTO quizzes(user_id,kind,topic,queue,current,created) VALUES(?,?,?,?,?,?)",
+    cur = db.new_id("INSERT INTO quizzes(user_id,kind,topic,queue,current,created) VALUES(?,?,?,?,?,?)",
                  g.user["id"], kind, tid, json.dumps(queue), queue[0], now())
-    return jsonify(quiz=cur.lastrowid, kind=kind, number=1, total=total, question=public_question(queue[0], cur.lastrowid))
+    return jsonify(quiz=cur, kind=kind, number=1, total=total, question=public_question(queue[0], cur))
 
 
 @app.post("/api/quiz/answer")
@@ -860,7 +997,7 @@ def finish_quiz(z, state, asked):
         stage = old["stage"] + 1 if old else 0
         gaps_ = personal.REVIEW_DAYS["forget" if "forget" in profile()["difficulty"] else "normal"]
         review = d + dt.timedelta(days=gaps_[min(stage, len(gaps_) - 1)])
-        db.run("INSERT OR REPLACE INTO done VALUES(?,?,?,?,?)", uid, tid, d.isoformat(), stage, review.isoformat())
+        db.put("done", user_id=uid, topic=tid, done_on=d.isoformat(), stage=stage, review_on=review.isoformat())
         finish_unit(uid, tid)
         return {"kind": "check", "passed": True, "topic": tid, "score": score, "total": len(rows), "review_on": review.isoformat(),
                 "mastery": round(state[tid], 3)}
@@ -943,7 +1080,7 @@ def extra_resources(tid=None):
 
 def votes():
     out = {}
-    for r in db.all("SELECT resource, SUM(value>0) a, SUM(value<0) b FROM feedback GROUP BY resource"):
+    for r in db.all("SELECT resource, SUM(CASE WHEN value>0 THEN 1 ELSE 0 END) a, SUM(CASE WHEN value<0 THEN 1 ELSE 0 END) b FROM feedback GROUP BY resource"):
         out[r["resource"]] = (r["a"], r["b"])
     return out
 
@@ -971,7 +1108,43 @@ def api_topic(tid):
                           "keywords": t["keywords"], "hours": t["hours"], "mastery": round(state[tid], 3),
                           "prereqs": [{"id": x, "title": TOPICS[x]["title"], "mastery": round(state[x], 3)} for x in t["prereqs"]],
                           "done": dict(done) if done else None},
-                   resources=resources_for(tid, p, state), library_count=library.count(tid))
+                   resources=resources_for(tid, p, state), library_count=library.count(tid), asked=pyq.of_unit(t["subject"], t["unit"]))
+
+
+def unit_id(key, unit):
+    tid = f"{key}.{unit}"
+    return tid if tid in TOPICS else None
+
+
+@app.get("/api/papers")
+@student
+def api_papers():
+    """Every subject with the number of real old papers behind it. The student's own subjects are named first."""
+    p = profile()
+    out = {}
+    for k, s in SUBJECTS.items():
+        if not s["sems"]:
+            continue
+        d = pyq.subject(k)
+        out[k] = {"name": s["name"], "code": s["code"], "sems": s["sems"], "also": s["also"], "papers": len(d["papers"]) if d else 0,
+                  "borrowed": d["borrowed"] if d else False, "from": pyq.session(d["years"][-1]) if d else None, "to": pyq.session(d["years"][0]) if d else None,
+                  "top": [r["title"] for r in d["ranking"][:2]] if d else []}
+    return jsonify(subjects=out, now=p["papers"] or [], backs=p["backlogs"] or [], total=pyq.RAW["papers"], questions=pyq.RAW["questions"], test=pyq.backtest())
+
+
+@app.get("/api/papers/<key>")
+@student
+def api_paper(key):
+    if key not in SUBJECTS or not SUBJECTS[key]["sems"]:
+        raise Fail("Unknown subject", 404)
+    d, state, s = pyq.subject(key), mastery(g.user["id"]), SUBJECTS[key]
+    if not d:
+        return jsonify(key=key, name=s["name"], code=s["code"], papers=[], ranking=[], site=pyq.SITE)
+    ranking = [{**r, "chance": round(r["chance"], 3), "marks": round(r["marks"], 1), "sessions": [pyq.session(x) for x in r["sessions"]],
+                "ask": [{"text": q["text"], "papers": q["papers"], "marks": q["marks"], "sessions": [pyq.session(x) for x in q["sessions"]]} for q in r["ask"]],
+                "study": unit_id(d["of"], r["unit"]), "mastery": round(state[unit_id(d["of"], r["unit"])], 3) if unit_id(d["of"], r["unit"]) else None} for r in d["ranking"]]
+    return jsonify(key=key, name=s["name"], code=s["code"], old=SUBJECTS[d["of"]]["name"] if d["borrowed"] else None, ranking=ranking, papers=d["papers"],
+                   questions=d["questions"], sessions=[pyq.session(y) for y in range(max(pyq.LAST, d["years"][0]), pyq.FIRST - 1, -1)], site=pyq.SITE, test=pyq.backtest())
 
 
 @app.get("/api/library")
@@ -1001,7 +1174,7 @@ def api_feedback():
     if value == 0:
         db.run("DELETE FROM feedback WHERE user_id=? AND resource=?", uid, rid)
     else:
-        db.run("INSERT OR REPLACE INTO feedback VALUES(?,?,?,?,?)", uid, rid, tid, value, now())
+        db.put("feedback", user_id=uid, resource=rid, topic=tid, value=value, ts=now())
         if not old or old["value"] != value:
             state = mastery(uid)
             w = recommender.learn(p["weights"], r, match, p, state[tid], value, votes().get(rid, (0, 0)))
@@ -1052,8 +1225,8 @@ def api_watch():
     old = db.one("SELECT MAX(updated) u FROM watch WHERE user_id=?", uid)["u"]
     # time counts only if that much real time has passed since the last save
     played = min(played, 60, (t - old + 3) if old else 30)
-    db.run("INSERT OR REPLACE INTO watch VALUES(?,?,?,?,?,?,?,?,?,?)", uid, rid, tid, text(d, "video", 20),
-           number(d, "index", 0, 5000, 0, int), pos, dur, text(d, "title", 300), rate, t)
+    db.put("watch", user_id=uid, resource=rid, topic=tid, video=text(d, "video", 20), idx=number(d, "index", 0, 5000, 0, int),
+           position=pos, duration=dur, title=text(d, "title", 300), rate=rate, updated=t)
     if played >= 1 and not g.user["timer_start"]:     # a running timer already counts this time
         add_study(uid, today(), played, tid, "video", p["hours"])
     s = study_stats(uid, today(), p["hours"])
@@ -1193,7 +1366,7 @@ def chat_problem(p, uid):
 @student
 def api_chats():
     me = g.user["id"]
-    rows = db.all("""SELECT CASE WHEN sender=? THEN receiver ELSE sender END other, MAX(id) last, SUM(receiver=? AND seen=0) unread
+    rows = db.all("""SELECT CASE WHEN sender=? THEN receiver ELSE sender END other, MAX(id) last, SUM(CASE WHEN receiver=? AND seen=0 THEN 1 ELSE 0 END) unread
                      FROM dm WHERE sender=? OR receiver=? GROUP BY other ORDER BY last DESC LIMIT 60""", me, me, me, me)
     mine = {r["other"] for r in db.all("SELECT other FROM blocks WHERE user_id=?", me)}
     out = []
@@ -1214,7 +1387,7 @@ def api_chat(uid):
     if not u or (problem and not known):
         raise Fail(problem or "This student is not here any more.", 404)
     rows = db.all("""SELECT * FROM (SELECT id,sender,body,ts FROM dm WHERE ((sender=? AND receiver=?) OR (sender=? AND receiver=?)) AND id>?
-                     ORDER BY id DESC LIMIT 100) ORDER BY id""", me, uid, uid, me, after)
+                     ORDER BY id DESC LIMIT 100) x ORDER BY id""", me, uid, uid, me, after)
     if db.run("UPDATE dm SET seen=1 WHERE receiver=? AND sender=? AND seen=0", me, uid).rowcount:
         db.run("UPDATE notifications SET seen=1 WHERE user_id=? AND kind='chat' AND link=?", me, f"chat/{uid}")
     return jsonify(person={"id": uid, "name": first_name(u["name"]), "branch": u["branch"], "semester": u["semester"]}, problem=problem,
@@ -1235,7 +1408,7 @@ def api_chat_send(uid):
         limit(f"dmnew:{me}", 15, 86400, "You wrote to many new people today. Try again tomorrow.")
         hit(f"dmnew:{me}")
     hit(f"dm:{me}")
-    mid = db.run("INSERT INTO dm(sender,receiver,body,ts) VALUES(?,?,?,?)", me, uid, said, now()).lastrowid
+    mid = db.new_id("INSERT INTO dm(sender,receiver,body,ts) VALUES(?,?,?,?)", me, uid, said, now())
     if not db.one("SELECT 1 FROM notifications WHERE user_id=? AND kind='chat' AND link=? AND seen=0", uid, f"chat/{me}"):
         notify(uid, "chat", f"{first_name(g.user['name'])} sent you a message.", f"chat/{me}")      # one popup until it is read
     return jsonify(message={"id": mid, "mine": True, "body": said, "ts": now()})
@@ -1247,7 +1420,7 @@ def api_chat_block(uid):
     if uid == g.user["id"] or not db.one("SELECT 1 FROM users WHERE id=? AND role='student'", uid):
         raise Fail("Student not found", 404)
     if body().get("on"):
-        db.run("INSERT OR IGNORE INTO blocks VALUES(?,?)", g.user["id"], uid)
+        db.run("INSERT INTO blocks VALUES(?,?) ON CONFLICT DO NOTHING", g.user["id"], uid)
         db.run("UPDATE dm SET seen=1 WHERE receiver=? AND sender=?", g.user["id"], uid)
     else:
         db.run("DELETE FROM blocks WHERE user_id=? AND other=?", g.user["id"], uid)
@@ -1266,10 +1439,10 @@ def api_chat_report(uid):
     if not u or not rows:
         raise Fail("There is no chat to report", 404)
     talk = "\n".join(f"{'Me' if r['sender'] == me else first_name(u['name'])}: {r['body'][:140]}" for r in reversed(rows))
-    tid = db.run("INSERT INTO tickets(user_id,email,kind,subject,created,about) VALUES(?,?,?,?,?,?)", me, g.user["email"], "report",
-                 f"Report about {first_name(u['name'])}", now(), uid).lastrowid
+    tid = db.new_id("INSERT INTO tickets(user_id,email,kind,subject,created,about) VALUES(?,?,?,?,?,?)", me, g.user["email"], "report",
+                 f"Report about {first_name(u['name'])}", now(), uid)
     db.run("INSERT INTO messages(ticket_id,sender,body,ts) VALUES(?,?,?,?)", tid, "student", f"{why}\n\nLast messages:\n{talk}", now())
-    db.run("INSERT OR IGNORE INTO blocks VALUES(?,?)", me, uid)
+    db.run("INSERT INTO blocks VALUES(?,?) ON CONFLICT DO NOTHING", me, uid)
     tell_admins(f"{first_name(g.user['name'])} reported a chat.")
     return jsonify(ok=True)
 
@@ -1303,8 +1476,8 @@ def save_circulars(rows):
         old = {r["url"] for r in db.all("SELECT url FROM circulars")}
         db.run("DELETE FROM circulars")
         for i, r in enumerate(rows):
-            db.run("INSERT OR IGNORE INTO circulars VALUES(?,?,?,?,?)", r["url"], r["title"], r["office"], r["day"], i)
-        db.run("INSERT OR REPLACE INTO facts VALUES('circulars',?)", now())
+            db.run("INSERT INTO circulars VALUES(?,?,?,?,?) ON CONFLICT DO NOTHING", r["url"], r["title"], r["office"], r["day"], i)
+        db.put("facts", key="circulars", value=now())
         recent = (dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=4)).isoformat()
         fresh = [] if first else [r for r in rows if r["url"] not in old and r["day"] >= recent and circulars.URGENT.search(r["title"])][:2]
         if fresh:
@@ -1368,7 +1541,7 @@ def api_notifications_read():
 @app.get("/api/mentor")
 @student
 def api_mentor_get():
-    rows = db.all("SELECT role,body FROM (SELECT * FROM chats WHERE user_id=? ORDER BY id DESC LIMIT 30) ORDER BY id", g.user["id"])
+    rows = db.all("SELECT role,body FROM (SELECT * FROM chats WHERE user_id=? ORDER BY id DESC LIMIT 30) x ORDER BY id", g.user["id"])
     return jsonify(messages=[{"role": r["role"], **json.loads(r["body"])} for r in rows])
 
 
@@ -1377,6 +1550,8 @@ def api_mentor_get():
 def api_mentor():
     p, uid, day = need_goal(), g.user["id"], today()
     said = text(body(), "text", 500, True, "a message")
+    limit(f"mentor:{uid}", 30, 60, "Slow down a little. Try again in a minute.")
+    hit(f"mentor:{uid}")
     plan, stats = make_plan(p, uid, day)
     state = mastery(uid)
     ctx = {"plan": plan, "stats": stats, "state": state, "profile": p, "name": first_name(g.user["name"]),
@@ -1412,9 +1587,9 @@ def ticket_json(t):
     return {**dict(t), "messages": [dict(m) for m in db.all("SELECT sender,body,ts FROM messages WHERE ticket_id=? ORDER BY id", t["id"])]}
 
 
-def tell_admins(message):
+def tell_admins(message, kind="help", link="admin/help"):
     for a in db.all("SELECT id FROM users WHERE role='admin'"):
-        notify(a["id"], "help", message, "admin/help")
+        notify(a["id"], kind, message, link)
 
 
 @app.post("/api/help/public")
@@ -1422,11 +1597,11 @@ def api_help_public():
     """A student who cannot log in asks the admin for a reset code."""
     d = body()
     email = text(d, "email", 120, True, "email").lower()
-    limit("help:" + (request.remote_addr or ""), 5, 3600, "Too many requests from here. Try again in an hour.")
-    hit("help:" + (request.remote_addr or ""))
+    limit("help:" + visitor(), 5, 3600, "Too many requests from here. Try again in an hour.")
+    hit("help:" + visitor())
     name, college, note = text(d, "name", 80, True, "your name"), text(d, "college", 160, True, "your college"), text(d, "message", 600)
-    cur = db.run("INSERT INTO tickets(email,kind,subject,created) VALUES(?,?,?,?)", email, "password", "Forgot password", now())
-    db.run("INSERT INTO messages(ticket_id,sender,body,ts) VALUES(?,?,?,?)", cur.lastrowid, "student",
+    cur = db.new_id("INSERT INTO tickets(email,kind,subject,created) VALUES(?,?,?,?)", email, "password", "Forgot password", now())
+    db.run("INSERT INTO messages(ticket_id,sender,body,ts) VALUES(?,?,?,?)", cur, "student",
            f"Name: {name}\nCollege: {college}" + (f"\n{note}" if note else ""), now())
     tell_admins(f"{first_name(name)} forgot their password and needs a reset code.")
     return jsonify(ok=True)
@@ -1452,8 +1627,8 @@ def api_ticket_new():
             raise Fail("Not found", 404)
         db.run("UPDATE tickets SET status='open' WHERE id=?", tid)
     else:
-        tid = db.run("INSERT INTO tickets(user_id,email,kind,subject,created) VALUES(?,?,?,?,?)", g.user["id"], g.user["email"], "question",
-                     text(d, "subject", 120, True, "a subject"), now()).lastrowid
+        tid = db.new_id("INSERT INTO tickets(user_id,email,kind,subject,created) VALUES(?,?,?,?,?)", g.user["id"], g.user["email"], "question",
+                     text(d, "subject", 120, True, "a subject"), now())
     db.run("INSERT INTO messages(ticket_id,sender,body,ts) VALUES(?,?,?,?)", tid, "student", msg, now())
     tell_admins(f"{first_name(g.user['name'])} asked for help.")
     return api_tickets()
@@ -1467,16 +1642,16 @@ def api_admin_overview():
     week = (day - dt.timedelta(days=6)).isoformat()
     q = lambda sql, *a: db.one(sql, *a)["n"]
     per_day = {r["day"]: r["s"] for r in db.all("SELECT day,SUM(seconds) s FROM study WHERE day>=? GROUP BY day", (day - dt.timedelta(days=13)).isoformat())}
-    weak = db.all("""SELECT topic, AVG(correct) a, COUNT(*) n FROM answers GROUP BY topic HAVING n>=3 AND a<0.8 ORDER BY a LIMIT 6""")
+    weak = db.all("""SELECT topic, AVG(correct) a, COUNT(*) n FROM answers GROUP BY topic HAVING COUNT(*)>=3 AND AVG(correct)<0.8 ORDER BY a LIMIT 6""")
     return jsonify(
-        students=q("SELECT COUNT(*) n FROM users WHERE role='student'"),
+        students=q("SELECT COUNT(*) n FROM users WHERE role='student' AND approved=1"), waiting=waiting_count(),
         active=q("SELECT COUNT(DISTINCT user_id) n FROM study WHERE day>=?", week),
         open=q("SELECT COUNT(*) n FROM tickets WHERE status='open'"),
         hours=round((db.one("SELECT COALESCE(SUM(seconds),0) s FROM study WHERE day>=?", week)["s"]) / 3600, 1),
         days=[{"day": (day - dt.timedelta(days=i)).isoformat(), "seconds": round(per_day.get((day - dt.timedelta(days=i)).isoformat(), 0))} for i in range(13, -1, -1)],
-        colleges=[dict(r) for r in db.all("SELECT college name, COUNT(*) n FROM profiles WHERE college IS NOT NULL GROUP BY college_key ORDER BY n DESC LIMIT 8")],
+        colleges=[dict(r) for r in db.all("SELECT MAX(college) AS name, COUNT(*) n FROM profiles WHERE college IS NOT NULL GROUP BY college_key ORDER BY n DESC LIMIT 8")],
         weak=[{"title": TOPICS[r["topic"]]["title"], "accuracy": round(r["a"], 2), "answers": r["n"]} for r in weak if r["topic"] in TOPICS],
-        videos=[dict(r) for r in db.all("SELECT * FROM videos ORDER BY added DESC LIMIT 20")], email_ready=mailer.ready())
+        videos=[dict(r) for r in db.all("SELECT * FROM videos ORDER BY added DESC LIMIT 20")])
 
 
 def names(value, labels):
@@ -1488,10 +1663,10 @@ def names(value, labels):
 @app.get("/api/admin/students")
 @admin
 def api_admin_students():
-    like = "%" + re.sub(r"[%_]", "", request.args.get("q", ""))[:80] + "%"
+    like = "%" + re.sub(r"[%_]", "", request.args.get("q", ""))[:80].lower() + "%"
     rows = db.all("""SELECT u.id,u.name,u.email,u.active,u.created,u.last_seen,p.college,p.branch,p.semester,p.roll,p.phone,p.grad_year,p.cgpa,p.goal,p.track,p.hours,
                      p.gender,p.city,p.section,p.living,p.backlogs,p.career,p.difficulty,p.papers,p.extra
-                     FROM users u JOIN profiles p ON p.user_id=u.id WHERE u.role='student' AND (u.name LIKE ? OR u.email LIKE ? OR p.college LIKE ? OR p.roll LIKE ?)
+                     FROM users u JOIN profiles p ON p.user_id=u.id WHERE u.role='student' AND u.approved=1 AND (LOWER(u.name) LIKE ? OR u.email LIKE ? OR LOWER(p.college) LIKE ? OR LOWER(p.roll) LIKE ?)
                      ORDER BY u.id DESC LIMIT 200""", like, like, like, like)
     out, day = [], today()
     for r in rows:
@@ -1504,17 +1679,34 @@ def api_admin_students():
     return jsonify(students=out)
 
 
+@app.get("/api/admin/waiting")
+@admin
+def api_admin_waiting():
+    rows = db.all("SELECT id,name,email,created FROM users WHERE role='student' AND approved=0 ORDER BY id LIMIT 200")
+    return jsonify(students=[dict(r) for r in rows], count=waiting_count())
+
+
 @app.post("/api/admin/students/<int:uid>/<action>")
 @admin
 def api_admin_student(uid, action):
     u = db.one("SELECT * FROM users WHERE id=? AND role='student'", uid)
     if not u:
         raise Fail("Student not found", 404)
+    if action == "delete":           # also refuses a new account
+        remove_student(u)
+    elif action == "approve":
+        db.run("UPDATE users SET approved=1, active=1 WHERE id=? AND approved=0", uid)
+    elif not u["approved"]:
+        raise Fail("Approve this account first", 409)
+    if action in ("delete", "approve"):
+        if not waiting_count():
+            clear_join_notes()
+        return jsonify(ok=True)
     if action == "code":
         code = new_code(uid, "admin", 60)
         return jsonify(code=code, minutes=60)
-    if action in ("pause", "resume"):
-        db.run("UPDATE users SET active=?, ver=ver+1 WHERE id=?", int(action == "resume"), uid)
+    if action in ("block", "allow"):          # the new `ver` ends every open login at once
+        db.run("UPDATE users SET active=?, ver=ver+1 WHERE id=?", int(action == "allow"), uid)
         return jsonify(ok=True)
     raise Fail("Unknown action", 404)
 
@@ -1586,16 +1778,52 @@ def api_admin_announce():
 
 # ---------- start ----------
 def ensure_admin():
-    """Only for a login given in .env. Otherwise the owner runs make_admin.py."""
+    """Only for a login given in the settings (Vercel or .env). Otherwise the owner runs make_admin.py."""
     with app.app_context():      # the login an older version made is not needed once the owner has their own admin account
         if db.one("SELECT 1 FROM users WHERE role='admin' AND must_change=0"):
             if db.run("DELETE FROM users WHERE role='admin' AND must_change=1 AND email='admin@local.app'").rowcount:
-                (db.INSTANCE / "ADMIN_LOGIN.txt").unlink(missing_ok=True)
-    email, pw = os.environ.get("ADMIN_EMAIL", "").lower(), os.environ.get("ADMIN_PASSWORD")
-    if email and pw:
-        with app.app_context():
-            if not db.one("SELECT 1 FROM users WHERE role='admin'"):
-                db.run("INSERT INTO users(name,email,pw,role,created) VALUES('Admin',?,?,'admin',?)", email, generate_password_hash(pw), now())
+                None if db.URL else (db.INSTANCE / "ADMIN_LOGIN.txt").unlink(missing_ok=True)
+    login, pw = os.environ.get("ADMIN_EMAIL", "").strip().lower(), os.environ.get("ADMIN_PASSWORD") or ""
+    if not (login and pw):
+        return
+    with app.app_context():
+        # used once. A new value in the settings is used once more, so a forgotten password can be changed there.
+        mark = hashlib.sha256(f"{secret_key()}:{login}:{pw}".encode()).hexdigest()
+        seen = db.one("SELECT value FROM facts WHERE key='admin'")
+        if (seen and seen["value"] == mark) or (not seen and db.one("SELECT 1 FROM users WHERE role='admin' AND must_change=0")):
+            return
+        try:
+            set_admin(os.environ.get("ADMIN_NAME") or "Admin", login, pw)
+            db.put("facts", key="admin", value=mark)
+        except Fail as e:
+            print(f"The admin login from the settings was not used: {e.message}", flush=True)
+        except db.Error:
+            db.get().rollback()       # another copy of the app that started at the same moment has just done it
+
+
+# ---------- new videos and circulars online ----------
+CHECKS = {"feeds": 6 * 3600, "aktu": 3 * 3600}
+
+
+def my_turn(name, every):
+    """True for one caller in each period, however many ask at the same time."""
+    t = time.time()
+    db.run("INSERT INTO facts VALUES(?,'0') ON CONFLICT DO NOTHING", "turn:" + name)
+    old = db.one("SELECT value FROM facts WHERE key=?", "turn:" + name)["value"]
+    won = t - float(old) > every and db.run("UPDATE facts SET value=? WHERE key=? AND value=?", str(t), "turn:" + name, old).rowcount == 1
+    db.get().commit()
+    return won
+
+
+@app.get("/api/refresh")
+def api_refresh():
+    """Nothing runs in the background on Vercel, so its daily timer and the students' browsers knock here. It does real work only when it is time, so
+    knocking more often changes nothing."""
+    if ONLINE and my_turn("feeds", CHECKS["feeds"]):
+        save_feed(feeds.fetch_all())
+    if ONLINE and my_turn("aktu", CHECKS["aktu"]):
+        save_circulars(circulars.fetch())
+    return jsonify(ok=True)
 
 
 def save_feed(videos):
@@ -1624,8 +1852,8 @@ def serve(port, message="", host="127.0.0.1"):
     server.run()
 
 
-db.init()
-ensure_admin()
+if not NO_DATABASE:
+    ensure_admin()
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "5000"))

@@ -3,7 +3,7 @@ const A = {};
 A.overview = async (main) => {
   const d = await api("admin/overview"), o = await opts();
   const topic = h("select", { name: "topic" }, h("option", { value: "" }, "Choose a topic"), o.topics.map((t) => h("option", { value: t.id }, `${t.title} (${t.subject})`)));
-  main.replaceChildren(head("Admin overview"), h("div", { class: "stack" }, !d.email_ready && h("p", { class: "note warn" }, "Email is not set up, so OTP codes only appear in the server window. The README shows how to add an email account."),
+  main.replaceChildren(head("Admin overview"), h("div", { class: "stack" }, d.waiting > 0 && h("div", { class: "note warn row between" }, h("b", {}, `${plural(d.waiting, "new student")} waiting for your approval`), h("a", { class: "btn small main", href: "#/admin/students" }, "See them")),
     h("section", { class: "stats" }, [[d.students, "students"], [d.active, "studied this week"], [d.hours + " h", "studied this week"], [d.open, "open help requests"]].map(([a, b]) => h("div", { class: "tight" }, h("b", { class: "big num" }, String(a)), h("span", { class: "soft" }, b)))),
     h("div", { class: "cols" }, h("div", { class: "stack" }, h("section", { class: "card stack" }, h("h2", {}, "Study time, last 14 days"), dayBars(d.days, "by all students")),
       h("section", { class: "card stack" }, h("h2", {}, "Topics students get wrong most"), d.weak.length ? d.weak.map((w) => h("div", { class: "gap" }, h("span", {}, w.title), bar(w.accuracy, "Correct answers"), h("span", { class: "num small" }, pct(w.accuracy)))) : h("p", { class: "soft" }, "Shows up after a few quizzes.")),
@@ -16,26 +16,41 @@ async function giveCode(id, name) {
   const r = await api(`admin/students/${id}/code`, {});
   return h("div", { class: "note good tight" }, h("b", { class: "num", style: "font-size:1.3rem;letter-spacing:.08em" }, r.code), h("span", { class: "small" }, `Give this to ${name} after checking who they are. It works for ${r.minutes} minutes. They use it on Forgot password, “I have a code”.`));
 }
+const askDelete = (s, out, done) => out.replaceChildren(h("div", { class: "note warn stack" }, h("p", {}, `Delete the account of ${s.name} (${s.email})? Their profile, progress and messages go for good. This cannot be undone.`),
+  h("div", { class: "row" }, h("button", { class: "btn small bad", onclick: async () => { try { await api(`admin/students/${s.id}/delete`, {}); toast("Account deleted"); done(); } catch (e) { toast(e.message); } } }, "Yes, delete"), h("button", { class: "btn small", onclick: () => out.replaceChildren() }, "Cancel"))));
+// new accounts that wait for a yes or no
+function waitingBox(changed) {
+  const box = h("div", {}); let seen = "";
+  const draw = async () => {
+    const { students, count } = await api("admin/waiting"), now = students.map((s) => s.id).join();
+    if (now === seen) return; seen = now;
+    const act = (s, a, said) => async (e) => { e.currentTarget.disabled = true; try { await api(`admin/students/${s.id}/${a}`, {}); toast(said); } catch (x) { toast(x.message); } seen = "?"; await draw(); changed(); };
+    box.replaceChildren(students.length ? h("section", { class: "card" }, h("h2", {}, `Waiting for approval (${count})`), students.map((s) => h("div", { class: "item-row", style: "flex-wrap:wrap" }, h("div", { class: "tight", style: "flex:1 1 220px;min-width:0" }, h("b", { style: "overflow-wrap:anywhere" }, s.name), h("span", { class: "soft small", style: "overflow-wrap:anywhere" }, `${s.email}, ${ago(s.created)}`)),
+      h("div", { class: "row" }, h("button", { class: "btn small main", "aria-label": "Approve " + s.name, onclick: act(s, "approve", `${s.name} can log in now`) }, "Approve"), h("button", { class: "btn small bad", "aria-label": "Refuse " + s.name, onclick: act(s, "delete", "Request refused") }, "Refuse"))))) : "");
+  };
+  return { box, draw };
+}
 A.students = async (main) => {
   const body = h("div", {}), search = h("input", { type: "search", placeholder: "Name, email, college or roll number", "aria-label": "Search students" });
   const draw = async () => {
     const { students } = await api("admin/students?q=" + encodeURIComponent(search.value));
     body.replaceChildren(...(students.length ? students.map((s) => {
       const out = h("div", {}); const act = (a) => async () => { try { await api(`admin/students/${s.id}/${a}`, {}); draw(); } catch (e) { toast(e.message); } };
-      return h("details", { class: "card", style: "margin-bottom:10px" }, h("summary", {}, s.name, " ", h("span", { class: "soft", style: "font-weight:400" }, `${s.college || "details not filled"}, streak ${s.streak}`), !s.active && h("span", { class: "tag bad", style: "margin-left:8px" }, "Paused")),
+      return h("details", { class: "card", style: "margin-bottom:10px" }, h("summary", {}, s.name, " ", h("span", { class: "soft", style: "font-weight:400" }, `${s.college || "details not filled"}, streak ${s.streak}`), !s.active && h("span", { class: "tag bad", style: "margin-left:8px" }, "Blocked")),
         h("div", { class: "stack", style: "margin-top:12px" }, h("div", { class: "grid2" }, [["Email", s.email], ["Mobile", s.phone], ["Branch", s.branch], ["Semester", s.semester], ["Roll number", s.roll], ["Passing year", s.grad_year], ["CGPA", s.cgpa], ["Backlogs", s.backlogs], ["Section", s.section], ["City", s.city], ["Gender", s.gender], ["Stay", s.living], ["After college", s.career], ["Biggest problems", s.difficulty], ["Subjects", s.papers], ["Goal", s.goal === "skill" ? s.track : { semester: "Semester exam", gate: "GATE" }[s.goal]], ["This week", hm(s.week)], ["Units done", String(s.units)], ["Joined", day(s.created.slice(0, 10))]].map(([a, b]) => h("div", { class: "tight" }, h("span", { class: "soft small" }, a), h("b", { style: "overflow-wrap:anywhere" }, b === null || b === undefined || b === "" ? "Not added" : String(b))))),
-          out, h("div", { class: "row" }, h("button", { class: "btn small main", onclick: async () => { try { out.replaceChildren(await giveCode(s.id, s.name)); } catch (e) { toast(e.message); } } }, "Give password reset code"), h("button", { class: "btn small" + (s.active ? " bad" : ""), onclick: act(s.active ? "pause" : "resume") }, s.active ? "Pause account" : "Turn account on"))));
+          out, h("div", { class: "row" }, h("button", { class: "btn small main", onclick: async () => { try { out.replaceChildren(await giveCode(s.id, s.name)); } catch (e) { toast(e.message); } } }, "Give password reset code"), h("button", { class: "btn small" + (s.active ? " bad" : ""), onclick: act(s.active ? "block" : "allow") }, s.active ? "Block login" : "Allow login"), h("button", { class: "btn small bad", onclick: () => askDelete(s, out, draw) }, "Delete account"))));
     }) : [h("p", { class: "card soft" }, "No students found.")]));
   };
   let t; search.oninput = () => { clearTimeout(t); t = setTimeout(draw, 250); };
-  main.replaceChildren(head("Students"), h("div", { class: "stack" }, search, body)); await draw();
+  const wait = waitingBox(draw), timer = setInterval(() => wait.draw().catch(() => {}), 20000); S.stop = () => clearInterval(timer);
+  main.replaceChildren(head("Students"), h("div", { class: "stack" }, wait.box, search, body)); await Promise.all([wait.draw(), draw()]);
 };
 A.help = async (main) => {
   const box = h("div", { class: "stack" });
   const draw = (d) => box.replaceChildren(...(d.tickets.length ? d.tickets.map((t) => {
     const out = h("div", {});
     const tools = h("div", { class: "stack" }, h("p", { class: "soft small" }, t.email, t.account ? `, account: ${t.account.name}, ${t.account.college || "no college"}${t.account.roll ? ", roll " + t.account.roll : ""}${t.account.phone ? ", " + t.account.phone : ""}` : ", no account with this email"),
-      t.about && h("div", { class: "note warn row between" }, h("span", {}, `This report is about ${t.about.name}, ${t.about.email}.`), h("button", { class: "btn small", onclick: async () => { await api(`admin/students/${t.about.id}/${t.about.active ? "pause" : "resume"}`, {}); draw(await api("admin/tickets")); } }, t.about.active ? "Pause this account" : "Turn account on")), out,
+      t.about && h("div", { class: "note warn row between" }, h("span", {}, `This report is about ${t.about.name}, ${t.about.email}.`), h("button", { class: "btn small", onclick: async () => { await api(`admin/students/${t.about.id}/${t.about.active ? "block" : "allow"}`, {}); draw(await api("admin/tickets")); } }, t.about.active ? "Block login" : "Allow login")), out,
       h("div", { class: "row" }, t.account && t.kind === "password" && h("button", { class: "btn small main", onclick: async () => { try { out.replaceChildren(await giveCode(t.account.id, t.account.name)); } catch (e) { toast(e.message); } } }, "Give password reset code"),
         h("button", { class: "btn small", onclick: async () => draw(await api("admin/tickets/" + t.id, { status: t.status === "open" ? "closed" : "open" })) }, t.status === "open" ? "Mark as solved" : "Open again")));
     return ticketCard(t, async (message) => draw(await api("admin/tickets/" + t.id, { message })), tools);

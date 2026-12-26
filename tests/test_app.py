@@ -2,6 +2,7 @@
 import datetime as dt
 import os
 import pathlib
+import subprocess
 import sys
 import tempfile
 import time
@@ -10,7 +11,7 @@ from unittest import mock
 
 os.environ["APP_DB"] = os.path.join(tempfile.mkdtemp(), "test.db")
 os.environ.update(ADMIN_EMAIL="admin@test.app", ADMIN_PASSWORD="adminpass1", NO_FEEDS="1")
-for k in ("SMTP_HOST", "SMTP_USER"):
+for k in ("SMTP_HOST", "SMTP_USER", "SMTP_PASS", "EMAIL_OTP"):
     os.environ[k] = ""
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import app as A      # noqa: E402
@@ -18,9 +19,11 @@ import circulars     # noqa: E402
 import clear_students  # noqa: E402
 import db            # noqa: E402
 import feeds         # noqa: E402
-from engine import library
+import mailer        # noqa: E402
+import setup_email   # noqa: E402
+from engine import library, pyq
 from engine import knowledge, language, planner, quiz, recommender   # noqa: E402
-from engine.content import QUESTIONS, TOPICS, goal_groups, goal_weights   # noqa: E402
+from engine.content import QUESTIONS, SUBJECTS, TOPICS, goal_groups, goal_weights   # noqa: E402
 
 TODAY = dt.datetime.now(dt.timezone.utc).date()
 n = 0
@@ -33,12 +36,21 @@ class Web(unittest.TestCase):
         self.assertEqual(r.status_code, ok, r.get_data(as_text=True))
         return r.get_json()
 
+    def join(self, c, name, email):
+        """Sign up, get approved, log in."""
+        form = {"name": name, "email": email, "password": "password1"}
+        self.assertEqual(self.call(c, "signup", form), {"waiting": email})
+        with A.app.app_context():
+            db.run("UPDATE users SET approved=1, active=1 WHERE email=?", email)
+            db.get().commit()
+        return self.call(c, "login", form)["user"]["id"]
+
     def make(self, college="IET Lucknow", sem=5, goal="semester", **kw):
         global n
         n += 1
         c = A.app.test_client()
         c.email = f"s{n}@test.app"
-        c.uid = self.call(c, "signup", {"name": f"Student{n} X", "email": c.email, "password": "password1"})["user"]["id"]
+        c.uid = self.join(c, f"Student{n} X", c.email)
         self.call(c, "student", {"name": f"Student{n} X", "college": college, "semester": sem, "branch": "CSE", "share": kw.pop("share", True), "phone": "9876543210", "roll": f"22002901{n:05d}", **kw.pop("who", {})})
         self.call(c, "goal", {"goal": goal, "subjects": ["DBMS", "WT", "DAA"], "track": "web", "hours": 2, "language": "hi", "ratings": {"DBMS": 1}, **kw})
         return c
@@ -77,7 +89,7 @@ class Web(unittest.TestCase):
         c = self.make()
         x = A.app.test_client()
         sent = []
-        with mock.patch.object(A.mailer, "send", lambda to, s, b: sent.append((to, b))):
+        with mock.patch.object(A.mailer, "send", lambda to, s, b, wait=False: sent.append((to, b))):
             self.call(x, "forgot", {"email": c.email})
             self.call(x, "forgot", {"email": "nobody@test.app"})
         self.assertEqual(len(sent), 1)
@@ -87,6 +99,80 @@ class Web(unittest.TestCase):
         self.call(c, "dashboard", ok=401)                                       # old sessions end
         self.call(A.app.test_client(), "reset", {"email": c.email, "code": code, "password": "password3"}, ok=400)   # single use
         self.call(A.app.test_client(), "login", {"email": c.email, "password": "password2"})
+
+    def test_signup_with_email_code(self):
+        sent, form = [], {"name": "Nia X", "email": "nia@test.app", "password": "password1"}
+        send = lambda to, s, b, wait=False: sent.append((to, b.split("code is ")[1][:6])) or True
+        with mock.patch.object(mailer, "ready", lambda: True), mock.patch.object(mailer, "send", send):
+            x, thief = A.app.test_client(), A.app.test_client()
+            self.assertEqual(self.call(x, "signup", form), {"verify": "nia@test.app"})
+            self.call(thief, "signup", {**form, "password": "stolen-pass"})
+            self.call(x, "dashboard", ok=401)
+            self.call(x, "login", form, ok=401)                                        # no account yet
+            self.assertEqual(self.call(x, "me")["verify"], "nia@test.app")               # still waiting after a page reload
+            self.call(x, "signup/verify", {"code": sent[1][1] if sent[1][1] != sent[0][1] else "x"}, ok=400)      # another browser's code
+            self.call(x, "signup/again", {}, ok=429)
+            self.call(A.app.test_client(), "signup/verify", {"code": sent[0][1]}, ok=404)
+            self.assertEqual(self.call(x, "signup/verify", {"code": sent[0][1]}), {"waiting": "nia@test.app"})
+            self.assertIsNone(self.call(x, "me")["verify"])
+            self.call(thief, "signup/verify", {"code": sent[1][1]}, ok=404)
+            self.call(A.app.test_client(), "login", form, ok=403)                        # the admin still has to approve
+            self.call(A.app.test_client(), "signup", form, ok=409)
+            self.call(A.app.test_client(), "signup", {**form, "email": "a@x.app,b@x.app"}, ok=400)
+
+            y = A.app.test_client()
+            self.call(y, "signup", {**form, "email": "tries@test.app"})
+            for _ in range(5):
+                self.call(y, "signup/verify", {"code": "nope"}, ok=400)
+            self.call(y, "signup/verify", {"code": sent[-1][1]}, ok=400)                  # five wrong tries end the code
+            with A.app.app_context():
+                A.db.run("UPDATE signups SET created=created-60 WHERE email='tries@test.app'")
+                A.db.get().commit()
+            self.call(y, "signup/again", {})
+            with A.app.app_context():
+                A.db.run("UPDATE signups SET expires=1 WHERE email='tries@test.app'")
+                A.db.get().commit()
+            self.call(y, "signup/verify", {"code": sent[-1][1]}, ok=400)                  # too late
+        with mock.patch.object(mailer, "ready", lambda: True), mock.patch.object(mailer, "send", lambda *a, **k: False):
+            z = A.app.test_client()
+            self.call(z, "signup", {**form, "email": "down@test.app"}, ok=502)
+            self.assertIsNone(self.call(z, "me")["verify"])
+
+    def test_logged_in_student_changes_password_by_code(self):
+        c, sent = self.make(), []
+        with mock.patch.object(mailer, "ready", lambda: True), mock.patch.object(mailer, "send", lambda to, s, b, wait=False: sent.append((to, b)) or True):
+            self.assertEqual(self.call(c, "password/code", {}), {"email": c.email, "sent": True})
+            self.assertEqual(sent[0][0], c.email)
+            self.call(c, "reset", {"email": c.email, "code": sent[0][1].split("code is ")[1][:6], "password": "password2"})
+        self.call(c, "dashboard")
+        self.call(A.app.test_client(), "login", {"email": c.email, "password": "password2"})
+        self.call(A.app.test_client(), "password/code", {}, ok=401)
+        with mock.patch.object(mailer, "ready", lambda: True), mock.patch.object(mailer, "send", lambda *a, **k: False):
+            self.call(c, "password/code", {}, ok=502)
+
+    def test_mail_settings(self):
+        class Server:
+            log = []
+            def __init__(self, host, port, timeout): self.log.append((host, port))
+            def __enter__(self): return self
+            def __exit__(self, *a): pass
+            def starttls(self, context): self.log.append(context.check_hostname)
+            def login(self, u, p): self.log.append((u, p))
+            def send_message(self, m): self.log.append(m["To"])
+        with mock.patch.dict(os.environ, {"SMTP_USER": "me@gmail.com", "SMTP_PASS": "abcd efgh ijkl mnop", "EMAIL_OTP": "1"}), mock.patch.object(mailer.smtplib, "SMTP", Server):
+            self.assertTrue(mailer.send("s@test.app", "Hi", "Text", wait=True))
+            self.assertEqual(Server.log, [("smtp.gmail.com", 587), True, ("me@gmail.com", "abcdefghijklmnop"), "s@test.app"])
+            for off in ({"APP_DEMO": "1"}, {"EMAIL_OTP": ""}):
+                with mock.patch.dict(os.environ, off):
+                    self.assertFalse(mailer.ready())
+            env, answers = pathlib.Path(tempfile.mkdtemp()) / ".env", iter(["wrong", "New@Gmail.com"])
+            env.write_text("ADMIN_NAME=Keep\nSMTP_USER=old@gmail.com\n")
+            with mock.patch("builtins.input", lambda *a: next(answers)), mock.patch.object(setup_email.getpass, "getpass", lambda *a: "abcd efgh ijkl mnop"), \
+                    mock.patch.object(setup_email, "save", lambda v, f=setup_email.save: f(v, env)), mock.patch("builtins.print"):
+                setup_email.main()
+            self.assertEqual(env.read_text().splitlines()[0], "ADMIN_NAME=Keep")
+            self.assertIn("SMTP_USER=new@gmail.com\nSMTP_PASS=abcdefghijklmnop", env.read_text())
+            self.assertNotIn("old@", env.read_text())
 
     def test_otp_tries_and_expiry(self):
         c = self.make()
@@ -100,6 +186,48 @@ class Web(unittest.TestCase):
             code = A.new_code(c.uid, "otp", -1)
         self.call(x, "reset", {"email": c.email, "code": code, "password": "password2"}, ok=400)
 
+    def test_admin_approves_blocks_and_deletes(self):
+        a, x, form = self.admin(), A.app.test_client(), {"name": "Omi X", "email": "omi@test.app", "password": "password1"}
+        find = lambda: next((s for s in self.call(a, "admin/waiting")["students"] if s["email"] == form["email"]), None)
+        listed = lambda: [s["active"] for s in self.call(a, "admin/students?q=omi@test")["students"]]
+        for s in self.call(a, "admin/waiting")["students"]:                               # left by other tests
+            self.call(a, f"admin/students/{s['id']}/delete", {})
+        self.call(x, "signup", form)
+        self.assertIsNone(self.call(x, "me")["user"])
+        self.call(x, "login", {**form, "password": "wrong-one"}, ok=401)
+        self.assertIn("not approved", self.call(x, "login", form, ok=403)["error"])
+        self.call(x, "signup", form, ok=409)
+        self.call(A.app.test_client(), "signup", {**form, "email": "second@test.app"})
+        items = [i for i in self.call(a, "notifications")["items"] if i["kind"] == "join"]
+        self.assertEqual([(i["text"], i["link"]) for i in items if not i["seen"]], [("Omi wants to join. 2 students are waiting for you.", "admin/students")])
+        self.assertEqual(listed(), [])
+        self.assertEqual(self.call(a, "admin/overview")["waiting"], 2)
+        for path in ("code", "allow", "block"):                                           # nothing goes around the approval
+            self.call(a, f"admin/students/{find()['id']}/{path}", {}, ok=409)
+        self.call(self.make(), f"admin/students/{find()['id']}/approve", {}, ok=403)
+        self.call(a, f"admin/students/{find()['id']}/delete", {})                         # refused: may ask again
+        self.call(x, "login", form, ok=401)
+        self.call(x, "signup", form)
+        uid = find()["id"]
+        self.call(a, f"admin/students/{uid}/approve", {})
+        self.assertIsNone(find())
+        self.call(x, "login", form)
+        self.assertEqual(listed(), [1])
+        self.call(a, f"admin/students/{uid}/block", {})
+        self.call(x, "tickets", ok=401)                                                   # the open login ends at once
+        self.assertIn("blocked", self.call(x, "login", form, ok=403)["error"])
+        self.call(a, f"admin/students/{uid}/approve", {})                                 # approving again does not unblock
+        self.call(x, "login", form, ok=403)
+        self.call(a, f"admin/students/{uid}/allow", {})
+        self.call(x, "login", form)
+        self.call(x, "tickets", {"subject": "Doubt", "message": "Hello"})
+        self.call(a, f"admin/students/{uid}/delete", {})
+        self.call(x, "tickets", ok=401)
+        self.call(x, "login", form, ok=401)
+        self.assertEqual(listed(), [])
+        self.assertNotIn(form["email"], [t["email"] for t in self.call(a, "admin/tickets")["tickets"]])
+        self.call(a, f"admin/students/{uid}/delete", {}, ok=404)
+
     def test_admin_help(self):
         c, a = self.make(), self.admin()
         self.call(A.app.test_client(), "help/public", {"name": "S", "email": c.email, "college": "IET"})
@@ -112,7 +240,7 @@ class Web(unittest.TestCase):
         t = self.call(a, "admin/tickets")["tickets"][0]
         self.call(a, f"admin/tickets/{t['id']}", {"message": "Hi", "status": "closed"})
         self.assertEqual(self.call(x, "tickets")["tickets"][0]["messages"][-1]["body"], "Hi")
-        self.call(a, f"admin/students/{c.uid}/pause", {})
+        self.call(a, f"admin/students/{c.uid}/block", {})
         self.call(x, "dashboard", ok=401)
 
     def test_level_quiz_and_plan(self):
@@ -240,6 +368,27 @@ class Web(unittest.TestCase):
         for q in ("aaj kya padhu", "meri streak kitni hai", "exam tak ho jayega kya", "xyzzy plugh", "yeh kyun recommend kiya", "mera weak topic"):
             self.assertTrue(self.call(c, "mentor", {"text": q})["text"])
 
+    def test_old_papers(self):
+        c = self.make()
+        d = self.call(c, "papers")
+        self.assertEqual(d["now"], [])
+        self.assertGreater(d["subjects"]["DBMS"]["papers"], 5)
+        for key in d["subjects"]:
+            r = self.call(c, "papers/" + key)
+            self.assertEqual(len(r["papers"]), d["subjects"][key]["papers"], key)
+            self.assertEqual(bool(r["ranking"]), bool(r["papers"]), key)
+            for x in r["ranking"]:
+                self.assertIn(x["study"], TOPICS)
+                self.assertLessEqual(x["papers"], len(r["papers"]))
+                self.assertTrue(all(1 <= q["papers"] <= x["papers"] and set(q["sessions"]) <= set(x["sessions"]) for q in x["ask"]), key)
+        self.assertEqual(self.call(c, "papers/CAL")["old"], A.SUBJECTS["M1"]["name"])
+        self.call(c, "papers/NOPE", ok=404)
+        self.assertTrue(self.call(c, "topic/DBMS.3")["asked"]["rows"])
+        r = self.call(c, "mentor", {"text": "dbms ke important questions batao"})
+        self.assertEqual((r["intent"], r["papers"]), ("papers", "DBMS"))
+        self.assertIn("andaza nahi", self.call(c, "mentor", {"text": "important questions of social media analytics ka"})["text"])
+        self.assertTrue(self.call(c, "mentor", {"text": "important questions"})["papers"])
+
     def test_all_goals_load(self):
         for goal, kw in (("gate", {}), *(("skill", {"track": t}) for t in A.GOALS["skills"])):
             c = self.make(goal=goal, **kw)
@@ -298,14 +447,17 @@ class Web(unittest.TestCase):
         ask = lambda hour: [n for n in c.get("/api/notifications", headers={"X-App": "1", "X-Hour": hour}).get_json()["items"] if "study time" in n["text"]]
         self.assertEqual([len(ask(h)) for h in ("10", "21", "22")], [0, 1, 1])
 
+    @unittest.skipIf(db.URL, "uses its own SQLite file")
     def test_old_database_is_upgraded(self):
         import sqlite3
         path = os.path.join(tempfile.mkdtemp(), "old.db")
         with sqlite3.connect(path) as con:
             con.executescript(db.SCHEMA)
+            con.execute("INSERT INTO users(name,email,pw,created) VALUES('Old','old@test.app','x','2026')")
         with mock.patch.object(db, "PATH", path):
             db.init()
             db.init()
+        self.assertEqual(sqlite3.connect(path).execute("SELECT approved,active FROM users").fetchone(), (1, 1))      # older accounts keep working
         cols = {r[1] for r in sqlite3.connect(path).execute("PRAGMA table_info(profiles)")}
         self.assertTrue(set(db.NEW_COLUMNS) <= cols)
 
@@ -385,6 +537,7 @@ class Web(unittest.TestCase):
         d = self.call(c, "circulars")
         self.assertTrue(d["live"] and d["rows"][0]["important"])
 
+    @unittest.skipIf(db.URL, "uses its own SQLite file")
     def test_owner_makes_the_admin_account(self):
         path = os.path.join(tempfile.mkdtemp(), "own.db")
         mine = {"name": "Owner", "email": "Owner-Admin", "password": "mypassword1"}
@@ -410,6 +563,7 @@ class Web(unittest.TestCase):
             self.call(A.app.test_client(), "login", {"email": "new-id", "password": "another-pass1"})
             self.call(s, "admin/account", {"name": "x", "email": "x-admin", "old": "password1"}, ok=403)
 
+    @unittest.skipIf(db.URL, "uses its own SQLite file")
     def test_a_student_turned_admin_stays_admin(self):
         path = os.path.join(tempfile.mkdtemp(), "turned.db")
         with mock.patch.object(db, "PATH", path), mock.patch.object(db, "INSTANCE", pathlib.Path(path).parent):
@@ -427,6 +581,7 @@ class Web(unittest.TestCase):
             with A.app.app_context():
                 self.assertIsNone(db.one("SELECT 1 FROM users WHERE email='admin@local.app'"))
 
+    @unittest.skipIf(db.URL, "uses its own SQLite file")
     def test_clear_students(self):
         path = os.path.join(tempfile.mkdtemp(), "clear.db")
         with mock.patch.object(db, "PATH", path), mock.patch.object(db, "INSTANCE", pathlib.Path(path).parent):
@@ -449,6 +604,48 @@ class Web(unittest.TestCase):
             self.assertIsNone(self.call(b, "me")["user"])
             self.call(A.app.test_client(), "login", {"email": "owner-admin", "password": "mypassword1"})
 
+    @unittest.skipIf(db.URL, "uses its own SQLite file")
+    def test_admin_login_from_the_settings(self):
+        path = os.path.join(tempfile.mkdtemp(), "settings.db")
+        login = lambda pw, ok: self.call(A.app.test_client(), "login", {"email": "boss-1", "password": pw}, ok=ok)
+        with mock.patch.object(db, "PATH", path), mock.patch.dict(os.environ, {"ADMIN_EMAIL": "Boss-1", "ADMIN_PASSWORD": "first-pass1"}):
+            db.init()
+            A.ensure_admin()
+            boss = A.app.test_client()
+            self.assertEqual(self.call(boss, "login", {"email": "boss-1", "password": "first-pass1"})["user"]["role"], "admin")
+            self.call(boss, "password", {"old": "first-pass1", "new": "own-choice1"})
+            A.ensure_admin()                       # the same settings never undo a password chosen in the app
+            login("own-choice1", 200)
+            os.environ["ADMIN_PASSWORD"] = "second-pass1"
+            A.ensure_admin()
+            login("second-pass1", 200)
+            login("own-choice1", 401)
+            os.environ["ADMIN_PASSWORD"] = "short"
+            A.ensure_admin()
+            login("second-pass1", 200)
+
+    def test_online_refresh_runs_once_in_a_period(self):
+        c = A.app.test_client()
+        with mock.patch.object(feeds, "fetch_all", return_value=[]) as videos, mock.patch.object(circulars, "fetch", return_value=[]) as aktu:
+            self.call(c, "refresh")
+            self.assertEqual(videos.call_count, 0)     # on a laptop a background thread does this
+            with mock.patch.object(A, "ONLINE", True):
+                self.call(c, "refresh")
+                self.call(c, "refresh")
+            self.assertEqual((videos.call_count, aktu.call_count), (1, 1))
+
+    def test_online_reads_the_real_address(self):
+        with A.app.test_request_context(headers={"X-Forwarded-For": "1.2.3.4, 5.6.7.8"}, environ_base={"REMOTE_ADDR": "9.9.9.9"}):
+            self.assertEqual(A.visitor(), "9.9.9.9")
+            with mock.patch.object(A, "ONLINE", True):
+                self.assertEqual(A.visitor(), "1.2.3.4")
+
+    def test_online_without_a_database_says_so(self):
+        code = "import app; r = app.app.test_client().get('/'); print(r.status_code, 'not connected' in r.text)"
+        env = {k: v for k, v in os.environ.items() if k not in ("DATABASE_URL", "POSTGRES_URL", "APP_DB")}
+        out = subprocess.run([sys.executable, "-c", code], cwd=pathlib.Path(A.__file__).parent, env={**env, "VERCEL": "1"}, capture_output=True, text=True)
+        self.assertEqual(out.stdout.split(), ["503", "True"], out.stderr)
+
     def test_delete_account(self):
         c = self.make()
         self.call(c, "account", {"password": "bad"}, "DELETE", ok=400)
@@ -457,6 +654,26 @@ class Web(unittest.TestCase):
 
 
 class Engine(unittest.TestCase):
+    def test_paper_ranking(self):
+        paper = lambda s, *q: {"code": "BCS1", "s": s, "q": list(q)}
+        rows = pyq.rank([[1, "often"], [1, "once"], [2, "old"], [2, "never"]], [paper(2024, [0, 7]), paper(2023, [0, 7], [1, 7]), paper(2017, [0, 7], [2, 7])])
+        self.assertEqual([r["title"] for r in rows], ["often", "once", "old"])
+        self.assertEqual(rows[0]["papers"], 3)
+        t = pyq.backtest()
+        self.assertGreater(t["came"], t["usual"])
+
+    def test_paper_data(self):
+        for key, s in pyq.SUBJECTS.items():
+            self.assertIn(key, SUBJECTS)
+            for p in s["papers"]:
+                self.assertRegex(p["file"], r"^[A-Za-z0-9_.()%&,+' -]+$")
+                self.assertTrue(pyq.FIRST <= p["s"] <= pyq.LAST)
+                self.assertTrue(all(len(q) == 2 and all(isinstance(x, int) for x in q) for q in p["q"]))
+            for t, text, places in s["ask"]:
+                self.assertTrue(t < len(s["topics"]) and 3 < len(text) <= 100 and places, (key, text))
+                self.assertTrue(all(p < len(s["papers"]) and 1 <= m <= 15 for p, m in places), (key, text))
+        self.assertTrue(all(new in SUBJECTS and old in pyq.SUBJECTS for new, old in pyq.LIKE.items()))
+
     def test_bkt_direction(self):
         for p in (0.1, 0.5, 0.9):
             for d in (1, 2, 3):

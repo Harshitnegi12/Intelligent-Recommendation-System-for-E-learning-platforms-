@@ -2,10 +2,11 @@
 import datetime as dt
 import re
 
-from . import language, personal
+from . import language, personal, pyq
 from .content import SUBJECTS, TOPICS
 from .knowledge import SELF_RATING
 
+OLD_PAPERS = re.compile(r"\b(imp|important|pyqs?|repeated|(old|purane|purana|previous|last|pichle)\s+(year\w*\s+|saal\w*\s+)?(question\s+)?(papers?|questions?)|baar\s*baar)\b", re.I)
 HINGLISH = re.compile(r"\b(kya|hai|hain|mujhe|mera|meri|mere|nahi|nahin|nhi|kaise|kaun\w*|kab|kyu|kyun|aaj|bhai|batao|karu|karun|padh\w*|aata|aati|"
                       r"samajh\w*|chahiye|raha|rahi|ho|kitn\w*|ka|ke|ki|se|do|yeh|ye|ab|namaste|shukriya)\b", re.I)
 
@@ -28,6 +29,23 @@ def _sessions(p, say):
     return text
 
 
+def important(message, topics, items, say):
+    """The topics that old papers of one subject asked most."""
+    key = TOPICS[topics[0]]["subject"] if topics else next((TOPICS[i["topic"]]["subject"] for i in items if pyq.subject(TOPICS[i["topic"]]["subject"])), None)
+    if not key or not SUBJECTS[key]["sems"]:
+        return {"text": say("Subject ka naam bhi likho, jaise \"DBMS ke important questions\".", "Write the subject too, like \"important questions of DBMS\".")}
+    d, name = pyq.subject(key), SUBJECTS[key]["name"]
+    if not d:
+        return {"text": say(f"{name} ka koi purana paper nahi mila, isliye main andaza nahi lagaunga.", f"I found no old paper of {name}, so I will not guess."), "papers": key}
+    rows = d["ranking"]
+    if len(topics) == 1:                   # one unit was named
+        rows = [r for r in rows if r["unit"] == TOPICS[topics[0]]["unit"]] or rows
+    n = len(d["papers"])
+    listed = "; ".join(f"{i}. {r['ask'][0]['text'] if r['ask'] else r['title']} ({r['title']}, {r['papers']}/{n})" for i, r in enumerate(rows[:5], 1))
+    return {"papers": key, "text": say(f"{name} ke {n} purane papers mein yeh sabse zyada kaam ke hain: {listed}. Bracket mein topic hai aur woh kitne papers mein aaya.",
+                                       f"From {n} old papers of {name}, do these first: {listed}. The bracket shows the topic and how many papers asked it.")}
+
+
 def answer(message, ctx, weights):
     """Returns (reply, mastery changes). reply = {text, topic?, resources?, intent, confidence}."""
     hi = len(HINGLISH.findall(message)) >= 1
@@ -37,6 +55,9 @@ def answer(message, ctx, weights):
     plan, stats, state = ctx["plan"], ctx["stats"], ctx["state"]
     items = [i for i in plan["items"] if not i["optional"]] or plan["items"]
     out, changes = {"intent": kind, "confidence": round(conf, 2)}, {}
+
+    if OLD_PAPERS.search(message):
+        return {**out, **important(message, topics, items, say), "intent": "papers"}, changes
 
     neg, pos = language.NEGATIVE.search(message), language.POSITIVE.search(message)
     if topics and kind not in ("resource", "explain", "why"):

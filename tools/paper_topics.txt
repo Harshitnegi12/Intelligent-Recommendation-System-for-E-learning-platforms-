@@ -1,0 +1,1027 @@
+# DBMS
+1|DBMS against a file system: advantages and disadvantages|file (processing )?system|file[- ]based|(advantage|disadvantage)s? .{0,30}(dbms|database)
+1|Three-level architecture and data independence (logical and physical)|data independence|three.{0,8}(level|schema)|levels? of (data )?abstraction
+1|Overall structure of a DBMS, its users and the role of the DBA|structure of (the )?(dbms|database)|architecture of (the )?(dbms|database)|components of (dbms|database)|\bdba\b|database administrator|types of users|database users
+1|Data models: hierarchical, network, relational, object based|data models?\b
+1|ER diagram for a given case, and reducing it to tables|e-?\s?r\s?(diagram|model)|entity.relationship|weak entity|strong entity|er-?diagram
+1|Generalization, specialization and aggregation|generali[sz]ation|speciali[sz]ation|aggregation\b(?! func)
+1|Keys: super, candidate, primary and foreign|(super|candidate|primary|foreign) keys?
+2|Relational algebra operations with queries|relational algebra
+2|Tuple and domain relational calculus|relational calculus|tuple calculus|domain calculus
+2|SQL queries on given tables (salary, city, supplier type)|\bsql\b|write .{0,40}quer|find the names? of|employees? who|give all|books issued
+2|Joins: inner, outer, natural, equi|\bjoins?\b(?! dep)
+2|Integrity constraints: entity, referential, domain|integrity constraint|referential integrity|entity integrity|constraints
+2|Views, triggers, cursors and procedures|\btriggers?\b|\bviews?\b|\bcursors?\b|stored procedure|pl/?sql
+3|Functional dependency, closure and Armstrong's axioms|functional dependenc|armstrong|closure of|attribute closure
+3|Canonical (minimal) cover|canonical cover|minimal cover|irreducible
+3|Normal forms 1NF to BCNF, and finding the highest normal form|\b[123] ?nf\b|bcnf|boyce|normali[sz]|normal forms?
+3|Multivalued and join dependency, 4NF and 5NF|multi.?valued dep|join dependenc|\b[45] ?nf\b|\bmvd
+3|Lossless join and dependency preserving decomposition|loss.?less|dependency preserv|decomposition
+4|ACID properties and transaction states|acid|states? of (a )?transaction|transaction states?|properties of (a )?transaction|transaction propert
+4|Serializability: conflict and view, precedence graph test|serializab|serialisab|precedence graph
+4|Recoverable, cascadeless and strict schedules|recoverable|cascad|strict schedule
+4|Log based recovery and checkpoints|log.?based|checkpoint|recovery from|deferred|immediate (database )?modif|\blog\b
+4|Deadlock handling in transactions|deadlock
+4|Distributed database: fragmentation, replication, two phase commit|distributed (data|dbms)|fragmentation|replication|commit protocol|2pc
+5|Two phase locking protocol and its types|two.?phase lock|2pl|lock.?based|locking|\blocks?\b
+5|Timestamp ordering protocol and Thomas write rule|time.?stamp|thomas
+5|Validation based (optimistic) protocol|validation.?based|optimistic
+5|Multiversion schemes and multiple granularity|multi.?version|granul
+# DS
+1|Asymptotic notations and time-space trade-off|asymptotic|big.?oh|time.?space|time complexity|\bomega\b|theta
+1|Address calculation in 1D, 2D and nD arrays (row and column major)|row.?major|column.?major|base address|address of
+1|Sparse matrix and its representation|sparse
+1|Singly linked list: insert, delete, reverse|singl[ey].{0,6}link|reverse (a |the )?(single|link)|linked list
+1|Doubly and circular linked list operations|doubl[ey].{0,6}link|circular(ly)? (link|doubl|single)
+1|Polynomial representation and addition with linked lists|polynomial
+2|Stack operations and applications|\bstacks?\b
+2|Infix to postfix or prefix, and evaluating postfix|infix|postfix|prefix|reverse polish
+2|Tower of Hanoi and recursion (tail recursion, removal)|hanoi|recurs
+2|Queue, circular queue, dequeue: insert and delete|circular queue|\bqueues?\b|deque
+2|Priority queue|priority queue
+3|Binary search against linear search|binary search(?! tree)|linear search|sequential search|index(ed)? sequential
+3|Hashing and collision resolution|hash|collision|probing
+3|Quick sort with an example and its complexity|quick.?sort
+3|Merge sort|merge.?sort
+3|Heap sort, max and min heap|heap
+3|Insertion, selection, bubble, radix, shell and counting sort|(insertion|selection|bubble|radix|shell|counting|bucket) sort|stable sort
+4|Tree traversals, and building a tree from two traversals|in.?order|pre.?order|post.?order|traversal
+4|Binary search tree: insert, delete, search|binary search tree|\bbsts?\b
+4|AVL tree: rotations and insertion|\bavl\b|height balanced
+4|B-tree and B+ tree insertion and deletion|\bb ?[-–]? ?trees?\b|b\+ ?tree|tree of order
+4|Threaded binary tree|threaded
+4|Huffman coding|huffman
+4|Complete, full, extended and strictly binary trees, and their properties|complete binary|full binary|extended binary|strictly binary|expression tree|number of nodes|types of (binary )?tree
+5|Graph representation: adjacency matrix and list|adjacency|representation of graph|represent(ed|ing)? .{0,12}graph
+5|BFS and DFS traversal|\bbfs\b|\bdfs\b|breadth|depth.?first|graph traversal
+5|Minimum spanning tree: Prim and Kruskal|spanning|prim'?s|kruskal
+5|Shortest path: Dijkstra, Warshall, Floyd|shortest path|dijkstra|warshall|floyd|transitive closure
+5|Topological sort, connected components, articulation point|topological|connected component|articulation
+# OS
+1|What an operating system does: functions, services, structure|(functions?|services?|role) .{0,20}(operating system|\bos\b)|define operating system|operating system services|structure of (an )?operating|layered|monolithic|microkernel|kernel
+1|Types of OS: batch, multiprogramming, time sharing, real time, multiprocessor|batch|multi.?programm|time.?shar|real.?time|multi.?process(or|ing)|multi.?task
+1|System calls, dual mode, spooling and buffering|system calls?|dual mode|kernel mode|spool|buffering|reentrant
+2|Critical section problem and Peterson's solution|critical section|peterson|dekker|mutual exclusion|busy wait
+2|Semaphores and test-and-set|semaphore|test.?and.?set|swap instruction
+2|Producer consumer, readers writers and dining philosophers|producer|dining|philosopher|reader|sleeping barber
+2|Inter process communication|inter.?process comm|\bipc\b|message passing|shared memory
+3|Process states, PCB and context switch|process control block|\bpcb\b|process state|state (transition )?diagram|context switch|states of (a )?process
+3|Threads and their types, process against thread|\bthreads?\b
+3|Schedulers: long, short and medium term|schedulers?\b|long.?term|short.?term|medium.?term|dispatcher
+3|CPU scheduling problems: FCFS, SJF, SRTF, priority, round robin|scheduling algorithm|fcfs|\bsjf\b|round.?robin|srtf|gantt|waiting time|turn.?around|cpu scheduling|scheduling criteria|multi.?level queue
+3|Deadlock: conditions, prevention, detection and recovery|deadlock
+3|Banker's algorithm and safe state|banker|safe (state|sequence)|need matrix
+4|Paging, page table and TLB|\bpaging\b|page table|\btlb\b|paged
+4|Segmentation, and paging against segmentation|segment
+4|Internal and external fragmentation, partitions, first and best fit|fragmentation|first.?fit|best.?fit|worst.?fit|partition
+4|Virtual memory, demand paging and page fault|virtual memory|demand paging|effective access|locality
+4|Page replacement: FIFO, LRU, optimal, Belady's anomaly|page replacement|\blru\b|page faults?|belady|reference string|replacement algorithm
+4|Thrashing and working set|thrash|working set
+4|Logical and physical address, bare machine, cache|logical address|physical address|address space|address translation|cache
+5|Disk scheduling: FCFS, SSTF, SCAN, LOOK|disk.?(arm )?schedul|sstf|\bscan\b|c-?scan|c-?look|seek time|cylinder|disk head
+5|File allocation methods and free space management|file allocation|allocation method|contiguous|indexed alloc|linked alloc|free space
+5|File concept, access methods and directory structure|directory|file access|access (method|mechanism)|file (concept|organi|attribute|operation|system)|concept of file
+5|RAID, I/O buffering and disk structure|\braid\b|i/?o (buffer|sub|device|manag)|disk (storage|structure)
+5|Protection and security, access matrix|protection|security|access matrix|access control
+# TOC
+1|DFA design for a given language|\bdfa\b|deterministic finite|design .{0,30}(fa\b|finite)|construct .{0,30}(fa\b|finite auto)
+1|NFA to DFA conversion, and epsilon NFA|\bnfa\b|\bndfa\b|epsilon|non.?deterministic finite
+1|Minimisation of DFA and Myhill-Nerode theorem|minimi[sz]|minimum state|myhill|nerode|equivalent states|distinguishable
+1|Mealy and Moore machines|mealy|moore
+2|Regular expression, and Arden's theorem|regular expression|arden|\bre\b
+2|Kleene's theorem|kleene
+2|Pumping lemma: show a language is not regular|pumping|not regular
+2|Closure and decision properties of regular languages|closure|decision propert|decidab.{0,20}regular
+3|CFG for a given language, derivation and parse tree|context.?free grammar|\bcfg\b|derivation|parse tree|grammar for
+3|Ambiguous grammar, and removing ambiguity|ambigu
+3|Simplification of CFG: useless, unit and null productions|simplif|useless|unit prod|null prod|reduced grammar
+3|Normal forms: CNF and GNF|chomsky normal|greibach|\bcnf\b|\bgnf\b
+3|Chomsky hierarchy|chomsky hier|hierarchy|types? of grammar
+4|PDA design, acceptance by final state and empty stack|push.?down|\bpda\b|\bnpda\b|\bdpda\b
+4|CFG to PDA and PDA to CFG|(cfg|grammar).{0,25}pda|pda.{0,25}(cfg|grammar)|two.?stack
+4|Pumping lemma and closure for context-free languages|context.?free language|\bcfls?\b|not context
+5|Turing machine design, and its variants|turing machine|\btm\b|multi.?tape
+5|Universal Turing machine and Church's thesis|universal turing|\butm\b|church
+5|Halting problem and undecidability|halting|undecidab|unsolvab
+5|Post correspondence problem|post.?s? corres|\bpcp\b
+5|Recursive and recursively enumerable languages|recursively enum|recursive lang|recursive (and|set|func)|enumerab
+# COA
+1|Functional units, bus architecture and bus arbitration|bus (arbitrat|archi|struct|organi)|arbitration|daisy|functional units|types of bus|\bbus\b
+1|Register, bus and memory transfer; multiplexer bus|register transfer|memory transfer|bus transfer|common bus|multiplexer
+1|Processor organisation: general register and stack|general register|stack organi|register organi|register stack|processor organi|accumulator
+1|Addressing modes with an example|addressing mode|effective address
+2|Look-ahead carry adder|look.?ahead|carry adder|fast adder
+2|Booth's multiplication algorithm|booth
+2|Array multiplier and signed operand multiplication|array multipl|multiplier|signed.{0,10}multipl
+2|Division algorithm: restoring and non-restoring|division|restoring
+2|IEEE 754 and floating point arithmetic|floating|ieee|754|mantissa|normali[sz]
+2|ALU design and shift micro-operations|\balu\b|arithmetic logic|logic(al)? shift|shifter|arithmetic shift
+3|Instruction types and formats: zero to three address programs|instruction format|(zero|one|two|three|0|1|2|3)[- ]address|address instruction|types of instruction|evaluate the arithmetic|arithmetic statement
+3|Instruction cycle, its phases and sub-cycles|instruction cycle|fetch|machine cycle|execution of a complete
+3|Hardwired against micro-programmed control unit|hard.?wired|micro.?program|control unit|wilkes|control memory
+3|Horizontal and vertical micro-programming, micro-operations|horizontal|vertical micro|micro.?instruction|micro.?operation|sequencer
+3|RISC against CISC|\brisc\b|\bcisc\b
+3|Pipelining and its hazards, speedup|pipelin|hazard|speed.?up
+4|Cache mapping: direct, associative, set associative|cache|mapping|set.?associative|hit ratio
+4|Virtual memory, page table and page replacement|virtual memory|page (table|fault|replace)|tlb|address space
+4|Memory hierarchy, RAM and ROM chips, 2D and 2.5D|memory hierarchy|\bram\b|\brom\b|2.?1/2|2\.5 ?d|memory organi[sz]ation|semiconductor|memory chip|locality
+4|Auxiliary memory: disk, tape, optical|magnetic (disk|tape)|optical|auxiliary|secondary memory|disk
+5|DMA controller and transfer|\bdma\b|direct memory
+5|Modes of data transfer: programmed, interrupt, DMA|mode.{0,4} of (data )?transfer|programmed i|interrupt.?(driven|initiat)|data transfer
+5|Interrupts: types and priority|interrupt
+5|I/O processor, I/O interface and ports|i/?o (processor|interface|module|port|channel)|input.?output (processor|interface)|\biop\b|peripheral
+5|Serial communication, strobe and handshaking|strobe|handshak|asynchronous|synchronous|serial comm
+# DM
+1|Relations: properties, equivalence, closure, composition|equivalence relation|reflexive|transitive|symmetric|composition of rel|closure of|relation
+1|Sets: identities, power set, Venn diagram, multiset|power set|venn|multi.?set|\bsets?\b
+1|Partial order and Hasse diagram|hasse|poset|partial(ly)? order|partial order
+1|Lattices: bounded, complemented, distributive, modular|lattice
+1|Mathematical induction|induction
+2|Functions: one-one, onto, inverse, composition|bijective|injective|one.?one|onto|inverse func|composition|\bf ?\(x\)|function
+2|Boolean algebra, simplification and Karnaugh map|boolean|karnaugh|k.?map|sum of product|minterm|sop\b
+3|Tautology, contradiction, truth table and equivalence|tautolog|contradiction|truth table|logically equivalent|contingen
+3|Rules of inference and validity of an argument|inference|valid(ity)?\b|argument|conclusion|premis
+3|Converse, inverse and contrapositive|converse|contra.?positive
+3|Predicates and quantifiers|quantifi|predicate
+4|Group: axioms, abelian group, order of an element|\bgroups?\b|abelian|binary operation|\bmonoid|semi.?group
+4|Subgroup, cosets and Lagrange's theorem|sub.?group|coset|lagrange
+4|Cyclic group and permutation group|cyclic|permutation group|generator
+4|Homomorphism, isomorphism and normal subgroup|morphism|normal sub|kernel
+4|Ring, integral domain and field|\brings?\b|\bfields?\b|integral domain
+5|Euler and Hamiltonian graphs|euler|hamilton
+5|Planar graph, Euler's formula and graph colouring|planar|chromatic|colou?ring
+5|Types of graph: bipartite, complete, regular; isomorphism|bipartite|complete graph|regular graph|isomorphi|adjacency|\bgraphs?\b
+5|Trees: binary tree, traversal, properties|binary tree|\btrees?\b|traversal|spanning
+5|Recurrence relation and generating function|recurrence|generating func
+5|Pigeonhole principle, permutation and combination|pigeon|how many|number of ways|combinat|permutations? (and|of)|integers between
+# DAA
+1|Asymptotic notations and analysis of algorithms|asymptotic|big.?oh|\btheta\b|omega|performance of algo|complexity of algo|characteristics of (an )?algo
+1|Recurrences: master method, recursion tree, substitution|recurrence|master('?s)? (method|theorem)|recursion tree|t ?\(n\)
+1|Quick sort and its worst case|quick.?sort
+1|Heap sort and building a heap|heap.?sort|build.?heap|max.?heap|heapify
+1|Merge, shell, counting, radix and bucket sort|(merge|shell|counting|radix|bucket|insertion|comparison).?sort|sorting in linear|stable sort
+2|Red-black tree: properties, insertion and deletion|red.?black|\brb.?tree
+2|B-tree: insertion and deletion|\bb.?tree
+2|Binomial heap: structure and union|binomial (heap|tree)
+2|Fibonacci heap|fibonacci heap
+2|Skip list, trie and tries|skip.?list|\btries?\b
+3|Divide and conquer, Strassen's matrix multiplication, convex hull|strassen|divide.?and.?conquer|convex hull|matrix multiplication
+3|Greedy method and fractional knapsack|greedy|fractional
+3|Minimum spanning tree: Prim and Kruskal|spanning|prim'?s|kruskal
+3|Single source shortest path: Dijkstra and Bellman-Ford|dijkstra|bellman|single.?source|shortest path
+3|Activity selection and task scheduling|activity.?selection|task.?schedul|job.?sequenc
+4|0/1 knapsack with dynamic programming|knapsack
+4|Dynamic programming: matrix chain and longest common subsequence|dynamic prog|matrix.?chain|\blcs\b|common subsequence|optimal binary
+4|All pairs shortest path: Floyd-Warshall|floyd|warshall|all.?pair
+4|Backtracking: N-queens, graph colouring, sum of subsets|backtrack|queens?|colou?ring|sum.?of.?subset|subset sum|hamiltonian
+4|Branch and bound, travelling salesman|branch|travell?ing|\btsp\b
+5|String matching: KMP, Rabin-Karp, Boyer-Moore, naive|string.?match|\bkmp\b|knuth|rabin|boyer|prefix func|pattern
+5|P, NP, NP-hard and NP-complete|np.?hard|np.?complete|\bnp\b|class p\b|polynomial time|vertex cover|clique
+5|Approximation algorithms: vertex cover, TSP, set cover|approximation
+5|Randomised algorithms|randomi[sz]ed
+5|Fast Fourier transform and polynomial evaluation|fourier|\bfft\b
+# CN
+1|OSI model and the work of each layer|\bosi\b|layered|seven.?layer
+1|TCP/IP model, and OSI against TCP/IP|tcp ?/ ?ip|internet model
+1|Network topologies|topolog|\bmesh\b|\bstar\b
+1|Transmission media and transmission impairments|transmission media|guided|coaxial|fib(er|re)|twisted|impairment|attenuation
+1|Switching: circuit, packet, message; multiplexing|switching|multiplex
+1|Goals and uses of networks; hub, switch, router, gateway|goals? of|\bhub\b|\bbridges?\b|repeater|gateway|\brouters?\b|network(ing)? device|\blan\b|types of network
+1|Line coding, bit rate, baud rate, channel capacity|bit rate|baud|manchester|line coding|shannon|nyquist|bandwidth|\bdelay\b
+2|Framing, stuffing and error detection: CRC, checksum, Hamming|\bcrc\b|hamming|checksum|stuffing|error (detect|control|correct)|framing|parity
+2|Sliding window: stop and wait, go back N, selective repeat|sliding|stop.?and.?wait|go.?back|selective repeat|\barq\b|window size
+2|ALOHA: pure and slotted, throughput|aloha
+2|CSMA, CSMA/CD and CSMA/CA|csma|carrier.?sense|collision
+2|Ethernet, token ring, IEEE 802 standards, wireless LAN|ethernet|token|802|wireless lan
+3|IP addressing, subnetting and subnet mask|subnet|ip address|classful|cidr|classless|network address
+3|IPv4 header, and IPv4 against IPv6|ipv4|ipv6|ip header|datagram
+3|Routing: distance vector, count to infinity, link state|routing|distance.?vector|link.?state|count.?to.?inf
+3|ARP, RARP, ICMP, DHCP|\barp\b|rarp|icmp|dhcp|bootp
+3|Congestion control: leaky and token bucket|congestion|leaky|token bucket|quality of service|\bqos\b
+4|TCP and UDP: difference and header format|\btcp\b|\budp\b
+4|TCP connection: three-way handshake and flow control|handshak|connection (establish|manage|release)|flow control|two.?army
+4|Transport layer services and ports|transport layer|port (number|address)|process to process
+5|DNS|\bdns\b|domain name
+5|HTTP, FTP, Telnet, WWW|\bhttp|\bftp\b|telnet|\bwww\b|world wide
+5|E-mail: SMTP, POP, IMAP|smtp|e-?mail|\bpop3?\b|\bimap|\bmime\b
+5|SNMP and network management|snmp|network management
+5|Cryptography and data compression in the application and presentation layer|cryptograph|encrypt|data compression|session layer|presentation layer|\brsa\b|digital signature
+# SE
+1|Software crisis, characteristics and components of software|software crisis|characteristics? of (good |a )?software|software component|importance of software|software engineering
+1|Waterfall, prototype, iterative and evolutionary models|waterfall|prototyp|evolutionary|iterative|incremental
+1|Spiral model|spiral
+1|SDLC phases and quality attributes|sdlc|life.?cycle|quality attribute|phases of
+1|Agile models|agile|scrum|extreme prog|\brad\b
+2|SRS: characteristics and structure|\bsrs\b|requirement specification
+2|Requirement engineering, elicitation; functional and non-functional|requirement
+2|Data flow diagram and ER diagram for a case|data.?flow|\bdfd|entity.relation|\ber diagram
+2|Decision table and decision tree|decision (table|tree)
+2|Feasibility study|feasib
+2|Software quality assurance, ISO 9000 and CMM|\bsqa\b|quality assurance|\biso\b|\bcmm|capability maturity|software quality
+3|Coupling and cohesion|coupling|cohesion|modular
+3|Function oriented and object oriented design, structure charts, top down and bottom up|function.?oriented|object.?oriented|structure chart|pseudo|flow.?chart|top.?down|bottom.?up
+3|Software design: principles, low and high level|software design|design (principle|concept|process)|architectural design|good design
+3|Size metrics: Halstead, function point, cyclomatic complexity|halstead|function point|cyclomatic|metric|lines? of code|\bloc\b
+4|Verification and validation|verification|validation
+4|Black box and white box testing|black.?box|white.?box|structural testing|functional testing|boundary value|equivalence class
+4|Levels of testing: unit, integration, system, acceptance, regression|unit test|integration test|acceptance|regression|alpha|beta test|testing
+4|Test drivers and stubs, reviews and inspection|\bstubs?\b|\bdrivers?\b|walk.?through|inspection|peer review|technical review
+5|Maintenance: need and types|maintenance
+5|Re-engineering and reverse engineering|re.?engineering|reverse eng
+5|COCOMO model and cost estimation|cocomo|cost estimation|effort
+5|Configuration management, version and change control|configuration|version control|change control
+5|CASE tools|\bcase tool|computer aided software
+5|Software risk analysis and management|risk
+# CD
+1|Phases of a compiler, passes and bootstrapping|phases? of (a )?compiler|structure of (a )?compiler|various phases|\bpass|bootstrap|cross.?compiler|interpreter
+1|Lexical analysis, tokens and LEX|lexical|\btokens?\b|\blex\b|lexeme|input buffer
+1|Regular expression to DFA, optimisation of DFA|regular expression|\bdfa\b|\bnfa\b|finite automata
+1|Grammars, ambiguity, parse trees, YACC|ambigu|parse tree|\byacc\b|context.?free|\bbnf\b|\bcfg\b
+2|Shift-reduce parsing, handles and conflicts|shift.?reduce|handle|bottom.?up
+2|Operator precedence parsing|operator.?precedence|precedence func|operator grammar
+2|LL(1), predictive parsing, FIRST and FOLLOW|ll ?\(1\)|predictive|first and follow|top.?down|recursive descent
+2|Left recursion and left factoring|left.?recurs|left.?factor
+2|LR parsers: SLR, CLR, LALR tables|\bslr\b|\bclr\b|lalr|lr ?\([01]\)|\blr\b|canonical|parsing table
+3|Syntax directed translation; synthesised and inherited attributes|syntax.?directed|synthesi[sz]ed|inherited|\bsdt|attributed|annotated
+3|Three address code: quadruples, triples, indirect triples|three.?address|quadrup|triples?\b
+3|Intermediate code forms: postfix, syntax tree, DAG|intermediate|postfix|syntax tree
+3|Translation of arrays, Boolean expressions and control flow; backpatching|backpatch|boolean exp|array ref|switch|case stat|procedure call|while|flow of control
+4|Symbol table: data structures and use|symbol.?table
+4|Runtime storage: activation record, static, stack, heap|activation|run.?time|storage (alloc|organi)|heap alloc|stack alloc|static alloc|scope
+4|Error detection and recovery|error
+5|Basic blocks, flow graph and DAG|basic block|flow.?graph|\bdag\b|directed acyclic
+5|Loop optimisation: code motion, induction variables, unrolling, jamming|loop (opt|jam|unroll|inv)|code motion|induction var|strength
+5|Local and global optimisation, data flow analysis|code optimi|local opt|global (opt|data)|data.?flow|peephole|dead code|common sub|optimi[sz]ation
+5|Code generation: issues and the simple code generator|code generat|target code|register alloc
+# WT
+1|HTML page or form for a given case (tables, frames, lists, links)|html (code|page|form|doc)|\bforms?\b|frameset|\bframes?\b|\btables?\b|html tag|hyperlink|web page
+1|Protocols governing the web, client-server, history of the web|protocols? govern|history of (the )?(web|internet)|client.?server|\bhttp|web (project|team)|strateg|internet service|connecting to
+1|XML: DTD, schema, DOM and SAX parsers|\bxml|\bdtd\b|\bdom\b|\bsax\b|xslt|\bxsl
+2|CSS: types, selectors, box model, positioning|\bcss\b|style.?sheet|box model|selector|bootstrap
+3|JavaScript: objects, functions, form validation, events|java.?script|validat|dialog box|\bevents? hand
+3|AJAX|ajax
+3|Java networking: sockets, InetAddress, URL|socket|inet ?address|datagram|\burl ?conn|networking
+3|Java basics: threads, exceptions, packages, strings, inheritance|thread|exception|packages?\b|inheritance|\bjvm\b|features of java|garbage|interface
+3|Applets and AWT event handling|applet|\bawt\b|swing|layout manager|adapter|listener|button
+4|JavaBeans and Enterprise JavaBeans|java.?bean|\bejb\b|enterprise|session bean|entity bean
+4|JDBC: architecture, drivers and a program|jdbc|prepared.?statement|database connect|result.?set|driver
+4|Node.js and Express, MongoDB|node\.?js|express|mongo|\brest
+5|Servlet: life cycle and a program|servlet
+5|Session tracking and cookies|session track|cookies?|url rewriting|session management|http.?session
+5|JSP: life cycle, implicit objects, tags, directives|\bjsp|implicit object|tag librar|directives|java server page
+# AI
+1|AI: definition, history, applications, Turing test|(define|what is|history|applications?|foundation|goals?) .{0,20}(artificial|\bai\b)|turing test|chinese room
+1|Intelligent agents: structure and types, PEAS|\bagents?\b|\bpeas\b|rational
+1|Computer vision and natural language processing|computer vision|natural language|\bnlp\b|machine translation|speech recog
+2|Uninformed search: BFS, DFS, iterative deepening|uninformed|blind search|breadth|depth.?first|iterative deep|uniform.?cost|bidirectional
+2|Informed search: heuristics, best first, A* and AO*|informed|heuristic|best.?first|\ba ?\*|\bao ?\*
+2|Hill climbing and local search, simulated annealing|hill.?climb|local search|anneal
+2|Game playing: minimax and alpha-beta pruning|mini.?max|alpha|adversarial|game
+2|Constraint satisfaction, state space, water jug, 8-puzzle|constraint satis|\bcsp\b|water.?jug|8.?puzzle|state.?space|missionar|crypt.?arith|production system|problem.?solving
+3|Predicate and propositional logic, converting to FOL|predicate|propositional|first.?order|\bfopl|\bfol\b
+3|Resolution and unification|resolution|unification|skolem|clause
+3|Forward and backward chaining|chaining
+3|Knowledge representation: semantic nets, frames, scripts|knowledge rep|semantic net|frames?\b|scripts?\b|ontolog|knowledge.?base|expert system
+3|Bayes' theorem and Bayesian networks|bayes|probabilistic reason|uncertain
+3|Hidden Markov model|markov|\bhmm\b
+4|Supervised, unsupervised and reinforcement learning|supervised|reinforcement|machine learning|types of learning
+4|Decision trees, statistical learning, naive Bayes, EM|decision tree|statistical learn|naive|expectation|\bem algo|maximum likelihood
+4|Neural networks and learning rules|neural|perceptron|back.?prop
+5|Pattern recognition: system design, features, classification|pattern recog|design principles|statistical pattern|classification
+5|PCA and LDA|principal comp|\bpca\b|linear discrim|\blda\b|dimension
+5|Support vector machine, k-nearest neighbour, k-means|support vector|\bsvm|nearest|k.?means|cluster
+5|Robotics: sensors, planning, perception|robot|localization|sensor|percept
+# ML
+1|Designing a learning system, well-posed problem, history and issues|well.?(posed|defined)|design.{0,20}learning (system|problem|task)|issues in|history of|applications? of machine|perspective
+1|Types of learning: supervised, unsupervised, reinforcement|supervised|types of (machine )?learning
+1|Machine learning against data science, and the common approaches|data science|clustering|approaches
+2|Linear and logistic regression, gradient descent|linear regression|logistic|gradient descent|\bregression
+2|Bayes' theorem, naive Bayes, Bayes optimal classifier|bayes(?!ian (net|bel))
+2|Bayesian belief network and EM algorithm|bayesian (net|bel)|belief net|\bem\b|expectation
+2|Support vector machine: hyperplane, kernels|support vector|\bsvm|hyper.?plane|kernel|margin
+3|Decision tree: ID3, entropy, information gain|decision tree|information gain|entropy|\bid3|c4\.?5|gini|outlook
+3|Inductive bias, overfitting and underfitting, issues in trees|inductive|over.?fit|under.?fit|bias
+3|k-nearest neighbour and locally weighted regression|nearest|\bknn|locally|instance.?based|lazy|eager
+3|Case based learning and radial basis function|case.?based|radial
+3|Concept learning: Find-S, version space, candidate elimination|find.?s\b|version space|candidate elim|concept learn|hypothes
+4|Perceptron, multilayer network and delta rule|perceptron|delta rule|multi.?layer|artificial neural|\bann\b|neural network
+4|Backpropagation|back.?prop
+4|Self organising map|self.?organi|\bsom\b|kohonen
+4|Deep learning and CNN: layers, activation functions|convolution|\bcnn|deep learn|activation|pooling
+5|Reinforcement learning and Q-learning, Markov decision process|reinforcement|q.?learning|markov|deep q
+5|Genetic algorithm: operators, cycle, applications|genetic|cross.?over|mutation|chromosome|offspring
+5|Genetic programming, Learnable evolution (Baldwin, Lamarck)|genetic prog|baldwin|lamarck|evolution
+# DA
+1|Data analytics life cycle and key roles|life.?cycle|key roles|phases? of data
+1|Sources, types and characteristics of data; big data platform|types of data|structured|characteristics of|sources of data|big data|nature of data|4 ?v|five v
+1|Analysis against reporting, modern tools, applications|reporting|modern data|need of data|applications? of data|analytic scal|traditional
+2|Regression, multivariate and Bayesian modelling|regression|multivariate|bayesian
+2|Principal component analysis|\bpca\b|principal comp
+2|Support vector and kernel methods|support vector|\bsvm|kernel
+2|Time series, rule induction, neural networks|time series|rule induction|neural|learning rate|competitive
+2|Fuzzy logic and decision trees, stochastic search|fuzzy|decision tree|stochastic
+3|Data stream model, architecture and sampling|stream (model|manag|process|archi|concept|comput)|data streams?|sampling|dsms
+3|Bloom filter, counting distinct elements (Flajolet-Martin)|bloom|flajolet|distinct|filter
+3|Counting ones, moments, decaying window (DGIM)|\bdgim|moments?\b|decaying|oneness|counting|number of 1|ones in
+3|Real time analytics: sentiment analysis, stock prediction|real.?time|sentiment|stock|rtap
+4|Apriori, frequent itemsets and association rules|apriori|frequent|association rule|market.?basket|support and conf
+4|PCY and limited pass algorithms, large data sets|\bpcy\b|limited pass|main memory|toivonen|\bson\b
+4|k-means and hierarchical clustering|k.?means|hierarch|clustering tech|cluster cent
+4|CLIQUE and PROCLUS, clustering high dimensional data|clique|proclus|high.?dimension|non.?euclid
+5|MapReduce and Hadoop|map.?reduce|hadoop|\bhdfs|yarn
+5|Hive, Pig, HBase and NoSQL databases|\bhive\b|\bpig\b|hbase|nosql|mongo|shard|\bs3\b|\bimpala
+5|Visualization: types, techniques, tools|visuali[sz]
+5|R: import, export, data types, descriptive statistics|\bin r\b|\br (prog|script|stud|gui|func)|data frame|descriptive|exploratory|\busing r\b
+# CC
+1|Cloud computing: definition, evolution, characteristics|(define|definition|what is|evolution|characteristic|features?|advantages?|benefits?|challenges?).{0,40}cloud|elasticity|on.?demand
+1|Parallel and distributed computing principles|parallel|distributed (comput|system)
+2|Service oriented architecture|service.?oriented|\bsoa\b
+2|Web services, REST, SOAP, publish-subscribe|web servi|\brest\b|restful|\bsoap\b|publish
+2|Virtualization: basics, types, implementation levels|virtuali[sz]ation|hypervisor|\bvmm\b|xen|\bkvm
+2|Virtualization of CPU, memory and I/O; disaster recovery|cpu virt|memory.{0,12}virt|i/?o (dev|virt)|disaster|para.?virt
+3|NIST reference architecture and layered cloud design|nist|reference (archi|model)|layered|cloud (computing )?architecture
+3|Service models: IaaS, PaaS, SaaS|\biaas|\bpaas|\bsaas|infrastructure as|platform as|software as|service models?
+3|Public, private, hybrid, community clouds|public|private|hybrid|community|deployment
+3|Cloud storage, storage as a service, Amazon S3|storage|\bs3\b
+4|Resource provisioning and inter-cloud management|provision|inter.?cloud|resource manag|global exchange|load balanc
+4|Cloud security: challenges, SaaS security, governance|security|govern
+4|Identity access management and virtual machine security|\biam\b|identity|access control|virtual machine sec
+5|Hadoop and MapReduce|hadoop|map.?reduce|\bhdfs
+5|Google App Engine|app engine|\bgae\b|google
+5|OpenStack, VirtualBox, AWS and Azure|open.?stack|virtual.?box|\baws\b|amazon|azure|\bec2
+5|Federation in the cloud: levels, services|federat
+# CNS
+1|Security attacks, services and mechanisms|security (attack|servic|mechan|goal)|active|passive|types of attack|x\.?800
+1|Classical ciphers: Caesar, Playfair, Hill, substitution, transposition|caesar|playfair|\bhill\b|substitution|transposition|classical|vigen|monoalph|rail.?fence
+1|Block against stream ciphers; confusion and diffusion|stream cipher|block cipher|confusion|diffusion|shannon
+1|Feistel structure and DES|\bdes\b|feistel|fiestel|double des|triple des|avalanche
+1|Block cipher modes of operation|modes? of operation|\bcbc\b|\becb\b|\bcfb\b
+2|Groups, rings, fields; modular arithmetic; primes|\bgroups?\b|\bfields?\b|\bring|galois|modular|prime (num|factor)|primality|miller
+2|Fermat and Euler theorems, extended Euclid|fermat|euler|euclid|totient|multiplicative inverse
+2|Chinese remainder theorem, primitive root, discrete logarithm|chinese|primitive root|discrete log
+2|AES: structure and round functions|\baes\b|advanced encryption
+2|RSA algorithm with a numerical|\brsa\b
+2|Public key cryptosystem principles|public.?key|asymmetric|symmetric
+3|Message authentication codes|message auth|\bmacs?\b|hmac|authentication (code|requirement|func)
+3|Hash functions, birthday attack and SHA|hash|birthday|\bsha\b|sha.?\d|md5|message digest
+3|Digital signature: ElGamal and DSS|digital sig|\bdss\b|\bdsa\b|elgamal
+4|Diffie-Hellman key exchange|diffie|key exchange
+4|Key distribution, X.509 certificates, PKI|x\.?\s?509|key distrib|certificate|\bpki\b|key manag
+4|Kerberos|kerberos
+4|PGP and S/MIME|\bpgp\b|pretty good|s ?/ ?mime|e-?mail
+5|IP security: AH, ESP, security associations|ip ?sec|ip security|authentication header|encapsulat|\besp\b|security assoc
+5|SSL and secure electronic transaction|\bssl\b|secure socket|electronic trans|\btls\b|dual sig|\bset\b
+5|Intrusion detection, viruses, worms and firewalls|intru|virus|worm|firewall|malicious|trojan|honey
+# PPS
+1|Digital computer block diagram, memory and generations|digital computer|block diagram|generations?|memory hier|components of (a )?computer|\bcpu\b|\bram\b|primary mem
+1|Operating system, compiler, interpreter, assembler, linker, loader|operating system|compiler|interpreter|assembler|linker|loader
+1|Algorithm and flowchart|flow.?chart|algorithm (to|for)|pseudo|characteristics? of (an )?algo|define algorithm
+1|Data types, variables, constants, keywords, tokens, program structure|data types?|identifier|keyword|constant|\btokens?\b|structure of (a )?c|variable
+1|Storage classes|storage class
+2|Operators, precedence and associativity; output of an expression|operator|precedence|associativ|expression
+2|Type conversion and casting|type.?(cast|conver)|implicit|explicit
+2|if-else, nested if and switch; grade or largest number programs|\bif\b.{0,6}else|switch|conditional|largest|leap|grade|percentage|\bbill\b
+2|Number system conversion|binary|hexa|octal|number system|decimal
+3|Loops: for, while, do-while, break and continue|\bloops?\b|do.?while|break|continue|entry control|iterat
+3|Loop programs: prime, Fibonacci, Armstrong, palindrome, factorial, patterns|prime|fibonacci|armstrong|palindrome|factorial|pattern|perfect|reverse|sum of|series
+3|Arrays, and matrix addition and multiplication|\barrays?\b|matri
+3|Structure, union and enumerated types|structures?\b(?! of)|union|enum|employee|student.{0,40}(marks|name)
+3|Strings and string functions|\bstrings?\b|strcpy|strlen|character
+4|Functions: types, call by value and call by reference|call.?by|user.?defined|types of func|function (declar|proto|defin|call)|parameter|actual
+4|Recursion|recurs|hanoi
+4|Searching and sorting: linear, binary, bubble, insertion, selection|search|\bsort|bubble
+5|Pointers, pointer arithmetic, self-referential structures|pointer|self.?refer|linked list
+5|Dynamic memory allocation: malloc, calloc, realloc, free|dynamic mem|malloc|calloc|dynamic alloc
+5|File handling: modes, reading and writing|\bfiles?\b|fopen|fseek|fscanf
+5|Preprocessor, macros, command line arguments|pre.?process|macro|command.?line|#define|#include
+# PY
+1|Python basics: features, interpreted language, programming cycle|programming cycle|interpret|features of|\bide\b|why python|python is
+1|Operators, precedence, floor division, type conversion|operator|precedence|floor|type conver|expression|boolean
+1|Variables, data types, memory management, PEP 8|variable|data types?|memory|pep|immutable|mutable|identifier
+2|Conditional statements and loops, break, continue, pass|\bloops?\b|break|continue|\bpass\b|\bif\b.{0,8}el|\bwhile\b|conditional|range
+2|Number programs: prime, Fibonacci, factorial, Armstrong, patterns|prime|fibonacci|factorial|armstrong|pattern|palindrome|divisible|leap
+3|Lists, tuples, sets and dictionaries|\blists?\b|tuples?|dictionar|\bsets?\b|sequence|comprehension
+3|String slicing and methods|strings?\b|slic|vowel|character
+3|Functions: arguments, scope, recursion, higher order, lambda|function|lambda|recurs|scope|argument|hanoi|parameter
+4|File operations: open, read, write, seek, with|\bfiles?\b|seek|read ?line
+4|Exception handling and assertions|exception|assert|\btry\b
+4|Modules, abstract data types, classes and objects, inheritance|\bmodules?\b|abstract data|\bclass(es)?\b|inherit|object|polymorph|overload
+4|Searching and sorting: linear, binary, selection, merge|search|\bsort|merge
+5|NumPy and Pandas|numpy|pandas|data.?frame|series
+5|Matplotlib|matplot|plot
+5|Tkinter and GUI|tkinter|\bgui\b|widget
+# M1
+1|Eigenvalues and eigenvectors, diagonalisation|eigen|diagonal|characteristic (root|value|vector)
+1|Cayley-Hamilton theorem: verify and find the inverse|cayley|caley|characteristic equation
+1|Rank of a matrix: echelon and normal form|\brank\b|normal form|echelon
+1|Consistency and solution of a system of linear equations|system of (linear )?eq|consisten|x ?\+ ?y ?\+ ?z|unique solution|no solution
+1|Complex, Hermitian and unitary matrices, inverse, linear dependence|hermitian|unitary|orthogonal|linear(ly)? (dep|indep)|elementary (row|trans)|inverse of|nilpotent|idempotent
+2|Leibnitz theorem and nth derivatives|leibni[tz]|nth der|n ?th diff|\byn\b|y ?n ?\+ ?[12]|successive|y ?\(?n
+2|Curve tracing|trace the|curve tracing|asymptote|symmetry of
+2|Euler's theorem for homogeneous functions|homogeneous|euler
+2|Partial derivatives and total derivative|partial der|total der|∂|u ?= ?f ?\(|du ?/ ?d|if u ?=|if z ?=
+3|Jacobian and functional dependence|jacobian|functional(ly)? (rel|dep)
+3|Maxima, minima and Lagrange's multipliers|maxima|minima|maximum|minimum|lagrange|extreme|stationary|rectangular (box|parallel)|dimensions of
+3|Taylor's and Maclaurin's series in two variables|taylor|maclaurin|expand
+3|Errors and approximation|error|approximat
+4|Change of order of integration|chang.{0,6} (of )?(the )?order|order of integ
+4|Double and triple integrals; change to polar coordinates|double integ|triple|polar|∫|evaluate .{0,20}(integral|dx)
+4|Area and volume by multiple integrals|volume|area (of|bounded|enclosed|between|common|included)|centre of grav|center of grav|mass of
+4|Beta and Gamma functions, Dirichlet's integral, Liouville's extension|beta|gamma|dirichlet|liouville|β|Γ
+5|Directional derivative and gradient|directional|gradient|grad\b|normal (to|vector)
+5|Divergence and curl; solenoidal and irrotational fields|curl|solenoid|irrotational|divergence of|scalar potential|\bdiv\b
+5|Green's theorem|green
+5|Stokes' theorem|sto[ck]e
+5|Gauss divergence theorem|gauss|divergence theorem
+5|Line, surface and volume integrals, work done|line integral|surface integral|work done|f ?\. ?d ?r|flux
+# M2
+1|Linear differential equations with constant coefficients (CF and PI)|constant co|particular integral|\bp\.?i\.?\b|complementary|d ?[23²³]? ?[-+] ?\d?d?.{0,8}\) ?y|solve the diff
+1|Variation of parameters|variation of para
+1|Cauchy-Euler equation, changing the independent variable, normal form|cauchy.?euler|independent variable|normal form|homogeneous linear|x ?2 ?d ?2 ?y|known solution|part of
+1|Simultaneous differential equations|simultaneous|dx ?/ ?dt
+1|Series solution, Frobenius; Legendre and Bessel functions|series solution|frobenius|legendre|bessel|solution in series|recurrence|p ?n ?\(x\)|j ?n ?\(x\)
+2|Laplace transform: properties, unit step, periodic function|laplace tr|unit step|periodic|shifting|existence|\bl ?\{
+2|Inverse Laplace and convolution theorem|convolution|inverse laplace
+2|Solving differential equations with Laplace transform|using laplace|by laplace|laplace.{0,30}(solve|equation)|solve.{0,40}laplace
+3|Fourier series, half range sine and cosine series|fourier|half.?range|euler.?s formula
+3|Convergence of a series: ratio, Raabe, comparison tests|converg|ratio test|raabe|cauchy.?s root|comparison test|sequence
+4|Analytic function: Cauchy-Riemann equations, Milne-Thomson|analytic|cauchy.?ri|milne|harmonic
+4|Conformal mapping and bilinear transformation|conformal|bilinear|mobius|möbius|mapping|invariant|cross.?ratio|image of
+5|Cauchy's integral theorem and formula|cauchy.?s? (integral|theo)|integral formula|along the path|∮
+5|Taylor's and Laurent's series|laurent|taylor
+5|Residues, poles, contour integration|residue|contour|\bpoles?\b|singularit|zeros of
+3|Partial differential equations: method of separation, wave and heat equations|partial diff|separation|wave eq|heat|laplace eq|\bpde|steady|charpit|lagrange
+# M3
+1|First order PDE: Lagrange's and Charpit's method|lagrange|charpit|partial diff|\bpde|p ?2? ?\+ ?q
+2|Wave, heat and Laplace equations; separation of variables|separation|wave eq|heat|laplace eq|\brod\b|stretched|string|steady|vibrat
+2|Fourier transform: sine, cosine and complex|fourier
+2|Z-transform and difference equations|z.?trans|difference eq
+1|Laplace transform|laplace tr|convolution
+4|Analytic functions, Cauchy's integral, residues|analytic|cauchy|residue|laurent|contour|harmonic|\bpoles?\b|conformal
+3|Moments, skewness and kurtosis|moment|skew|kurtosis
+3|Curve fitting by least squares|least sq|fit (a|the)|curve fit|normal equation|best fit
+3|Correlation and lines of regression|correl|regression
+3|Binomial, Poisson and normal distributions|binomial|poisson|normal dist|probability
+3|Tests of significance: chi-square, t, F|chi.?sq|t.?test|f.?test|significan|hypoth|x2
+4|Roots of equations: bisection, regula falsi, Newton-Raphson|newton.?raph|regula|bisection|false pos|real root|secant|\broot\b|iteration method
+4|Interpolation: Newton, Lagrange, divided difference|interpol|divided diff|forward diff|backward diff|lagrange'?s formula|difference table|from the following (table|data)|missing
+5|Numerical integration: trapezoidal and Simpson's rules|simpson|trapez|numerical integ|weddle
+5|Runge-Kutta, Euler, Picard, Milne methods|runge|euler|picard|milne|dy ?/ ?dx|predictor
+5|Linear systems: Gauss-Seidel, LU, Crout|gauss.?s|seidel|\blu\b|crout|jacobi|elimination|system of eq
+# M4
+1|First order PDE: Lagrange's equation and Charpit's method|lagrange|charpit|cauchy.?s method of char|first order partial|non.?linear partial|p ?2? ?\+ ?q
+1|Linear PDE with constant coefficients: CF and PI|constant co|homogeneous|(solve|find).{0,30}partial|particular integral|complementary|∂|d ?2? ?[-+] ?\d?d ?'|partial diff|\bpde|classify|parabolic|elliptic
+2|Method of separation of variables|separation
+2|Wave equation: stretched string|wave eq|stretched|string|vibrat|displac
+2|Heat equation and Laplace equation|heat|laplace eq|\brod\b|steady|temperature|\bplate\b|transmission line|telegraph
+2|Fourier transform and its use|fourier tr|sine trans|cosine trans
+3|Moments, skewness, kurtosis and moment generating function|moment|skew|kurtosis|\bmgf\b
+3|Curve fitting by least squares|least sq|fit (a|the)|curve fit|fitting
+3|Correlation, rank correlation and regression lines|correl|regression
+4|Probability, Bayes' theorem, random variables and density function|probability (dens|mass|func)|random var|bayes|expect|\bp\.?d\.?f|bag|dice|cards?\b|probability that
+4|Binomial, Poisson and normal distributions|binomial|poisson|normal dist|defective|mean and variance|normally
+5|Tests of hypothesis: t, F, chi-square, ANOVA|chi.?sq|t.?test|f.?test|significan|hypoth|anova|variance.{0,12}class|\bsample|null
+5|Control charts and statistical quality control|control (chart|limit)|quality control|\bx ?(bar)?.{0,6}chart|p.?chart|\bc.?chart|under control
+# PHY
+1|Black body radiation, Planck's law, Wien and Rayleigh-Jeans|black.?body|planck|wien|rayleigh.?j|stefan
+1|de Broglie waves, matter waves, Davisson-Germer|broglie|matter wave|davisson|phase velocity|group velocity|wave.?particle|uncertainty
+1|Schrodinger wave equation; wave function|schr[oö]?d|wave func|time.?(in)?dep|normali[sz]
+1|Particle in a one dimensional box|one.?dim|potential (box|well)|particle in|infinite
+1|Compton effect|compton
+1|Special relativity: Michelson-Morley, Lorentz transformation, length and time|michelson|lorentz|relativ|inertial|length contr|time dil|frame|proper|postulate
+1|Mass variation and mass-energy relation|mass.?energy|e ?= ?mc|variation of mass|rest mass|kinetic energy|mass of
+2|Maxwell's equations and displacement current|maxwell|displacement current|continuity|ampere
+2|Electromagnetic wave equation in free space; transverse nature|free space|electro.?magnetic wave|transverse|em wave
+2|Poynting theorem and vector|poynting
+2|Skin depth, conductors and dielectrics|skin|depth of pen|conducting medium|dielectric|dia|para ?mag|ferro|hysteresis|magnetic mat
+3|Interference: coherent sources, thin films, wedge|coheren|thin film|wedge|interfer|colou?r|fringe
+3|Newton's rings|newton.?s? ring|rings
+3|Diffraction: single slit, intensity of maxima|single slit|fraunh|diffraction|successive max
+3|Diffraction grating, resolving and dispersive power|grating|resolv|dispersive|rayleigh.?s? crit|absent spectra|missing order
+3|Polarisation: double refraction, Nicol, specific rotation|polari[sz]|double ref|nicol|specific rot|polarimeter|quarter|calcite|optical(ly)? act|ordinary
+4|Optical fibre: acceptance angle, numerical aperture|acceptance|numerical aper|core|cladding|total internal
+4|Types of fibre, losses, dispersion, communication|step.?index|graded|single mode|multi.?mode|attenuation|dispersion|losses|fib(er|re) comm|types of .{0,10}fib
+4|Laser: Einstein coefficients, population inversion, properties|einstein|stimulated|spontan|population|metastable|laser (light|beam|action)|pumping|main comp
+4|Ruby, He-Ne and semiconductor lasers|ruby|he.{0,3}ne|helium|three.?level|four.?level|semi.?conductor laser
+4|Holography|holo
+5|Superconductivity: Meissner effect, type I and II, BCS|super.?cond|meissner|critical (temp|field|mag)|\bbcs\b|cooper
+5|Nanomaterials: quantum dots, synthesis, carbon nanotubes|nano|quantum (dot|wire|well)|sol.?gel|buck|top.?down|bottom.?up|\bcnt
+# CHEM
+1|Molecular orbital theory: diagrams, bond order, magnetism|molecular orb|bond order|\bmot?\b diag|\bmot\b|paramag|bonding
+1|Liquid crystals|liquid cryst|nematic|smectic
+1|Graphite, fullerene, nanomaterials|graphite|fulleren|nano|carbon nan|diamond
+1|Crystals: unit cell, Bragg's law, band theory|unit cell|bragg|\bbcc\b|\bfcc\b|\bscc\b|band theory|packing|crystal (struct|latt)|defects?|solids
+2|UV, IR and NMR spectroscopy|spectro|\bnmr\b|\bir\b|\buv\b|chromophore|auxochrome|chemical shift|absorption|lambert|beer|raman|stretching|vibration
+2|Stereochemistry: optical and geometrical isomers, conformations|isomer|chiral|enantio|diaster|optical(ly)? act|conformation|r ?/ ?s|r and s|e ?/ ?z|stereo
+2|Reaction mechanisms: SN1, SN2, named reactions|\bsn ?[12]|cannizz|beckmann|hofmann|diels|substitution|elimination|carbocation|mechanism of|markov|reaction intermed
+3|Nernst equation, electrochemical and concentration cells|nernst|electro.?chemical (cell|series)|galvanic|electrode|\bemf\b|electrolytic|cell potential|concentration cell
+3|Batteries: lead acid, lithium; fuel cells|batter|lead.?acid|lead.?storage|fuel cell|lithium
+3|Corrosion: mechanism and protection|corros|rust|cathodic prot|sacrific
+3|Phase rule and one component water system|phase rule|water system|degrees? of freedom|component|triple point|phase diagram|eutectic
+4|Hardness of water: units, EDTA method, numerical|hardness|hard water|edta|alkalin|\bppm
+4|Softening: lime-soda, zeolite, ion exchange, reverse osmosis|lime|zeolite|ion.?ex|reverse osm|soften|permutit|demineral
+4|Boiler troubles|boiler|scale and|sludge|caustic emb|priming|foaming
+4|Calorific value, Dulong's formula, bomb calorimeter|calorific|calorimeter|dulong|\bgcv|\bncv|\bhcv|\blcv
+4|Coal analysis: proximate and ultimate; biogas|proximate|ultimate|\bcoal\b|bio.?gas|biomass|fuel|octane|cetane|knock
+4|Cement, plaster of Paris, lubricants, refractories|cement|plaster|lubric|refractor|setting|glass
+5|Polymers: classification, polymerisation mechanisms|polymeri[sz]|thermo.?(plast|sett)|classif.{0,20}polym|copolymer|tacticity|molecular weight|homopoly
+5|Preparation and uses of nylon, rubbers, Teflon, Bakelite and others|nylon|teflon|bakelite|buna|neoprene|vulcan|rubber|dacron|terylene|pmma|pvc|kevlar|lucite|orlon|preparation
+5|Conducting and biodegradable polymers, composites|conducting pol|bio.?degrad|composite
+5|Organometallics and Grignard reagent|grignard|organo.?met|lithium alum|lialh
+# OEE
+1|KVL, KCL, mesh and nodal analysis|mesh|nodal|kirch|\bkvl\b|\bkcl\b|node|loop
+1|Star-delta transformation|star.{0,12}delta|delta.{0,12}star|equivalent resistance
+1|Thevenin's and Norton's theorems|th[ei]ven|norton
+1|Superposition theorem|super.?pos
+1|Maximum power transfer theorem|maximum power|power transfer
+1|Circuit elements: linear, bilateral, active, sources|bilateral|unilateral|passive|active|linear|ideal (volt|curr)|source trans|lumped
+2|RMS, average, form and peak factor|\brms\b|r\.?m\.?s|average value|form factor|peak factor|wave ?form
+2|Series and parallel RLC circuits, phasors, impedance|r.?-?l.?-?c|\br-l|\br-c|impedance|phasor|admittance|coil|inductan|in parallel
+2|Resonance, quality factor and bandwidth|resonan|quality factor|q.?factor|bandwidth
+2|Power factor: causes and improvement|power factor
+2|Three phase: line and phase values, star and delta|three.?phase (sys|bal|supp|circ|load)|line (curr|volt|val)|phase (curr|volt|val)|star.?conn|delta.?conn|balanced
+2|Two wattmeter method; measuring instruments|watt.?meter|ammeter|pmmc|moving (iron|coil)|instrument|multiplier|shunt
+3|Transformer: principle, EMF equation, equivalent circuit|e\.?m\.?f\.? eq|equivalent circuit|transformer|turns? ratio|mutual
+3|Transformer losses, efficiency, OC and SC tests; auto-transformer|efficien|losses|open.?circuit|short.?circuit|regulation|auto.?trans|all.?day
+3|Magnetic circuits, B-H curve and hysteresis|magnetic circ|b-?h|hysteres|reluct|mmf|flux|permeab
+4|DC machines: EMF, torque, types, speed control|d\.?\s?c\.? (mach|mot|gen|shunt|ser)|back e|armature|commut|shunt (mot|gen)|speed control
+4|Three phase induction motor: slip, torque-slip, starting|induction mot|\bslip\b|rotating mag|torque
+4|Single phase induction motor: starting methods|single.?phase (ind|mot)|self.?start|split|capacitor start|ceiling
+4|Synchronous machines|synchronous|alternator|v.?curve|synchronous cond
+5|Switchgear: fuse, MCB, ELCB, MCCB; earthing|\bfuse|\bmcb|\belcb|\bmccb|switch.?gear|earthing|grounding|circuit breaker
+5|Batteries, cables, wiring and energy bill|batter|cable|wire|wiring|energy cons|bill|tariff
+5|Power system layout, grid and supply|power system|grid|transmission|single line|substation|generation
+# OEC
+1|PN junction diode: V-I characteristics, breakdown, resistance|p.?-?n.? junc|v.?-?i char|diode (eq|curr|char)|depletion (layer|reg|width)|breakdown|barrier|avalanche|zener (and|break)|ideal diode|doping|semiconductor
+1|Rectifiers: half, full wave, bridge; ripple and filter|rectif|ripple|\bpiv\b|filter
+1|Zener diode as a voltage regulator|zener|regulat
+1|Clippers, clampers and voltage multipliers|clipp|clamp|multiplier|doubler
+1|Special diodes: LED, LCD, photo, tunnel, varactor|\bled\b|\blcd\b|photo.?d|tunnel|varactor|schottky|solar cell|light emit
+2|BJT: configurations, characteristics, alpha-beta relation|\bbjt|transistor|common (base|emitter|coll)|\bce\b|\bcb\b|\bcc\b|alpha|α
+2|BJT biasing and amplifier, stability|bias|stability|amplifier|early effect|h.?param
+2|JFET: construction, characteristics, Shockley's equation|\bjfet|\bfet\b|shockley|pinch|field effect|transconduct
+2|MOSFET: enhancement and depletion type|mosfet|mos\b
+3|Ideal op-amp, CMRR, slew rate, virtual ground|ideal op|cmrr|slew|virtual g|op.?-?amp|operational amp|offset|open loop
+3|Op-amp circuits: inverting, summing, differential, integrator|inverting|summ|adder|subtract|integrat|differentiator|comparator|unity gain|voltage follower|output voltage|differential
+4|Number systems and codes, complements|binary|hexa|octal|number sys|complement|\bbcd\b|gray|decimal|base
+4|Boolean algebra, logic gates and K-map|boolean|\bgates?\b|k.?-?map|karnaugh|nand|\bnor\b|minterm|sop\b|minimi|simplif|don.?t care|f ?\(
+5|Communication system: block diagram, need for modulation|communication sys|need (for|of) mod|noise|block diagram of .{0,20}comm|elements of
+5|Amplitude, frequency and phase modulation, modulation index|modulat|carrier|side.?band|\bam\b|\bfm\b
+5|Wireless: cellular, satellite, radar, mobile generations|cellular|satellite|radar|\bgsm|wireless|\blte|bluetooth|wi.?fi|\biot\b|sensor
+5|Instruments: digital voltmeter, multimeter, CRO|voltmeter|multimeter|\bcro\b|oscillosc|cathode ray|lissaj|\bdso|measure
+# OME
+1|Shear force and bending moment diagrams|shear force|bending|\bsfd|\bbmd|beam
+1|Stress, strain, elastic constants, stress-strain curve|stress|strain|poisson|modul|elastic|hooke|young
+1|Forces, friction, free body diagram, trusses|friction|free body|truss|\bforces?\b|moment of|equilib|lami
+2|IC engines: two and four stroke, petrol and diesel|stroke|engine|\bsi\b|\bci\b|petrol|diesel|otto
+2|Hybrid and electric vehicles|electric veh|hybrid|\bev\b
+3|Refrigeration: vapour compression, COP, tonne|refriger|\bcop\b|vapou?r comp|tonne
+3|Air conditioning and psychrometry|air.?cond|window|psychro|humidity|comfort|dew|wet bulb
+4|Fluid properties, Pascal's law, Bernoulli, continuity|fluid|pascal|bernou|contin|viscos|manomet|newton.?s law
+4|Turbines and pumps|turbine|pump|pelton|kaplan|francis|hydraulic|centrifug
+5|Measurement: errors, accuracy, gauges, instruments|error|accura|precis|calip|micromet|gauge|bourdon|transduc|thermo.?c|measure|rotameter|strain gau|sensitiv
+5|Mechatronics: control systems, sensors, actuators|mechatron|open.?loop|closed.?loop|control sys|actuator|sensor|cam|gear|robot|control valve|pneum
+# EVS
+1|Ecosystem: structure, components, food chain, energy flow|eco.?system|food (chain|web)|biotic|energy flow|trophic|ecological pyr|pyramid
+1|Definition and scope of environment; environmental education|scope|multi.?disc|environmental (edu|stud)|awareness|segments of|components? of environ|atmosphere|biosphere
+1|Biodiversity: value, threats, conservation|bio.?divers|species|endanger|hot.?spot|in.?situ|ex.?situ|wild.?life
+1|Biogeochemical cycles: carbon, nitrogen, water|(carbon|nitrogen|hydro\w*|water|phosph\w*|sulph\w*|geochem\w*) cycle|cycling
+2|Water resources, drinking water and diseases|water res|drinking|water.?borne|source of water|sources of water|fluorid|rain.?water|water (qual|cons|short)|ground.?water
+2|Energy resources: renewable and non-renewable|renewable|energy (res|sour)|solar|bio.?gas|hydrogen|nuclear|fossil|wind energy|conventional
+2|Forest, mineral and land resources|forest|mineral|\bland\b|soil|deforest|mining|natural res
+3|Water pollution|water poll|\bbod\b|\bcod\b|eutroph|sewage|waste ?water
+3|Air pollution and its control|air poll|smog|particulate|vehic|automobile
+3|Noise, soil, thermal and radioactive pollution|noise|thermal poll|radio.?act|land poll|soil poll|marine
+3|Solid waste, hazardous and e-waste management|solid waste|waste manag|hazard|e-?waste|garbage|incinerat|landfill|compost|recycl|bio.?medical
+4|Global warming and the greenhouse effect|global warm|green.?house|climate|kyoto
+4|Acid rain and ozone layer depletion|acid rain|ozone|\bcfc
+4|Population growth, urbanisation, animal husbandry|population|urbani|animal hus|industriali
+5|Environmental impact assessment|impact assess|\beia\b|impact stat
+5|Sustainable development|sustain
+5|Environment protection acts, role of government and NGOs|\bacts?\b|\bngos?\b|legal|legislat|initiative|government|protection
+5|Women and children, value education, environmental ethics|women|child|human (health|right|pop)|value edu|ethic
+# UHV
+1|Need, content and process of value education; self exploration|value edu|self.?explor|natural accept|experiential|right underst|guidelines|competence|need for
+1|Happiness and prosperity, basic human aspirations|happi|prosper|aspiration|deprived|\bshd\b|\bsvdd|physical facil|animal cons|human cons|method.{0,20}fulfil
+2|Human being as co-existence of Self and Body|self.{0,4}('|\)|i\b)|\bbody\b|co-?exist.{0,20}(self|body)|material|needs of|activit(y|ies) .{0,20}self|imagin|desire|thought|expectation|sensation|preconditioning
+2|Sanyam, svasthya and programme for health|sanyam|health|swasth|svasth|regulation
+3|Trust, respect and the foundational feelings in relationship|trust|respect|feeling|affection|gratitude|reverence|glory|love|care\b|relationship|differentiation|intention|justice|family
+3|Comprehensive human goal, undivided society, universal order|human goal|undivided|universal (human )?order|society|harmony in|five dimension|dimension
+4|Four orders of nature: characteristics and interconnectedness|four orders|orders? (of|in) nature|natural char|recycl|material order|plant|animal order|human order|mutual|innateness|activity.{0,12}order|nature
+4|Existence as co-existence; units in space|existence|\bspace\b|holistic|submerged|gross
+5|Ethical human conduct and professional ethics|ethic|profession|conduct|competen|corrup|whistle
+5|Holistic technologies, production and management|technolog|produc|eco.?friendly|management model|management sys|holistic (tech|alt)|humanistic|transition|strateg
+# TC
+1|Technical communication: definition, features, difference from general|features? of (tech|eff)|technical (comm|writ|lang)|general (comm|writ)|scientific|nature|scope
+1|Process and flow of communication, barriers, encoding and decoding|flow of|barrier|process of comm|communication process|encod|decod|cycle|channel|noise
+1|LSRW and word formation, style in writing|word form|\blsrw|vocabul|style|synonym|homophone|affix|jargon|reader
+2|Reports: types, structure and a sample|reports?\b
+2|Proposals: types and structure|proposal
+2|Business letters, job application and resume, email, memo|letters?\b|resume|\bcv\b|job app|e-?mail|memo|notice|minutes|cover
+2|Technical paper, thesis, dissertation, synopsis|thesis|dissert|paper|synopsis|project report|abstract
+3|Presentation: audience analysis, clarity, visuals|present|audience|visual|clarity|structur
+3|Speech and public speaking, stage fright, sales presentation|public sp|stage|speech|confidence|persuas|fear|sales
+4|Interview skills: preparation and types|interview
+4|Group discussion, seminar, conference, meeting|group disc|\bgd\b|seminar|confer|meeting|symposi|negotiat
+4|Listening and critical reading|listen|critical|reading
+5|Body language, kinesics, paralinguistics, voice dynamics|body lang|kinesic|para.?l|voice|proxem|non.?verbal|pitch|chronem|haptic|gesture|eye
+5|Personality attributes and professional skills|personal|soft skill|emotional|attribut|leader|time manag|team
+# SOFT
+1|Grammar: sentence types, transformation, correction, concord|sentence|correct|gramm|tense|clause|voice|direct|preposition|concord|article|punctuat
+1|Vocabulary: synonyms, antonyms, one word, idioms|synonym|antonym|one.?word|idiom|homophon|vocabul|prefix|suffix|phras
+2|Listening: types, active listening, barriers|listen
+2|Speaking: speech, intonation, stress, phonetics|speak|intonat|phone|stress|pronun|accent|speech|vowel|consonant
+3|Writing: letters, email, report, resume, paragraph|letter|e-?mail|report|resume|paragraph|writ(e a|ing)|notice|application|essay|reading
+4|Presentation: planning, audience, strategies|present|audience|public
+4|Non-verbal communication and voice dynamics|body lang|non.?verbal|kinesic|voice|proxem|para.?l|gesture
+4|Communication: process, types, barriers, levels|communicat|barrier|channel
+5|Group discussion and interview|group disc|interview
+5|Leadership, team work, conflict and negotiation|leader|team|conflict|negotia|motivat|time manag
+5|Emotional intelligence, values, attitude, creativity|emotion|attitude|value|creativ|critical|belief|confiden|etiquette|personality|soft skill|stress manag
+# PCTW
+1|Technical communication: features, and difference from general or literary writing|features? of tech|technical (comm|writ)|language of lit|language as|scientific|literature|general wri
+1|Communication: process, flow, barriers|barrier|flow of|process of comm|communication|channel|grapevine
+2|Sentence construction, correction and word formation|sentence|word form|correct|directed|homophone|one word|synonym|antonym|idiom|phras|affix|prefix
+2|Paragraph development: methods and unity|paragraph|unity|coheren
+2|Business letters, job application, resume|letter|resume|\bcv\b|application|memo|e-?mail
+2|Technical reports, proposals, papers and thesis|report|proposal|thesis|dissert|technical paper|synops
+3|Presentation strategies, audience and visual aids|present|audience|visual|seminar|speech|public
+3|Body language, voice dynamics, paralinguistics|body lang|kinesic|voice|para.?l|proxem|non.?verbal|gesture|pitch|intonat
+4|Listening and speaking skills, interview, group discussion|listen|speaking|interview|group disc|negotiat|reading
+5|Value based essays from the old syllabus (science, culture, humanism)|essay|philosoph|science|snow|dyson|culture|humanis|aspect|author|two cultures|pollutant|necessary
+# DE
+1|K-map and Quine-McCluskey minimisation|k.?-?map|karnaugh|quine|mccluskey|tabul|minimi|don.?t care|\bpos\b|\bsop\b|boolean func|simplif
+1|Number systems, codes, Hamming code, complements|hamming|gray|complement|number sys|\bbcd\b(?! add)|\bcodes?\b|parity|convert|hexa|octal|excess
+1|Logic gates and universal gates|\bgates?\b|nand|\bnor\b|universal
+2|Adders and subtractors: full, parallel, BCD, look-ahead|adder|subtract|look.?ahead
+2|Multiplexer, demultiplexer, decoder, encoder|multiplex|\bmux|decoder|encoder
+2|Magnitude comparator and multiplier|comparator|magnitude|multiplier
+3|Flip-flops: types, conversion, race around, master-slave|flip.?flop|race|master|latch|excitation
+3|Counters: ripple, synchronous, mod-N, ring and Johnson|counter
+3|Shift registers|shift|register
+4|Synchronous sequential circuits: state diagram and table|state (dia|tab|red|ass)|sequential|sequence|mealy|moore|clocked
+4|Asynchronous circuits: hazards, races, flow table|asynchron|hazard|fundamental mode|flow table|critical race
+5|Logic families: TTL, CMOS, ECL; fan-in and noise margin|logic famil|\bttl|cmos|\becl|fan.?(in|out)|noise|propagation|totem|figure of merit
+5|Memory and programmable logic: ROM, PLA, PAL|\brom\b|\bram\b|\bpla\b|\bpal\b|programmable|memory|fpga
+# COI
+1|Preamble, and the making and features of the Constitution|preamble|constituent|salient|historical|making of|drafting|features of|government of india act|sources? of (the )?(indian )?const
+1|Fundamental rights, duties and directive principles|fundamental|directive|duties|dpsp|article (14|19|21|32)
+1|Citizenship, federal nature, basic structure, amendment|citizen|federal|unitary|basic struct|amend|secular|rule of law
+2|President, Prime Minister, Governor: powers and functions|president|prime min|governor|cabinet|council of min|executive
+2|Parliament and state legislature, passing a bill|parliament|legislat|lok sabha|rajya|\bbill|speaker|assembly
+2|Supreme Court and High Court: judges, powers, judicial review|supreme|high court|judges?|judici|court|writ|\bpil\b
+4|Emergency provisions and Election Commission|emergency|election|\bfinance comm|\bupsc
+4|Local bodies: Panchayati Raj and municipalities|panchay|municip|73rd|74th|local
+3|Sources of law, legal system, tribunals, ADR|sources? of law|legal sys|tribunal|arbitrat|\badr\b|contract|\btort|criminal|civil
+3|Right to Information, Lokpal and Lokayukta|information act|right to info|\brti\b|lok.?pal|ayukt
+3|Intellectual property: patent, copyright, trademark|intellectual|patent|copyright|trade.?mark|\bipr\b
+3|IT Act, cyber crime, digital signature|cyber|digital sig|it act|information tech|electronic|hack
+5|Business organisations: company, partnership, sole trader|compan|partnership|sole|business org|\bllp|corporat|share.?hold|annual gen|director|memorandum
+5|E-governance and government schemes|e-?gov|make in|start.?up|scheme|niti|digital india|planning comm
+# ITK
+1|Vedic society, varna, ashrama, purushartha|varna|ashram|purush|vedic|society|caste|marriage|sanskar|family
+1|State, kingship and saptanga; administration|saptang|kingship|state|admini|republic|council|polity|arthash|taxation|maurya|gupta
+1|Position of women in ancient India|women
+2|Languages, scripts, Vedas, Upanishads, epics|script|sanskrit|\bveda|upanish|ramayan|mahabh|literature|language|puran|pali|prakrit|tamil|kautil|gita
+3|Buddhism and Jainism|buddh|jain|mahavir
+3|Six darshanas and yoga|darsh?an|philosoph|\byoga|seven limb|eight|nyaya|vedant|samkh|orthodox|sapta
+3|Bhakti and Sufi movements|bhakti|sufi
+3|Socio-religious reform movements|reform|brahmo|arya sam|raja ram|vivek
+4|Science, astronomy, mathematics, medicine, metallurgy|astronom|mathemat|medicine|ayurved|science|metall|chem|aryabh|technolog|charak|sushrut
+4|Trade, agriculture, water management, crafts|trade|agricul|water man|craft|transport|irrigat
+5|Architecture, sculpture and painting|architect|sculpt|paint|temple|stupa|cave|harapp|indus|mughal|pottery|seal
+5|Dance, music, theatre, cinema|dance|music|theat|cinema|puppet|martial
+5|Fairs, festivals, awards and heritage|fair|festiv|award|heritage|\btouris|calendar|coin|unesco
+# CG
+1|Raster and random scan displays, CRT, shadow mask|raster|random scan|\bcrt\b|shadow mask|frame buffer|display|refresh|resolution|aspect ratio|pixel|bitmap
+1|Bresenham's line algorithm and DDA|bresen|\bdda\b|line draw|line gener|line algo
+1|Mid-point circle and ellipse algorithms|circle|ellipse|mid.?point
+2|2D transformations and homogeneous coordinates|translat|rotat|scaling|shear|homogen|2.?d trans|transformation|reflection (about|of|matrix)|mirror
+2|Window to viewport transformation|viewport|view.?port|window.to
+2|Line clipping: Cohen-Sutherland, Liang-Barsky|cohen|liang|line clip|clipp
+2|Polygon and text clipping: Sutherland-Hodgman, Weiler|polygon clip|hodge?man|weiler|text clip|curve clip
+3|3D transformation and rotation about an axis|3.?-?d|three.?dim|arbitrary axis
+3|Projections: parallel and perspective, vanishing points|project|perspect|vanish|oblique|isometric
+4|Bezier curves: properties and problems|bezier|bézier|blending
+4|B-spline, Hermite, cubic splines, quadric surfaces|spline|hermite|quadric|polygon mesh|blobby|continuity
+5|Hidden surface removal: back face, z-buffer, A-buffer, scan line|hidden|back.?face|buffer|depth|visible|scan.?line|area sub|painter
+5|Illumination models, Phong and Gouraud shading|illumin|phong|gouraud|specular|diffuse|ambient|shading|colou?r mod
+5|Filling: flood fill and boundary fill|flood|boundary fill|filling|inside
+# OOSD
+1|OOP features, and OOP against procedural programming|object.?oriented prog|procedur|features|encapsul|abstraction|polymorphism|characteristics
+1|Object modelling: links, associations, aggregation, generalisation|associat|\blinks?\b|aggregat|generali[sz]|multiplicity|object (model|dia)|inheritance mod
+1|UML: need, principles and conceptual model|\buml\b|principles of model|model
+2|Structural diagrams: class, object|class dia|package dia|structural|advanced class|classifier
+2|Behavioural diagrams: use case, sequence, collaboration, state, activity|use.?case|sequence|collabor|state (dia|mach|chart)|activity|interaction|call.?back|broadcast
+2|Component and deployment diagrams|component|deploy
+3|OOAD, structured analysis (SA/SD), JSD|sa ?/ ?sd|structured an|\bjsd|jackson|analysis and design|object.?oriented (ana|des)|\booa|\bood\b|\bomt|three models|rumbaugh
+3|Mapping object models to code, translating to SQL|mapping|translat|implement(ing|ation)|object.{0,10}(language|code)
+4|C++ basics: tokens, scope resolution, inline, call by reference, namespace|inline|scope res|call by|namespace|reference|default arg|token|manipul|structure|\bcasting|typecast|data type|array|string
+4|Function and operator overloading, friend function|overload|friend
+5|Constructors and destructors, this pointer|construct|destruct|this pointer|\bthis\b|static|dynamic (mem|obj)|pointer
+5|Inheritance: types, virtual base class|inherit|virtual base|derived|visibility|access spec
+5|Virtual functions, overriding, abstract classes, exceptions, templates|virtual|overrid|abstract|exception|template|binding
+# SC
+1|Soft computing against hard computing|hard comp|soft comp|hybrid|neuro.?fuzzy
+1|Neuron models, ANN architectures, activation functions|biological|architect|activation|neuron|artificial neural|neural net|\bann\b
+1|Associative memory: auto and hetero, BAM, Hopfield|associative|\bbam\b|hopfield|memor
+1|Learning: supervised, unsupervised, reinforcement|supervised|learning (rule|meth|tech)|hebb|reinforce|competitive
+2|Perceptron, XOR problem, multilayer network|perceptron|\bxor|multi.?layer|adaline|linear.?sep|single.?layer
+2|Back propagation: algorithm, factors, applications|back.?-? ?prop|learning rate|momentum|training
+3|Fuzzy sets against crisp sets, properties and operations|crisp|fuzzy set|propert.{0,12}fuzz|fuzzy (oper|rel)|union|intersection|composition|max.?min|cartesian
+4|Membership functions, fuzzification and defuzzification|member|fuzzific|defuzz|centroid
+4|Fuzzy inference: rules, implications, fuzzy controller|infer|implicat|if.?then|rules?\b|controller|mamdani|fuzzy (log|sys|algo)
+5|Genetic algorithm: cycle, flow chart, applications|genetic|\bga\b|working princ|flow.?chart
+5|GA operators: selection, crossover, mutation, encoding|cross.?over|mutation|roulette|selection|encod|fitness|chromo|inherit|reproduc
+# IP
+1|Fundamental steps and components of image processing|fundamental|components|steps|block dia|applications?
+1|Sampling, quantisation, pixel relationships|sampl|quanti|neighb|adjacen|connectiv|distance|pixel|resolution
+1|2D DFT, DCT and other transforms|\bdft|\bdct|fourier|transform(?!ation)|walsh|haar|hadamard
+2|Grey level transformations, bit plane slicing, histogram|grey|gray|histogram|bit.?plane|contrast|negative|log |power.?law|piecewise|thresholding func
+2|Smoothing and sharpening filters: spatial and frequency domain|smooth|sharpen|low.?pass|high.?pass|butter|gaussian|spatial|laplacian|homomorph|frequency
+3|Image restoration: degradation model, noise|restor|degrad|noise|enhancement
+3|Mean, order statistics, inverse and Wiener filters|wiener|inverse filt|mean filt|median|order.?stat|harmonic|adaptive|band.?(rej|pass)|notch
+4|Edge, line and point detection; Hough transform|edge|line det|point det|hough|sobel|prewitt|canny|gradient
+4|Thresholding and region based segmentation|threshold|region|segment|watershed|split
+4|Morphology: dilation, erosion, opening, closing|dilat|erosion|morpho|opening|closing|boundary extr|skelet|thinning
+5|Image compression: redundancy, coding, JPEG|compress|redundan|huffman|jpeg|arithmetic|lzw|\brun.?len
+5|Representation, chain codes, recognition, colour models|chain|descript|represent|recogni|pattern|colou?r|classif
+# DWDM
+1|Data warehouse: characteristics, architecture, against a database|warehouse|warehousing|differen.{0,20}database|subject.?orient
+1|Schemas: star, snowflake, fact constellation|star|snow|constell|schema
+1|Multidimensional model and concept hierarchy, data cube|multi.?-? ?dim|concept hier|cube|\bmart|roll.?up|drill
+2|Warehouse building: planning, parallel processing, distributed implementation|planning|parallel|distributed|client.?server|cluster sys|hardware|metadata|implementation|warehousing (strat|soft|manag)
+3|Data mining: definition, functionalities, KDD process|data mining (func|task)|\bkdd|knowledge disc|motivation|define data min|what is data min|functionalit
+3|Pre-processing: cleaning, integration, reduction, discretisation|clean|pre-?.?process|noisy|integrat|reduction|discreti|missing|binning|normali[sz]|compress|transformation|numerosity
+4|Classification: decision tree, Bayesian, neural networks|decision tree|classif|bayes|neural|\bid3|information gain|nearest|back.?prop
+4|Clustering: k-means, hierarchical, density and grid based|cluster|k.?means|dbscan|cure|chameleon|optics|sting|clique|hierarch
+4|Association rules and Apriori|associat|apriori|support|confidence|itemset|market
+5|OLAP: ROLAP, MOLAP, HOLAP|olap
+5|Web, spatial and temporal mining|web mining|spatial|temporal|text min|multimedia
+5|Visualisation, warehouse testing, backup, tuning, security|visuali|testing|backup|recovery|tuning|security|aggregat|historical
+# BD
+1|Big data: Vs, types, drivers, platform, architecture|\bv.?s\b|five|characteristic|types of|structured|platform|architecture|what is big|define big|features|drivers|challenge|history|evolution
+1|Big data analytics: applications, tools, security, ethics|analytic|application|security|priva|ethic|audit|tools?\b|technolog
+2|Hadoop: components, history, streaming, ecosystem|hadoop (comp|eco|stream|pipe|arch)|components? of hadoop|history of hadoop|apache hadoop|scaling|hadoop
+2|MapReduce: working, job run, shuffle and sort, types|map.?-? ?reduce|shuffle|mapper|reducer|input format|\bjob|unit test
+3|HDFS: design, blocks, replication, read and write|hdfs|distributed file|replicat|block|name.?node|data.?node|heartbeat|serial|avro|flume|sqoop
+3|Setting up and managing a Hadoop cluster|cluster|configur|benchmark|maintenance|monitor|cloud
+4|YARN, federation, high availability|yarn|federation|high avail|resource man|schedul|\bmrv2|fair
+4|NoSQL and MongoDB operations|no.?sql|mongo|document|crud|capped
+4|Spark and Scala: RDD, architecture|spark|scala|\brdd|closure|inherit
+5|Pig, Hive, HBase, ZooKeeper|\bpig\b|hive|hbase|zoo.?k|\bgrunt|hql|rdbms|column
+# BC
+1|Blockchain: definition, blocks, transactions, history|(what|define|explain).{0,20}block.?chain|\bblocks?\b|transaction|ledger|relational|components?|architecture|merkle|genesis|ecosystem|principle
+1|Cryptographic basics: hash, digital signature|hash|digital sig|cryptograph|public.?key|key pair|immutab
+1|Bitcoin basics: double spending, scripts, mining|bitcoin|double.?spend|mining|miner|script|crypto.?curr|wallet
+1|Permissioned and permissionless models, public and private|permission|private bl|public bl|consortium
+2|Consensus: requirements, Proof of Work, Proof of Stake|consensu|proof of|\bpow\b|\bpos\b
+2|Byzantine fault tolerance, PBFT, RAFT, Paxos|byzan|pbft|raft|paxos|fault|asynchron
+3|Hyperledger Fabric: architecture, channels, chaincode|hyper.?ledger|fabric|channel|chain.?code|composer|membership|identit|endors
+3|Smart contracts and Ethereum|smart.?con|ethereum|contract
+4|Financial software, settlements, insurance, trade finance|financ|settle|insur|bank|\bkyc|payment|trade|capital
+4|Supply chain and provenance|supply|provenance|goods|track
+5|Government: digital identity, land records, public distribution|land|government|identi|public dist|voting|social wel|tax
+5|Security, privacy and scalability issues|security|privac|scalab|threat|energy|advantage|limitation|challenge
+# DC
+1|Lossless and lossy compression, performance measures|loss.?less|lossy|compression (tech|ratio|algo)|measure of perf|need of|data compress|distortion
+1|Models: physical, probability, Markov, composite source|composite|markov|physical mod|probability mod|modeling|modelling|\bmodels?\b
+1|Uniquely decodable codes, prefix codes, Kraft inequality|unique|prefix|kraft|mcmillan|fano
+2|Huffman coding: algorithm, minimum variance, adaptive|huffman|minimum var|sibling|entropy|average length|redundancy
+2|Golomb, Rice and Tunstall codes|golomb|rice|tunstall
+2|Applications: text, image and audio compression|audio|text comp|facsimile|run.?length|image comp|jbig|jpeg|mh\b|burrows|move.?to
+3|Arithmetic coding: tag, decoding, against Huffman|arithmetic|\btag\b|binary code
+3|Dictionary techniques: LZ77, LZ78, LZW|\blz|dictionar|digram|sliding|gif
+3|Prediction with partial match (PPM), CALIC|partial match|\bppm|calic|exclusion|context
+4|Uniform and non-uniform quantisation|uniform|scalar|quanti[sz]ation (prob|noise|error)|companded|midrise|quantizer
+4|Adaptive quantisation, Jayant quantiser|adaptive quant|jayant|adapt
+5|Vector quantisation: advantages, LBG algorithm|vector|\blbg|linde|buzo|codebook|gray algo
+5|Tree structured and lattice vector quantisers|tree.?str|lattice|pyramid|polar|structured|multistage|gain.?shape
+# IOT
+1|IoT: definition, vision, conceptual framework, architecture|architect|framework|(define|what|basis|vision).{0,25}(iot|internet of)|m2m|components|examples|applications? of (iot|int)
+2|Sensors, actuators, RFID|sensor|actuator|rfid|\bdht|led\b
+2|Embedded platforms: Arduino, Raspberry Pi and others|arduino|raspberry|beagle|galileo|board|platform|arm cortex
+3|Wireless technologies, MAC and routing protocols|mac prot|protocol|wireless|zigbee|bluetooth|ad.?hoc|routing|gateway|6lowpan|\bmqtt|\bcoap|connectiv|aggregat|deploy
+4|Programming the Arduino: sketch, libraries, interfacing|program|sketch|library|ide\b|interfac|serial|shield|emulat
+5|Challenges: design, security, development|challenge|secur|privac|issue
+5|Applications: smart city, home, agriculture, health|smart|health|agricul|city|home|industr|metering|environment|garbage|surveill|transport
+# DDA
+1|Mobile apps: need, preliminary considerations, architecture|prelimin|requirement|need|mobile app|cost|third.?party|importance|market|effective
+1|Embedded systems design|embedded
+2|User interface design, touch and gestures, quality|user interface|\bui\b|gesture|touch|quality|multimodal|voice|understanding
+2|Performance, constraints, architecture of apps|constraint|perform|memory|architecture|responsive|usab|scal
+3|Data persistence, multimedia and web access|persist|database|multimedia|web access|notification|file|data (stor|acc)
+4|Android: architecture, activities, intents, services|android|activit|intent|manifest|dalvik|fragment|broadcast|service
+4|Location, social media, packaging and deployment|location|gps|social|packag|deploy|calendar|address book|distribut
+5|iOS: architecture, Objective-C, Swift, Xcode|\bios\b|objective|swift|xcode|cocoa|iphone|apple
+# NLP
+1|NLP: applications, levels, evaluating systems|applicat|levels|evaluat|understanding|knowledge|organi[sz]ation|study of lang|introduction|natural lang
+1|Morphology, n-grams, smoothing, spelling|morph|n.?-?gram|smooth|spell|perplex|corpus|token|stem|entropy|regular exp
+2|Part of speech tagging|part.?of.?-? ?speech|\bpos\b|tagg
+2|Context-free grammar, top-down and bottom-up parsing, chart parsing|context.?free|top.?-? ?down|bottom.?-? ?up|chart|pars|\bcfg|earley|\bcyk
+2|Probabilistic CFG, best first parsing|probabilis|pcfg|best.?first|estimat
+2|Augmented grammars, features, transition networks|augment|transition|\batn|feature|unificat|auxiliary|gap|movement|preferen
+3|Semantics: logical form, word senses, ambiguity, lambda|semantic|logical form|word sense|ambigu|lambda|thematic|wordnet|disamb|quantif
+4|Speech basics: phonetics, spectrum, frequency|phonet|spectr|speech (sound|prod|fund)|frequency|fourier|acoustic|vocal|filter
+5|Speech analysis: LPC, distance measures, time warping|\blpc|linear predict|warping|distance|cepstr|\bplp|distortion|alignment|normali
+5|Hidden Markov model for speech: Baum-Welch, Viterbi|markov|\bhmm|baum|viterbi|observation
+# DL
+1|Machine learning basics: linear models, SVM, regression|machine learning|linear|\bsvm|support|regression|perceptron|loss
+1|Training a network: back propagation and gradient descent|back.?prop|gradient|training|learning rate
+2|Deep against shallow networks, history, probabilistic theory|shallow|history|deep (net|learn)|probabilis|semi.?sup|batch|neuroscience
+2|CNN: layers, architecture, pooling|convolution|\bcnn|pooling|fully|filter|activation|non.?linear
+2|GAN|\bgan|adversarial
+3|Dimensionality reduction: PCA, LDA, autoencoders|dimension|\bpca|\blda|auto.?enc|manifold|metric
+3|CNN architectures: AlexNet, VGG, Inception, ResNet|alex|\bvgg|incept|resnet|res.?net|hyper.?param|initiali
+4|Optimisation: non-convex, generalisation, stochastic|optimi|generali|convex|stochast|spatial trans
+4|RNN and LSTM, word embeddings, language models|recurrent|\brnn|lstm|language mod|word|reinforce|sequence
+5|Case studies: ImageNet, detection, captioning, face recognition|image|caption|face|facial|detection|audio|wavenet|bioinfo|segment
+# CYB
+1|Cybercrime: definition, types, who the criminals are|cyber.?crime|criminal|classif.{0,15}crime|cyber.?stalk|cyber.?space|\bfraud
+1|Information systems: types, need for information security|information sys|types of (info|sys)|need (of|for) (info|sec)|information sec|development of info|importance of info
+1|Threats to information systems, CIA, assurance|threat|\bcia\b|confiden|assurance|integrity|vulnerab
+1|Risk management and security risk analysis|risk
+2|Mobile and wireless device security, credit card frauds|mobile|wireless|credit|smart.?ph|bluetooth|laptop|registry
+3|Attacks: DoS, phishing, SQL injection, keyloggers, buffer overflow|denial|\bdos\b|\bddos|phish|sql inj|key.?log|buffer|identity|password|spoof|social eng|cross.?site|scripting
+3|Viruses, worms, Trojan horses, backdoors, malware|virus|worm|trojan|malware|back.?door|logic bomb|spyware|steganog|ransom|malicious
+3|Access control and authentication, biometrics|access con|authent|biometr|password
+3|Firewall, IDS and VPN|firewall|intrusion|\bids\b|\bvpn|virtual priv
+3|Cryptography: symmetric, asymmetric, digital signature|cryptog|symmetric|public.?key|digital sig|encrypt|\brsa\b|key exch|certificate
+3|Secure application and system development, disposal, backup|application (sec|dev)|secure (dev|info|arch)|development life|dispos|back.?up|downloadable|physical sec|\bcctv|hardening
+3|E-commerce and e-mail security, electronic payment|e-?.?commerce|electronic (pay|cash|comm|data)|e-?mail sec|\bset\b|\bedi\b
+4|Computer and digital forensics, chain of custody|forensic|custody|evidence|e-?mail (trac|for)
+5|Security policies: need, types, WWW and e-mail policy|polic|security stand|\biso\b
+5|Cyber laws, IT Act, intellectual property, licence|cyber.?law|it act|\blaws?\b|intellectual|copyright|patent|licen|\bipr|trade.?mark|semiconductor
+4|Operating system and program security, race conditions, sandboxing|operating sys|sandbox|race|privilege|system call|unix|untrust|confinement|\bvm\b|isolation|error 404|hijack
+3|Web security model, browser isolation, site request forgery|browser|web (sec|app)|forgery|\bcsrf|\bxss|\bhttps?\b|threat model|\btls|\bdns|bgp|routing
+# NM
+1|Floating point numbers, errors and their propagation|floating|errors?\b|significant|round|truncat|propagat|normali[sz]ed
+2|Roots: bisection, regula falsi, Newton-Raphson, rate of convergence|bisect|regula|newton.?-?.?raph|secant|iteration|real root|rate of conv|convergence|\broot\b
+2|Bairstow, Birge-Vieta and complex roots|bairstow|birge|vieta|muller|quadratic factor|graeffe|polynomial (eq|x)
+3|Interpolation: Newton, Gauss, Stirling, Lagrange, divided difference|interpol|forward diff|backward diff|divided diff|stirling|bessel|lagrange|central diff|difference table|missing
+4|Numerical differentiation|numerical diff|derivative|first and second|dy ?/ ?dx at
+4|Integration: trapezoidal, Simpson, Weddle, Gauss|simpson|trapez|weddle|gauss.?leg|integral|quadrature|\bdx\b|boole
+5|ODE: Euler, Picard, Runge-Kutta, Milne, boundary value|euler|picard|runge|milne|taylor|boundary value|differential eq|predictor|dy ?/ ?dx
+5|Linear systems: Gauss elimination, Seidel, Jacobi|gauss.?(elim|sei|jor)|jacobi|linear eq|system of
+5|Curve fitting, least squares, Chebyshev approximation|least|curve fit|\bfit\b|chebysh|approximat|regression|spline
+5|Statistical tests and quality control|hypoth|chi.?sq|quality con|correl|time series|forecast|frequency
+# EDS
+1|Data structures: types, algorithm properties, asymptotic notation|asymptot|big.?oh|complexity|types of data|data struct|abstract data|space.?time|time.?space
+1|Array address calculation, sparse matrix|row.?maj|column.?maj|address|sparse|matri|\barrays?\b
+2|Linked lists: singly, doubly, circular operations|linked|polynomial
+3|Stack: operations, infix to postfix, evaluation|stack|infix|postfix|prefix|parenth
+3|Recursion and Tower of Hanoi|recurs|hanoi
+3|Queues: circular, priority, dequeue|queue
+4|Linear and binary search, hashing|binary search(?! tr)|linear search|hash|sequential|collision
+4|Sorting: bubble, insertion, selection, quick, merge, heap, external|\bsort|heap
+5|Binary trees: types, traversal, construction|traversal|in.?order|pre.?order|post.?order|binary tree|threaded|huffman
+5|BST, AVL and B-trees|binary search tree|\bbst|\bavl|\bb.?tree|m.?way
+5|Graphs: representation, BFS, DFS|\bbfs|\bdfs|breadth|depth|adjacen|\bgraphs?\b
+5|Spanning trees and shortest path|spanning|prim|kruskal|shortest|dijkstra|warshall
+# M5
+1|Integral transforms: Laplace, Fourier|laplace|fourier|convolution
+1|Z-transform and difference equations|z.?-?tr|difference eq
+2|Binomial, Poisson, normal and exponential distributions|binomial|poisson|normal|exponent|defective|random|probab
+3|Roots and interpolation|newton|bisect|regula|interpol|real root|lagrange|difference table
+3|Numerical integration and ODE|simpson|trapez|runge|euler|picard|integrat
+4|Tests of hypothesis: t, F, chi-square, ANOVA|hypoth|chi.?sq|t.?test|f.?test|significan|anova|sample|variance
+5|Control charts and design of experiments|control|chart|latin|design of ex|random(ised|ized) block|under con
+# AIP
+1|AI: definition, evolution, applications in engineering|evolution|applicat|(define|what is).{0,12}(artif|\bai\b)|history|real.?life|industry
+1|Difference between AI, robotics, machine learning and deep learning|differen|robot|machine learn|deep learn|supervised
+2|Data: stages of processing, visualisation, cleaning|data (proc|vis|sto|types|clean|scr|anal)|stages? of data|\bdata\b
+2|Classification, regression and clustering|classif|regress|cluster|recommend
+3|Neural networks, universal approximation, GAN|neural|universal app|\bgan|adversar|\bann\b|recurrent|convol|network
+4|Natural language: speech recognition, understanding, chatbots|natural lang|speech|\bnlu|\bnlp|chat.?bot|machine transl|text
+4|Computer vision: face and object recognition, smart systems|vision|face|object|image|optical|autonom|smart|intelligen
+# SPM
+1|Software project management: activities, importance, stakeholders|project man|software proj|project and prod|stake|objectives?\b|manage(ment|r)
+1|Project evaluation: NPV, payback, ROI, cash flow, risk evaluation|\bnpv|net pres|pay.?back|return on|cash flow|net profit|cost.?benefit|evaluat
+1|Step wise project planning, work breakdown structure|step.?wise|work break|\bwbs|project plan|planning
+2|Process models: choosing, agile, prototyping, extreme programming|process mod|spiral|agile|extreme|prototyp|\brad\b|scrum|waterfall|life.?cycle|rapid|interactive
+2|Effort estimation: COCOMO, function point, staffing pattern|cocomo|function point|estimat|effort|staffing pat|\bloc\b
+3|Network planning: critical path, forward and backward pass, PERT|critical|forward pass|backward pass|\bpert|\bcpm|network|float|slack|activity|precedence|schedul
+3|Risk: identification, planning, Monte Carlo|risk|monte
+4|Monitoring: earned value analysis, Gantt charts|earned|gantt|monitor|visuali|ball chart|slip|timeline|review|inspection|progress
+4|Configuration management and change control, contracts|configur|\bscm|change con|contract|version
+4|Software quality: ISO, CMM, metrics|quality|\biso|\bcmm|metric|reliab|testing
+5|People: motivation, Oldham-Hackman, team structures, stress|motivat|oldham|team|staff|organi[sz]ational|leader|stress|decision mak|communicat|ethic|recruit|people|virtual
+# PM
+1|Project management: definition, life cycle, project manager|project man|life.?cycle|project manager|characteristics? of (a )?proj|define (a )?project|classif
+2|Project identification, appraisal and selection|apprais|identif|selection|feasib|opportun|market|technical|screen
+2|Scheduling: PERT and CPM, network, work breakdown|\bpert|\bcpm|network|schedul|work break|\bwbs|gantt
+2|Project finance: sources, cost estimation, working capital, NPV|finance|cost|working cap|capital|\bnpv|budget|venture cap|fund|pay.?back
+3|Project report (DPR), procurement, quality|report|\bdpr|procure|quality|tender|contract
+4|Risk management and project control|risk|control|monitor|audit|close
+1|Entrepreneurship: concept, types, traits, theories|entrepren|intrapren|motivation|innovat|start.?up|creativ|trait
+5|Social entrepreneurship and enterprise|social|ventur|sustain|impact
+# RER
+1|Conventional and non-conventional energy, limitations|conventional|renewable|energy (res|sour|scen)|\bscenario
+1|Solar cells: theory, materials, power plant|solar (cell|pow|pv)|photo.?vol|\bpv\b|solar cell
+2|Solar radiation and thermal collectors, storage|collector|radiation|solar therm|flat|concentrat|solar (pond|cook|water|heat|energy)|thermal (stor|energy)|storage|pyran|greenhouse
+3|Geothermal energy: resources and plants|geo.?therm|hot spring|dry rock
+3|MHD power generation|\bmhd|magneto|hydro.?dyn
+3|Fuel cells: principle, types, reactions|fuel.?cell|alkaline|hydrogen
+4|Thermoelectric and thermionic: Seebeck, Peltier|thermo.?elec|thermi?.?on|seebeck|peltier|joule.?thom
+4|Wind energy: power, turbines, performance|\bwind|turbine|betz|horizontal axis|vertical axis
+5|Biomass and biogas|bio.?mass|bio.?gas|bio.?fuel|gasif|digest
+5|Ocean thermal, tidal and wave energy|ocean|tidal|\btides?|wave|\botec
+5|Waste recycling plants, economics, environmental impact|waste|recycl|economic|impact|grid
+# OR
+1|LPP: formulation and graphical method|formulat|graphical|linear prog|\blpp?\b|feasible|products? a|manufactur|maximi|minimi
+1|Simplex, Big-M, two phase, duality|simplex|big.?-?m\b|two.?-?phase|dual|slack|artificial
+2|Transportation problem: NWCR, VAM, MODI|transport|\bvam|vogel|modi\b|north.?west|initial basic
+2|Assignment problem: Hungarian method|assign|hungar|travell?ing
+3|Shortest path, maximal flow and minimal spanning tree|shortest|maximal? flow|spanning|network
+3|PERT and CPM: critical path, crashing|\bpert|\bcpm|critical|crash|activity
+4|Game theory: saddle point, dominance, minimax|game|saddle|minimax|maximin|dominan|strategy|two.?-?person
+4|Queuing models|queu|arriv|service rate|m ?/ ?m|waiting
+5|Inventory: EOQ, models, costs|inventor|\beoq|economic (order|lot)|carrying|holding|demand|shortage|\babc
+5|Replacement and sequencing, simulation|replac|sequenc|simulat|machines?|maintenance|depreci
+1|Operations research: definition, phases, scope, models|operations? res|\bor\b|scope|phases|models?\b|decision
+# DTH
+1|Design thinking: definition, process, mindset|design think|process|mind.?set|innovat|\bstages?|history|double diam|wicked|brand
+2|Empathy: tools, personas, customer journey, needs|empath|persona|journey|customer|need|listen|interview|insight|observ|user
+3|Problem definition, ideation, prototyping|ideat|brainst|prototyp|problem|five why|root|fish|story|mind.?map|canvas|test
+4|Critical thinking, biases, ethics|critical|bias|tribal|ethic|cognitive|ordinary|moral|perspect|relativ|egocen|open.?mind
+5|Logic and argumentation: fallacies, rhetoric|argument|fallac|logic|rhetor|premis|deduct|induct|valid|claim|reason
+# HS
+1|Desires, purpose of life, sensation; basic aspirations|desire|sensation|purpose of|aspiration|happiness|prosper|physical fac|conscious
+1|Universal human order: characteristics and possibility|universal human|human order|universal ord|framework
+2|Justice in relationships, trust, values|justice|relationship|trust|mutual|respect|value|feeling|dignity|friend
+3|From family order to world family order|family|world|undivided|neighb|step|participat|village|nation|organi[sz]
+4|Programmes: education, health, production, exchange, justice|education|health|sanyam|production|exchange|storage|service|programm|skill|sanskar|student
+5|Human tradition, civilisation, culture, transition from today|traditio|civili|culture|transition|buddha|non.?poss|non.?viol|present|marg|society|go forward|modif
+# ST
+1|Testing basics: goals, terminology, debugging, life cycle|debug|terminolog|objective|goal|life.?cycle|\bbug|\bfault|failure|error|principles?|psycholog|software test|verification|validation
+1|Flow graphs, cyclomatic complexity, coverage|cyclomatic|flow.?graph|coverage|path test|du.?path|complexity
+2|Functional testing: boundary value, equivalence class, decision table|boundary|equivalence|decision table|cause.?eff|functional|black
+2|Structural testing: data flow, mutation|structural|data.?flow|mutation|white|control flow
+3|Regression testing: selection, reduction, prioritisation|regress|priorit|minimi|select
+4|Levels: unit, integration, system, acceptance|unit|integrat|system test|acceptance|levels?|stub|driver|alpha|beta|perform|load|stress
+4|Test tools and test data generation, automation|tools?\b|automat|test (data|case)|selenium|genetic|generat|documentation|plan
+5|Object oriented and class testing|object.?ori|class|inherit|state.?based
+5|Web testing: security, usability, post deployment|web|security|usabil|deploy|user interface|database|browser
+# DSYS
+1|Distributed systems: characteristics, models, issues, architecture|characteristic|examples? of dist|issue|architect|resource shar|models?\b|limitation|single comp|transparen|distributed (sys|os|oper)|web chall
+1|Clocks: Lamport, vector, causal ordering, global state|lamport|vector|clock|causal|global state|cut|termination|ordering|happened
+2|Mutual exclusion: token and non-token algorithms|mutual|token|ricart|suzuki|raymond|maekawa|exclusion
+2|Distributed deadlock detection|deadlock|edge.?chas|path.?push|phantom|\bobpl
+3|Agreement protocols, Byzantine problem|agreement|byzan|consensus|interactive cons|atomic comm
+3|Distributed file systems and shared memory|file sys|shared mem|\bdsm|\bnfs|coherence|thrash|load|\bcaching
+4|Failure recovery: forward and backward, checkpoints|recover|checkpoint|domino|roll.?back|livelock|lost mess|orphan|log
+4|Fault tolerance: commit and voting protocols|commit|voting|fault|majority|reliable|2pc|non.?block
+5|Transactions: flat, nested, concurrency control|transact|nested|concurren|lock|time.?-?stamp|optimist|serial
+5|Replication, highly available services, gossip|replicat|avail|gossip|group comm|multicast
+# QCOM
+1|Quantum against classical computing, history, qubit|classical|history|father|qubit|bits?\b|differen|bloch|future|interested|self.?aware|power
+1|Hilbert space, measurement, tensor products, entanglement|hilbert|measure|tensor|entangl|probabilit|bell|\bepr|postulate|dense|superposit
+2|Quantum gates and circuits|gate|circuit|hadamard|c.?not|toffoli|universal|teleport|simulat
+2|Algorithms: Shor, Grover, quantum search, Fourier transform|shor|grover|search|fourier|factor|algorithm|unstruct|database|period
+3|Physical realisation: harmonic oscillator, photon, ion trap, NMR|harmonic|photon|ion trap|\bnmr|nuclear|cavity|optical|condition|realiz|hardware|trap
+4|Quantum noise, operations and Markov processes|noise|operation|markov|channel|fidelity|distance|trace|classical noise|tomog
+4|Entropy: Shannon and von Neumann|entropy|shannon|neumann|information|subadd|compress
+5|Error correction: codes, stabilisers, fault tolerance|error|stabil|shor code|fault|check|code|crypt
+# MC
+1|Mobile computing: issues, architecture, characteristics|mobile comp|issues|character|application|limitation|architecture (of|for) mob|wireless tele
+1|Cellular system: GSM architecture, HLR, VLR, handoff, channel allocation|gsm|hlr|vlr|cellular|hand.?off|hand.?over|channel (all|ass)|frequency re|\bcell|\bsim\b|\bgprs|general packet|\bcdma|location man
+2|Wireless LAN: 802.11, MAC, collisions, Bluetooth|802|wireless lan|\bmac\b|collision|blue.?t|hidden|exposed|\bmaca|\bphy|csma|multiple access
+2|Mobile IP: packet delivery, agents, DHCP; WAP; TCP over wireless|mobile ip|agent (adv|dis|fo)|home agent|foreign|care.?of|tunnel|\bwap|\btcp|\bdhcp|encapsul|advertis
+3|Data management: replication, CODA, transactions, clustering|coda|replicat|data man|cluster|transaction|file sys|disconn|\bcach|broadcast|hoard|disseminat|adaptive
+4|Mobile agents, security, fault tolerance|mobile agent|security|fault|agent|encrypt
+5|Ad hoc networks: MANET characteristics and issues|manet|ad.?-?hoc
+5|Routing: DSR, AODV, DSDV, TORA, fisheye|\bdsr|aodv|dsdv|tora\b|fisheye|routing|path (disc|main)|route|temporar|\bgsr
+# JAVA
+1|Java basics: JVM, features, data types, operators|jvm|\bjdk|features|byte.?code|data type|operator|platform|garbage|java (prog|env|is)
+1|OOP in Java: classes, constructors, inheritance, polymorphism, interfaces|class|construct|inherit|polymorph|interface|abstract|encapsul|overload|overrid|object|package|static|final|super
+2|Exception handling|exception|\btry\b|throw
+2|Multithreading and synchronisation|thread|synchron
+2|I/O streams and files|i/?o|stream|file|byte
+3|Lambda, functional interfaces, stream API, records, sealed classes|lambda|functional|stream api|record|sealed|switch exp|text block|for.?each|method ref|annotation|module|default meth
+4|Collections: List, Set, Map, sorting, iterator|collection|\blist|\bset\b|\bmap|iterator|comparat|compara|queue|hash|sort|vector
+5|Spring: IoC, dependency injection, beans, AOP|spring|inversion|depend|\bbean|\baop|autowir|\bioc
+5|Spring Boot and REST|boot|\brest|controller|mapping|http|annotation
+# ARVR
+1|VR: definition, history, displays and sensors|virtual real|history|display|haptic|sens|\bvr\b|immers
+2|3D interface input hardware|input|track|device|3d (mouse|int)|glove|strateg
+3|Software for VR: world building, engines|software|world|unity|engine|toolkit|database|model
+4|Interaction techniques: selection, travel, wayfinding|interact|select|travel|wayfind|manipul|menu|control
+5|Augmented reality: types, marker, mixed reality|augment|\bar\b|marker|mixed|wireless|overlay|registr|visuali
+# STATC
+1|Descriptive statistics and probability distributions|descrip|mean|median|probab|distrib|varianc|random var|statist
+2|Inference, hypothesis tests, matrix computations|hypoth|estimat|matri|test|likelihood|regress|confid
+3|Random number generation and Monte Carlo|random num|monte|simulat|generat|sampling
+4|Bootstrap, jackknife and optimisation|boot|jack|optimi|newton|resampl
+5|R programming|\br\b|function|vector|data frame|plot|loop
+# EH
+1|Ethical hacking: basics, phases, types of hackers|ethical|hacker|phases|hacking|terminolog|legal
+2|Footprinting, scanning, enumeration|foot|scan|enumer|reconn|\bport|nmap|ping|whois|social eng
+3|System hacking, sniffers, Trojans, viruses|sniff|trojan|virus|worm|password|spoof|session|denial|\bdos|key.?log|root.?kit|stegan|privilege
+4|Web and SQL injection attacks|web|sql|xss|buffer|server
+5|Wireless hacking, protection and testing|wireless|wep|wpa|firewall|honey|intrus|\bids|penetrat|crypt
+# IOTS
+1|IoT security: threats, vulnerabilities, life cycle|threat|vulnerab|attack|life.?cycle|requirement|challenge|security
+2|Cryptography for IoT: keys, protocols|crypt|\bkey|encrypt|digital sig|hash|protocol|tls
+3|Privacy preservation|priva|anonym|disseminat|smart (home|build)
+4|Trust and authentication models, identity|trust|authent|identity|access|\biam
+5|Layers, cloud and applications: securing each|layer|cloud|network|firmware|applicat|architect

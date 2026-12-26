@@ -6,6 +6,7 @@ import threading
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 
 from engine import language, library
 from engine.content import DATA
@@ -32,16 +33,20 @@ def parse(xml_text, channel):
     return out
 
 
+def fetch_one(ch):
+    try:
+        with urllib.request.urlopen("https://www.youtube.com/feeds/videos.xml?channel_id=" + ch["id"], timeout=15) as r:
+            return parse(r.read().decode("utf-8"), ch)
+    except (OSError, http.client.HTTPException, ET.ParseError):
+        return None
+
+
 def fetch_all():
-    found, missed = [], []
-    for ch in json.loads((DATA / "channels.json").read_text(encoding="utf-8")):
-        url = "https://www.youtube.com/feeds/videos.xml?channel_id=" + ch["id"]
-        try:
-            with urllib.request.urlopen(url, timeout=20) as r:
-                found += parse(r.read().decode("utf-8"), ch)
-        except (OSError, http.client.HTTPException, ET.ParseError):
-            missed.append(ch["name"])
-    if missed and not found:
+    channels = json.loads((DATA / "channels.json").read_text(encoding="utf-8"))
+    with ThreadPoolExecutor(6) as pool:
+        got = list(pool.map(fetch_one, channels))
+    found = [v for videos in got for v in videos or []]
+    if None in got and not found:
         print("New videos will be checked again later. Everything else works normally.", flush=True)
     return found
 

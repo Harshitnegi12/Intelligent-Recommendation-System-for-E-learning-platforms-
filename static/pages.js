@@ -26,7 +26,7 @@ function gate(content) {
       h("div", {}, h("b", {}, "Intelligent Recommendation System for ", h("span", { style: "white-space:nowrap" }, "E-Learning"), " Platforms"), h("div", {}, "For AKTU CSE students"))),
     h("section", { class: "auth", id: "main" }, h("div", { class: "stack lg" }, content))));
 }
-const email = (v) => field("Email", h("input", { name: "email", type: "email", autocomplete: "email", required: true, value: v || "" }));
+const email = (v, label = "Email") => field(label, h("input", { name: "email", type: "email", autocomplete: "email", required: true, value: v || "" }));
 const loginId = (v, label = "Email", hint = "") => field(label, h("input", { name: "email", autocomplete: "username", autocapitalize: "none", spellcheck: false, required: true, maxlength: 120, value: v || "" }), hint);
 const pass = (label, name = "password", ac = "current-password", hint) => {
   const i = h("input", { name, type: "password", autocomplete: ac, required: true });
@@ -39,19 +39,36 @@ P.login = () => gate([h("h2", {}, "Welcome back"),
   h("div", { class: "card field stack" }, h("h3", {}, "First time here?"), h("p", {}, "Make an account. Metro asks a few questions and builds a plan only for you."), h("a", { class: "btn sun", href: "#/signup" }, "Create my account")),
   S.me.demo && h("details", {}, h("summary", {}, "Showing this to someone? Open a sample account"), h("div", { class: "row" },
     [["Sample student", "demo@student.app", "demo12345"], ["Sample admin", "admin@demo.app", "admin12345"]].map(([t, e, p]) => h("button", { class: "btn small", onclick: async () => { try { signedIn(await api("login", { email: e, password: p })); } catch (x) { toast(x.message); } } }, t))))]);
-P.signup = () => gate([h("h2", {}, "Create your account"), h("p", { class: "soft" }, "Next, a few quick questions about your college, studies and goal."),
-  form([field("Your name", h("input", { name: "name", autocomplete: "name", required: true })), email(), pass("Password", "password", "new-password", "At least 8 characters")],
-    "Create account", async (f) => signedIn(await api("signup", f))),
+const signedUp = (d) => { S.me.verify = d.verify; S.me.waiting = d.waiting; go(d.verify ? "verify" : "waiting"); };
+P.waiting = () => {
+  if (!S.me.waiting) return go("login");
+  gate([h("h2", {}, "Waiting for approval"), h("p", { class: "note good" }, "Your request has reached the admin. You can log in as soon as the admin approves it."),
+    h("div", { class: "card field stack" }, h("p", {}, "Then log in with ", h("b", { style: "overflow-wrap:anywhere" }, S.me.waiting), " and the password you just chose. Please remember that password.")),
+    h("a", { class: "btn main", href: "#/login" }, "Go to log in")]);
+};
+P.signup = () => gate([h("h2", {}, "Create your account"), h("p", { class: "soft" }, "The admin approves every new account. After that you can log in."),
+  form([field("Your name", h("input", { name: "name", autocomplete: "name", required: true, maxlength: 80 })), email("", "Your Gmail"), pass("Choose a password", "password", "new-password", "At least 8 characters. Remember it, you will log in with it.")],
+    "Create account", async (f) => signedUp(await api("signup", f))),
+  S.me.email_ready && h("p", { class: "soft small" }, "We send a 6-digit code (OTP) to this email, to check that it is yours."),
   h("p", {}, "Already have an account? ", h("a", { href: "#/login" }, "Log in"))]);
-P.forgot = () => gate([h("h2", {}, "Reset your password"), h("p", { class: "soft" }, "We will send a 6-digit code (OTP) to your email. It works for 10 minutes."),
+P.verify = () => {
+  if (!S.me.verify) return go("signup");
+  const again = h("button", { class: "btn small", onclick: async () => { again.disabled = true; try { await api("signup/again", {}); toast("A new code is on its way. The old one no longer works."); } catch (e) { toast(e.message); } again.disabled = false; } }, "Send a new code");
+  gate([h("h2", {}, "Check your email"), h("p", { class: "note good" }, `We sent a 6-digit code to ${S.me.verify}. It works for 10 minutes. Look in spam too.`),
+    form([field("Code (OTP)", h("input", { name: "code", inputmode: "numeric", autocomplete: "one-time-code", maxlength: 12, required: true }))], "Create my account", async (f) => signedUp(await api("signup/verify", f))),
+    h("div", { class: "row" }, again, h("a", { href: "#/signup" }, "Use another email"))]);
+};
+P.forgot = () => !S.me.email_ready ? gate([h("h2", {}, "Forgot your password?"), h("p", { class: "soft" }, "The admin checks who you are and gives you a reset code. With it you choose a new password."),
+  h("div", { class: "row" }, h("a", { class: "btn main", href: "#/ask" }, "Ask the admin for a code"), h("a", { class: "btn", href: "#/reset" }, "I have a code")),
+  h("a", { href: "#/login" }, "Back to log in")]) : gate([h("h2", {}, "Reset your password"), h("p", { class: "soft" }, "We will send a 6-digit code (OTP) to your email. It works for 10 minutes."),
   form([loginId("", "Email or ID")], "Send code", async (f) => { const d = await api("forgot", f); S.resetEmail = f.email; S.mail = d.email_ready; go("reset"); }),
   h("div", { class: "card field tight" }, h("h3", {}, "No access to your email?"), h("p", { class: "soft small" }, "The admin can check who you are and give you a reset code."), h("a", { href: "#/ask" }, "Ask the admin for help")),
   h("a", { href: "#/login" }, "Back to log in")]);
 P.reset = () => gate([h("h2", {}, "Enter your code"),
-  S.resetEmail && h("p", { class: S.mail ? "note good" : "note warn" }, S.mail ? `If ${S.resetEmail} has an account, a code is on its way. Check spam too.` : "Email is not set up on this server yet, so the code is shown in the server window. You can also ask the admin for a code."),
-  form([loginId(S.resetEmail, "Email or ID"), field("Code", h("input", { name: "code", autocomplete: "one-time-code", required: true }), "The OTP from your email, or the code from the admin"), pass("New password", "password", "new-password", "At least 8 characters")],
+  S.resetEmail && h("p", { class: S.mail ? "note good" : "note warn" }, S.mail ? `If ${S.resetEmail} has an account, a code is on its way. Check spam too.` : "The app cannot send emails yet. Ask the admin for a code."),
+  form([loginId(S.resetEmail, "Email or ID"), field("Code", h("input", { name: "code", autocomplete: "one-time-code", required: true }), S.me.email_ready ? "The OTP from your email, or the code from the admin" : "The code the admin gave you"), pass("New password", "password", "new-password", "At least 8 characters")],
     "Save new password", async (f) => signedIn(await api("reset", f))),
-  h("div", { class: "row" }, h("a", { href: "#/forgot" }, "Send a new code"), h("a", { href: "#/ask" }, "Ask the admin"))]);
+  h("div", { class: "row" }, S.me.email_ready && h("a", { href: "#/forgot" }, "Send a new code"), h("a", { href: "#/ask" }, "Ask the admin"))]);
 P.ask = () => gate([h("h2", {}, "Ask the admin"), h("p", { class: "soft" }, "Give details that match your account, so the admin can check it is you."),
   form([field("Your name", h("input", { name: "name", required: true })), email(S.resetEmail), field("College", h("input", { name: "college", required: true })),
     field("How can the admin reach you?", h("textarea", { name: "message", placeholder: "Phone number or roll number" }))], "Send request",
@@ -128,6 +145,7 @@ P.topic = async (main, tid) => {
       h("div", { class: "row" }, h("a", { class: "btn sun", href: "#/check/" + tid }, t.done ? "Revision check" : "I studied this, test me"), timerButton(tid, true))),
     h("div", { class: "cols" }, h("section", {}, h("div", { class: "title-row" }, h("h2", {}, "Best for you"), d.library_count ? h("a", { href: "#/library/" + tid }, `All ${plural(d.library_count, "college lecture")}`) : ""), resourceList(d.resources, tid)),
       h("div", { class: "stack" }, h("section", { class: "card field stack" }, h("div", { class: "row", style: "gap:18px;flex-wrap:nowrap" }, ring(t.mastery, pct(t.mastery), "your level"), h("p", {}, t.done ? `Completed on ${day(t.done.done_on)}. Revise on ${day(t.done.review_on)}.` : `About ${t.hours} hours for a new student. You need less if you already know parts of it.`))),
+        d.asked && d.asked.rows.length ? h("section", { class: "card field stack", style: "gap:8px" }, h("h2", {}, "Asked in old papers"), h("ul", { class: "came" }, d.asked.rows.map((r) => h("li", {}, r.title, h("span", { class: "soft small num" }, `${r.papers} of ${plural(d.asked.papers, "paper")}`)))), h("a", { href: "#/papers/" + d.asked.key }, "All important topics and papers")) : "",
         t.prereqs.length ? h("section", { class: "card field" }, h("h2", {}, "Know this first"), t.prereqs.map((x) => h("div", { class: "gap" }, h("a", { href: "#/topic/" + x.id }, x.title), bar(x.mastery, x.title), h("span", { class: "num" }, pct(x.mastery))))) : ""))));
 };
 
@@ -264,12 +282,13 @@ P.mentor = async (main) => {
   const log = h("div", { class: "chat", role: "log", "aria-live": "polite" }), input = h("input", { "aria-label": "Your message", placeholder: "Hindi, Hinglish or English", maxlength: 500, autocomplete: "off" });
   const add = (m) => {
     log.append(h("div", { class: "msg " + m.role }, m.role === "ai" && buddy(m.intent === "unknown" ? "think" : "happy"), h("div", { class: "say" }, h("div", {}, m.text), m.resources && h("div", { class: "vids" }, m.resources.map((r) => resourceCard(r, m.topic))),
+      m.papers && h("div", { class: "row" }, h("a", { href: "#/papers/" + m.papers }, "Open the full list and papers")),
       m.topic && h("div", { class: "row" }, h("a", { href: "#/topic/" + m.topic }, m.topic_title || "Open topic"), m.check && h("a", { href: "#/check/" + m.topic }, "Take the check")))));
     log.scrollTop = log.scrollHeight;
   };
   const send = async (text) => { if (!text.trim()) return; input.value = ""; add({ role: "user", text }); try { add({ role: "ai", ...(await api("mentor", { text })) }); } catch (e) { add({ role: "ai", text: e.message }); } };
   main.replaceChildren(head("Ask Metro", "Your AI mentor. It reads your message, updates your plan and suggests what to do."), h("section", { class: "card" }, log,
-    h("div", { class: "row", style: "margin-top:12px" }, ["Aaj kya padhu?", "Mera weak topic kaunsa hai?", "Mujhe normalization nahi aata", "Exam tak ho jayega?"].map((q) => h("button", { class: "btn small", onclick: () => send(q) }, q))),
+    h("div", { class: "row", style: "margin-top:12px" }, ["Aaj kya padhu?", "Mera weak topic kaunsa hai?", "Mujhe normalization nahi aata", "Important questions batao", "Exam tak ho jayega?"].map((q) => h("button", { class: "btn small", onclick: () => send(q) }, q))),
     h("form", { class: "write", onsubmit: (e) => { e.preventDefault(); send(input.value); } }, input, h("button", { class: "btn main" }, "Send"))));
   const old = (await api("mentor")).messages; old.forEach(add); if (!old.length) add({ role: "ai", text: `Hi ${S.me.user.name.split(" ")[0]}! Ask me what to study, tell me what you find hard, or ask for a video.` });
 };
@@ -311,7 +330,11 @@ function ticketCard(t, reply, tools) {
     t.messages.map((m) => h("div", { class: "tight" }, h("b", { class: "small" }, m.sender === "admin" ? "Admin" : t.account ? t.account.name : "Student", " ", h("span", { class: "soft" }, ago(m.ts))), h("p", { class: "pre" }, m.body))),
     h("form", { class: "write", onsubmit: async (e) => { e.preventDefault(); const i = e.target.elements[0]; if (!i.value.trim()) return; try { await reply(i.value); } catch (x) { toast(x.message); } } }, h("input", { "aria-label": "Reply", placeholder: "Write a reply" }), h("button", { class: "btn" }, "Reply")));
 }
-const passwordForm = () => form([h("h2", {}, "Change password"), pass("Current password", "old"), pass("New password", "new", "new-password", "At least 8 characters")], "Change password", async (v, el) => { await api("password", v); S.me.user.must_change = false; el.reset(); toast("Password changed"); if (S.me.user.role === "admin") boot(); });
+const passwordForm = () => form([h("h2", {}, "Change password"), pass("Current password", "old"), pass("New password", "new", "new-password", "At least 8 characters")], "Change password", async (v, el) => { await api("password", v); S.me.user.must_change = false; el.reset(); toast("Password changed"); if (S.me.user.role === "admin") boot(); },
+  S.me.user.role === "student" && S.me.email_ready && h("button", { class: "btn", type: "button", onclick: async (e) => { const b = e.currentTarget; b.disabled = true; try { const d = await api("password/code", {}); b.closest("form").replaceWith(codeForm(d)); } catch (x) { toast(x.message); b.disabled = false; } } }, "Use an email OTP instead"));
+const codeForm = (d) => form([h("h2", {}, "Change password"), h("p", { class: d.sent ? "note good" : "note warn" }, d.sent ? `We sent a 6-digit code to ${d.email}. It works for 10 minutes. Look in spam too.` : "The app cannot send emails yet. Ask the admin for a code."),
+    field("Code (OTP)", h("input", { name: "code", autocomplete: "one-time-code", maxlength: 20, required: true })), pass("New password", "password", "new-password", "At least 8 characters")],
+  "Save new password", async (v, el) => { await api("reset", { ...v, email: d.email }); toast("Password changed"); el.replaceWith(passwordForm()); });
 P.profile = async (main) => {
   const p = S.me.profile, o = await opts(), nm = (k) => (o.subjects.find((s) => s.key === k) || {}).name, tr = (k) => (o.tracks.find((t) => t.id === k) || {}).name;
   const ex = (q) => [].concat(p.extra[q] || []).map((x) => o.extra[q].choices[x]).join(", ");

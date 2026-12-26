@@ -36,7 +36,11 @@ def main():
             return
     for name, email, college, sem, goal, streak, today_done in PEOPLE:
         c = A.app.test_client()
-        uid = call(c, "signup", {"name": name, "email": email, "password": "demo12345"})["user"]["id"]
+        call(c, "signup", {"name": name, "email": email, "password": "demo12345"})
+        with A.app.app_context():       # approved, as the admin would do
+            db.run("UPDATE users SET approved=1, active=1 WHERE email=?", email)
+            db.get().commit()
+        uid = call(c, "login", {"email": email, "password": "demo12345"})["user"]["id"]
         call(c, "student", {"name": name, "college": college, "semester": sem, "branch": "CSE", "share": True, "show_to": "college", "roll": f"22002901000{len(name):02d}", "papers": PAPERS.get(sem, []), "interests": ["aiml", "web"],
                             "city": "Lucknow", "living": "hostel", "section": "B", "career": "job", "cgpa": 7.4, "grad_year": dt.date.today().year + 4 - (sem + 1) // 2,
                             "skills": {"c": 2, "html": 2, "git": 1}, "backlogs": ["COA", "M1"] if sem == 5 else [],
@@ -73,6 +77,8 @@ def main():
         ids = {r["email"]: r["id"] for r in db.all("SELECT id,email FROM users")}
         for who, to, said in [("riya", "demo", "Hi! Did you finish DBMS unit 3?"), ("demo", "riya", "Almost. BCNF is left."), ("riya", "demo", "The GateWay one shot is good for it. Want my notes?")]:
             db.run("INSERT INTO dm(sender,receiver,body,ts) VALUES(?,?,?,?)", ids[who + "@student.app"], ids[to + "@student.app"], said, A.now())
+        db.run("DELETE FROM notifications WHERE kind='join' AND user_id IN (SELECT id FROM users WHERE role='admin')")
+    call(A.app.test_client(), "signup", {"name": "Ishaan (sample)", "email": "ishaan@student.app", "password": "demo12345"})      # waits for the admin
     print("Demo students added.")
 
 

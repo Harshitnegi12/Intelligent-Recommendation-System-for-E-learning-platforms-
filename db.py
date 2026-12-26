@@ -1,4 +1,5 @@
-"""SQLite storage. One connection per request, foreign keys on."""
+"""Storage. On your laptop: SQLite, one file in instance/. Online: Postgres, when DATABASE_URL is set (see pg.py)."""
+import hashlib
 import os
 import pathlib
 import sqlite3
@@ -7,7 +8,9 @@ from flask import g
 
 BASE = pathlib.Path(__file__).resolve().parent
 INSTANCE = BASE / "instance"
-INSTANCE.mkdir(exist_ok=True)
+URL = os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL") or ""
+if not (URL or os.environ.get("VERCEL")):       # an online server cannot keep files
+    INSTANCE.mkdir(exist_ok=True)
 PATH = pathlib.Path(os.environ.get("APP_DB") or INSTANCE / "app.db")
 
 SCHEMA = """
@@ -61,6 +64,8 @@ CREATE TABLE IF NOT EXISTS chats(
 CREATE TABLE IF NOT EXISTS codes(
   user_id INTEGER REFERENCES users(id) ON DELETE CASCADE, kind TEXT, hash TEXT, expires REAL, tries INTEGER DEFAULT 0,
   created REAL, PRIMARY KEY(user_id, kind));
+CREATE TABLE IF NOT EXISTS signups(
+  id TEXT PRIMARY KEY, name TEXT, email TEXT, pw TEXT, hash TEXT, expires REAL, tries INTEGER DEFAULT 0, created REAL);
 CREATE TABLE IF NOT EXISTS attempts(key TEXT, ts REAL);
 CREATE INDEX IF NOT EXISTS idx_attempts ON attempts(key, ts);
 CREATE TABLE IF NOT EXISTS tickets(
@@ -81,7 +86,19 @@ CREATE TABLE IF NOT EXISTS facts(key TEXT PRIMARY KEY, value TEXT);
 """
 
 
+if URL:
+    import pg       # only the online version needs the Postgres driver
+Error = pg.Error if URL else sqlite3.Error
+
+
+def bad_value(e):
+    """True for a value the column cannot hold (Postgres class 22), like text where a number belongs."""
+    return bool(URL) and str((e.args[0] if e.args and isinstance(e.args[0], dict) else {}).get("C", "")).startswith("22")
+
+
 def connect():
+    if URL:
+        return pg.connect(URL)
     con = sqlite3.connect(PATH, timeout=15)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys=ON")
@@ -96,7 +113,13 @@ NEW_COLUMNS = {"gender": "TEXT", "city": "TEXT", "section": "TEXT", "living": "T
                "show_to": "TEXT", "chat": "INTEGER DEFAULT 1", "notify_aktu": "INTEGER DEFAULT 1"}
 
 
+TICKET_ABOUT = "ALTER TABLE tickets ADD COLUMN about INTEGER"      # the student a report is about
+USER_APPROVED = "ALTER TABLE users ADD COLUMN approved INTEGER NOT NULL DEFAULT 1"      # 0 while a new account waits for the admin; older accounts stay approved
+
+
 def init():
+    if URL:
+        return init_online()
     with connect() as con:
         con.execute("PRAGMA journal_mode=WAL")
         con.executescript(SCHEMA)
@@ -105,8 +128,29 @@ def init():
             if name not in have:
                 con.execute(f"ALTER TABLE profiles ADD COLUMN {name} {kind}")
         if "about" not in {r["name"] for r in con.execute("PRAGMA table_info(tickets)")}:
-            con.execute("ALTER TABLE tickets ADD COLUMN about INTEGER")      # the student a report is about
+            con.execute(TICKET_ABOUT)
+        if "approved" not in {r["name"] for r in con.execute("PRAGMA table_info(users)")}:
+            con.execute(USER_APPROVED)
     con.close()
+
+
+def init_online():
+    """Many copies of the app can start at the same time online, so only one of them builds the tables, and only when they changed."""
+    steps = [x.strip() for x in SCHEMA.split(";") if x.strip()]
+    steps += [f"ALTER TABLE profiles ADD COLUMN IF NOT EXISTS {n} {k}" for n, k in NEW_COLUMNS.items()] + [x.replace("COLUMN", "COLUMN IF NOT EXISTS") for x in (TICKET_ABOUT, USER_APPROVED)]
+    version = hashlib.sha256("".join(steps).encode()).hexdigest()
+    con = connect()
+    try:
+        if con.execute("SELECT to_regclass('facts') t").fetchone()["t"] \
+                and con.execute("SELECT 1 FROM facts WHERE key='schema' AND value=?", (version,)).fetchone():
+            return
+        con.execute("SELECT pg_advisory_xact_lock(15)")
+        for step in steps:
+            con.execute(pg.types(step))
+        con.execute("INSERT INTO facts VALUES('schema',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (version,))
+        con.commit()
+    finally:
+        con.close()
 
 
 def get():
@@ -125,3 +169,24 @@ def all(sql, *args):
 
 def run(sql, *args):
     return get().execute(sql, args)
+
+
+def many(sql, rows):
+    return get().executemany(sql, rows)
+
+
+def new_id(sql, *args):
+    """Runs an INSERT and returns the number the new row got."""
+    return get().execute(sql + " RETURNING id", args).fetchone()[0 if not URL else "id"]
+
+
+KEYS = {"signups": ("id",), "mastery": ("user_id", "topic"), "codes": ("user_id", "kind"), "done": ("user_id", "topic"), "feedback": ("user_id", "resource"),
+        "watch": ("user_id", "resource"), "facts": ("key",)}
+
+
+def put(table, **row):
+    """Insert the row, or replace the one that has the same key."""
+    key = KEYS[table]
+    change = ",".join(f"{c}=excluded.{c}" for c in row if c not in key)
+    return get().execute(f"INSERT INTO {table}({','.join(row)}) VALUES({','.join('?' * len(row))}) ON CONFLICT({','.join(key)}) DO UPDATE SET {change}",
+                         tuple(row.values()))

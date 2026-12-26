@@ -1,5 +1,5 @@
 "use strict";
-const NAV = [["", "Home", "today"], ["roadmap", "Roadmap", "roadmap"], ["videos", "Videos", "videos"], ["syllabus", "Syllabus", "syllabus"], ["mentor", "AI mentor", "mentor"], ["study", "Study log", "study"], ["friends", "Classmates", "friends"], ["chat", "Chat", "chat"], ["circulars", "AKTU circulars", "bellpin"], ["insights", "AI insights", "insights"], ["help", "Help", "help"], ["profile", "Profile", "profile"]];
+const NAV = [["", "Home", "today"], ["roadmap", "Roadmap", "roadmap"], ["videos", "Videos", "videos"], ["syllabus", "Syllabus", "syllabus"], ["papers", "Old papers", "papers"], ["mentor", "AI mentor", "mentor"], ["study", "Study log", "study"], ["friends", "Classmates", "friends"], ["chat", "Chat", "chat"], ["circulars", "AKTU circulars", "bellpin"], ["insights", "AI insights", "insights"], ["help", "Help", "help"], ["profile", "Profile", "profile"]];
 const ADMIN_NAV = [["admin", "Overview", "insights"], ["admin/students", "Students", "friends"], ["admin/help", "Help requests", "help"], ["admin/account", "Account", "profile"]];
 const isAdmin = () => S.me.user.role === "admin";
 
@@ -45,7 +45,7 @@ async function openNotes() {
 }
 
 // ---------- routing ----------
-const OPEN = ["login", "signup", "forgot", "reset", "ask"];
+const OPEN = ["login", "signup", "verify", "waiting", "forgot", "reset", "ask"];
 let turn = 0;
 async function route() {
   const mine = ++turn;
@@ -82,7 +82,7 @@ let poll;
 async function boot() {
   clearInterval(poll); document.getElementById("app").replaceChildren(h("p", { class: "loading" }, "Loading…"));
   try { S.me = await api("me"); } catch (e) { document.getElementById("app").replaceChildren(h("p", { class: "loading" }, e.message)); return; }
-  if (S.me.user) { const o = await opts().catch(() => null); if (o) S.lineKeys = [...new Set(o.topics.map((t) => t.id.split(".")[0]))]; if (isAdmin() || S.me.profile.goal) shell(); else document.getElementById("app").replaceChildren(); S.lastNote = 0; pollNotes(); poll = setInterval(pollNotes, 20000); if (!isAdmin() && S.me.profile.goal) api("study").then((d) => setStreak(d.stats.streak, d.stats.met_today)).catch(() => {}); }
+  if (S.me.user) { const o = await opts().catch(() => null); if (o) S.lineKeys = [...new Set(o.topics.map((t) => t.id.split(".")[0]))]; if (isAdmin() || S.me.profile.goal) shell(); else document.getElementById("app").replaceChildren(); S.lastNote = 0; pollNotes(); poll = setInterval(pollNotes, 20000); api("refresh").catch(() => {}); if (!isAdmin() && S.me.profile.goal) api("study").then((d) => setStreak(d.stats.streak, d.stats.met_today)).catch(() => {}); }
   await route();
 }
 addEventListener("hashchange", route);

@@ -1,2 +1,4 @@
 Flask>=3.0,<4
 waitress>=3.0,<4
+# Only for hosting online (Linux). It is not installed on Windows.
+pg8000>=1.31,<2; sys_platform == "linux"
