@@ -322,7 +322,7 @@ async function setupPage(app, section) {
     const title = h("h1", { tabindex: -1 }, val(s.title));
     app.replaceChildren(h("form", { class: "setup", novalidate: true, onsubmit: (e) => { e.preventDefault(); next(); } },
       h("header", {}, h("b", { class: "num" }, `${at + 1} of ${list.length}`), h("div", { class: "stops", role: "progressbar", "aria-label": "Questions", "aria-valuemin": 1, "aria-valuemax": list.length, "aria-valuenow": at + 1 }, h("u", { style: `width:${x}%` }), list.length > 1 && list.map((_, i) => h("i", { class: i === at ? "at" : i < at ? "on" : "", style: `left:${(i / (list.length - 1)) * 100}%` }))),
-        fresh ? h("button", { type: "button", class: "link", style: "color:inherit", onclick: logout }, "Log out") : h("a", { href: "#/profile", style: "color:inherit" }, "Close")),
+        themeButton(), fresh ? h("button", { type: "button", class: "link", style: "color:inherit", onclick: logout }, "Log out") : h("a", { href: "#/profile", style: "color:inherit" }, "Close")),
       h("section", { id: "main" }, h("div", { class: "ask" }, buddy(s.mood || ["happy", "think"][at % 2]), h("div", {}, title, h("p", { class: "soft" }, val(s.hint)))), ...s.draw().filter(Boolean), err),
       h("footer", {}, h("div", {}, at > 0 ? h("button", { type: "button", class: "btn", onclick: () => { back = null; move(-1); } }, "Back") : h("span"), say, btn))));
     changed(); scrollTo(0, 0); title.focus({ preventScroll: true });

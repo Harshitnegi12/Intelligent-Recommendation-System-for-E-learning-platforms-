@@ -43,7 +43,7 @@ The code for email OTP is ready: a 6-digit code at sign-up and for a forgotten o
 
 - Sign up with admin approval, log in, reset code from the admin, optional email OTP, change password, delete account
 - Starting questions, one small screen at a time: name and contact, college, year and branch, CGPA and backlogs, skills, career aim, study days and hours, learning style, goal, papers, levels, exam date, privacy. Saved while typing, and each part can be edited later from Profile
-- A metro-map interface: every subject has a line colour, every unit is a stop. Works on phone and laptop, in light and dark mode
+- A metro-map interface: every subject has a line colour, every unit is a stop. Works on phone and laptop. A button on every page switches between day and night mode, and the browser remembers it
 - Adaptive AI quiz, skill gaps, dated roadmap, revision reminders
 - Lecture library: about 3,100 videos from GateWay Classes, Multi Atoms and Multi Atoms Plus (list taken from YouTube on 26 December 2026), searchable by subject and unit. New uploads are added automatically while the app is running
 - Choose your subjects: AKTU's paper list for each branch and semester with electives, and back papers from any semester, found by old names too (Maths 1, M2, M4, Physics)

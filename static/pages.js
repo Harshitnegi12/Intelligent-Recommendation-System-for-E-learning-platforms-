@@ -24,7 +24,7 @@ function gate(content) {
   document.getElementById("app").replaceChildren(h("div", { class: "gate" },
     h("section", { class: "poster" }, h("div", {}, h("h1", {}, "Know your next stop."), h("p", {}, "Tell us your college, your papers and your goal. The AI finds what you miss and draws your route, with free videos at every stop.")), routeMap(),
       h("div", {}, h("b", {}, "Intelligent Recommendation System for ", h("span", { style: "white-space:nowrap" }, "E-Learning"), " Platforms"), h("div", {}, "For AKTU CSE students"))),
-    h("section", { class: "auth", id: "main" }, h("div", { class: "stack lg" }, content))));
+    h("section", { class: "auth", id: "main" }, themeButton(), h("div", { class: "stack lg" }, content))));
 }
 const email = (v, label = "Email") => field(label, h("input", { name: "email", type: "email", autocomplete: "email", required: true, value: v || "" }));
 const loginId = (v, label = "Email", hint = "") => field(label, h("input", { name: "email", autocomplete: "username", autocapitalize: "none", spellcheck: false, required: true, maxlength: 120, value: v || "" }), hint);

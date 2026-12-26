@@ -13,7 +13,7 @@ function shell() {
     h("aside", { class: "side" }, h("a", { class: "brand", href: "#/" }, buddy(), h("span", {}, "Intelligent Recommendation System for ", h("span", { style: "white-space:nowrap" }, "E-Learning"), " Platforms")), h("nav", { class: "nav", "aria-label": "Main" }, nav.map(link))),
     h("div", {}, h("header", { class: "top" }, h("a", { class: "brand", href: "#/" }, buddy(), h("span", {}, "E-Learning Recommender")),
       !isAdmin() && h("a", { class: "pill", id: "streak", href: "#/study", "aria-label": "Streak" }, icon("fire"), h("span", { class: "num" }, "0")),
-      h("button", { class: "pill", id: "bell", "aria-label": "Notifications", onclick: openNotes }, icon("bell"))), h("main", { id: "main", tabindex: -1 })),
+      themeButton(), h("button", { class: "pill", id: "bell", "aria-label": "Notifications", onclick: openNotes }, icon("bell"))), h("main", { id: "main", tabindex: -1 })),
     h("nav", { class: "bottom", "aria-label": "Main", style: isAdmin() ? "grid-template-columns:repeat(4,1fr)" : null }, small.map(link))));
   paintBell();
 }

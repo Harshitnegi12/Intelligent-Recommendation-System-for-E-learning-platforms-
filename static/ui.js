@@ -38,6 +38,16 @@ function icon(name) {
   const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", ICONS[name] || ICONS.insights); s.append(p); return s;
 }
 
+function themeButton() {      // shows the mode a tap leads to
+  const b = h("button", { type: "button", class: "pill theme", onclick: () => Theme.flip() });
+  paintTheme(b); return b;
+}
+function paintTheme(b) {
+  const to = Theme.now() === "night" ? "Day mode" : "Night mode";
+  b.replaceChildren(icon(to === "Day mode" ? "sun" : "moon")); b.setAttribute("aria-label", to); b.title = to;
+}
+addEventListener("theme", () => document.querySelectorAll(".theme").forEach(paintTheme));
+
 const localDate = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 async function api(path, data, method) {
   const opt = { method: method || (data ? "POST" : "GET"), headers: { "X-App": "1", "X-Date": localDate(), "X-Hour": String(new Date().getHours()) } };
