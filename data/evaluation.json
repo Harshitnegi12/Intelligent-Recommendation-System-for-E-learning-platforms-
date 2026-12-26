@@ -1,0 +1,39 @@
+{
+ "students": 400,
+ "hours": 40,
+ "seed": 7,
+ "diagnosis": [
+  {
+   "name": "Student's own rating only",
+   "accuracy": 0.851,
+   "brier": 0.11
+  },
+  {
+   "name": "Random quiz, 12 questions",
+   "accuracy": 0.854,
+   "brier": 0.105
+  },
+  {
+   "name": "Our adaptive quiz, up to 12 questions",
+   "accuracy": 0.87,
+   "brier": 0.098
+  }
+ ],
+ "learning": [
+  {
+   "name": "Syllabus order, same for everyone",
+   "mastered": 5.9,
+   "gain": 1.89
+  },
+  {
+   "name": "Random order",
+   "mastered": 5.58,
+   "gain": 1.57
+  },
+  {
+   "name": "Our personal roadmap",
+   "mastered": 6.5,
+   "gain": 2.48
+  }
+ ]
+}

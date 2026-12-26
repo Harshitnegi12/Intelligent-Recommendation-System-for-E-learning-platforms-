@@ -1,0 +1,8 @@
+instance/
+venv/
+__pycache__/
+.env
+.vscode/
+*.db
+*.db-*
+*.bat

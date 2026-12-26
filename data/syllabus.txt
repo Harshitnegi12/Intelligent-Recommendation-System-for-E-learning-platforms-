@@ -1,0 +1,550 @@
+# CAL | AAS103D | Calculus and Linear Algebra | 1 | Maths 1, M1, Engineering Mathematics 1, BAS103, KAS103 | new
+1 | Differential Calculus | limits, continuity, partial derivatives, total derivative, Euler's theorem, Jacobian, maxima minima, Lagrange multipliers | 9 |
+2 | Multiple Integrals | double integral, triple integral, change of order, Beta function, Gamma function, Dirichlet integral, area and volume | 9 | CAL.1
+3 | Vector Calculus | gradient, divergence, curl, directional derivative, Stokes theorem, Gauss divergence theorem | 9 | CAL.2
+4 | Matrices | rank, elementary transformation, Gauss elimination, eigenvalues, eigenvectors, diagonalization, linear equations | 8 |
+5 | Vector Spaces | field, subspace, linear dependence, linear independence, basis, dimension | 7 | CAL.4
+# PL | ACS101 | Programming Languages (C and Python) | 1 | PPS, C Programming, Programming for Problem Solving, BCS101, KCS101 | new
+1 | C Basics | C program structure, compilation, data types, variables, operators, scanf, printf, type conversion | 6 |
+2 | Control Flow and Functions in C | if else, for loop, while loop, break, continue, functions, call by value, recursion, factorial, fibonacci | 8 | PL.1
+3 | Arrays, Pointers and Structures in C | arrays, strings, strlen, strcpy, pointer, structure, file handling | 10 | PL.2
+4 | Python Introduction | python variables, print, input, if else, loops, def, default arguments | 6 | PL.1
+5 | Python Data Structures and Files | list, tuple, dictionary, set, csv, text files, numpy, matplotlib | 7 | PL.4
+# QP | AAS101E / AAS201E | Quantum Physics and Applications | 1,2 | Physics, Engineering Physics, BAS101, KAS101 | new
+1 | Quantum Mechanics Basics | de Broglie matter waves, Davisson Germer, uncertainty principle, Schrodinger equation, particle in a box | 9 |
+2 | Quantum Theory of Solids | free electron theory, Fermi Dirac, energy bands, band gap, semiconductors, Fermi level | 8 | QP.1
+3 | Quantum Computing Basics | qubit, superposition, entanglement, decoherence, quantum gates, quantum key distribution | 8 | QP.1
+4 | Photonics | optical fibre, numerical aperture, acceptance angle, attenuation, laser, Einstein coefficients, ruby laser, He-Ne laser | 8 |
+5 | Superconductors and Nanomaterials | Meissner effect, critical field, Type I, Type II, quantum dots, nanowires, quantum wells | 6 | QP.2
+# EE | AEE101A / AEE201A | Fundamentals of Electrical Engineering | 1,2 | Electrical, BEE, BEE101, KEE101 | new
+1 | DC Circuits | Ohm's law, KVL, KCL, mesh analysis, nodal analysis, Thevenin theorem | 9 |
+2 | AC Circuits | RMS value, phasor, impedance, power factor, RLC, real power, reactive power | 9 | EE.1
+3 | Three-Phase Systems | star connection, delta connection, line voltage, phase voltage, two wattmeter method | 6 | EE.2
+4 | Magnetic Circuits and Transformers | MMF, reluctance, Faraday's law, mutual inductance, transformer EMF equation, losses, efficiency | 8 | EE.2
+5 | Electrical Machines and Solar PV | DC motor, back EMF, torque, BLDC motor, induction motor, slip, solar photovoltaic, electrical safety | 8 | EE.4
+# EC | AEC101A / AEC201A | Fundamentals of Electronics Engineering (new) | 1,2 | Electronics, FEC, BEC101, KEC101 | new
+1 | Diodes and Power Supplies | pn junction, depletion layer, rectifier, filter, Zener regulator, LED | 8 |
+2 | Transistors | BJT, cutoff, saturation, active region, transistor switch, amplifier, FET, MOSFET | 8 | EC.1
+3 | Operational Amplifiers | op-amp, inverting amplifier, non-inverting amplifier, voltage follower, summing amplifier, comparator | 7 | EC.2
+4 | Digital Electronics Basics | number system, logic gates, Boolean algebra, K-map, adder, multiplexer, flip-flop | 8 |
+5 | Electronic Systems | microcontroller, ADC, PWM, UART, SPI, I2C, sensor, wireless basics | 6 | EC.4
+# AIP | AAI101 / AAI201 | Introduction to AI and Prompt Engineering | 1,2 | AI for Engineering, KMC101 | new
+1 | Introduction to AI | AI definition, narrow AI, general AI, supervised learning, unsupervised learning, reinforcement learning, data preprocessing | 5 |
+2 | Core AI Concepts | KNN, Naive Bayes, K-Means, accuracy, precision, recall, F1 score, neural network, CNN, NLP | 7 | AIP.1
+3 | Generative AI and LLMs | generative AI, large language model, token, context window, temperature, hallucination | 5 | AIP.1
+4 | AI Applications and Ethics | AI in engineering, healthcare, bias, privacy, job displacement, responsible AI | 4 | AIP.1
+5 | Prompt Engineering | prompt, zero-shot, few-shot, chain-of-thought, role prompting | 5 | AIP.3
+# NM | AAS203D | Numerical Methods | 2 | Maths 2, M2, Engineering Mathematics 2, BAS203, KAS203 | new
+1 | Differential Equations | nth order linear differential equation, Cauchy Euler equation, variation of parameters, complementary function, particular integral | 9 | CAL.1
+2 | Complex Analysis | analytic function, Cauchy Riemann equations, harmonic function, Milne Thomson, residue, Laurent series, singularity | 10 | CAL.1
+3 | Laplace Transform | Laplace transform, shifting theorem, unit step function, inverse Laplace, convolution, solving ODE | 9 | NM.1
+4 | Fourier Series and Transform | Fourier series, Dirichlet conditions, half range series, Parseval identity, Fourier transform | 9 | CAL.2
+5 | Applied Linear Algebra | singular value decomposition, LU decomposition, QR decomposition, linear transformation, kernel, inner product, norm | 9 | CAL.5
+# EDS | ACS201 | Essentials of Data Structure | 2 | Data Structure, DS, BCS301 | new
+1 | Introduction and Arrays | data structure classification, Big O notation, array insertion, deletion, 2D array, transpose | 6 | PL.2
+2 | Linked List | node, singly linked list, doubly linked list, circular linked list | 7 | EDS.1,PL.3
+3 | Stack and Queue | push, pop, peek, enqueue, dequeue, balanced parentheses, task scheduling | 6 | EDS.1
+4 | Searching and Sorting | linear search, binary search, bubble sort, insertion sort, quick sort, selection sort, merge sort | 7 | EDS.1
+5 | Trees and Graphs (concepts) | binary tree, binary search tree, traversal, adjacency list, BFS, DFS | 8 | EDS.2,EDS.3
+# DS | BCS301 | Data Structure | 3 | DS, DSA, KCS301 |
+1 | Complexity, Arrays and Linked Lists | time complexity, asymptotic notation, row major, column major, sparse matrix, linked list, polynomial | 9 | PL.3
+2 | Stacks and Queues | stack, postfix, prefix, infix conversion, recursion, tail recursion, queue, circular queue, priority queue, deque | 8 | DS.1
+3 | Searching, Hashing and Sorting | binary search, index sequential search, hashing, collision resolution, quick sort, merge sort, heap sort, radix sort | 9 | DS.1
+4 | Trees | binary tree, binary search tree, traversal, threaded tree, Huffman coding, AVL tree, B-tree, binary heap | 11 | DS.2
+5 | Graphs | adjacency matrix, adjacency list, DFS, BFS, Prim, Kruskal, Warshall, Dijkstra, spanning tree | 10 | DS.2
+# COA | BCS302 | Computer Organization and Architecture | 3 | COA, KCS302 |
+1 | Functional Units, Buses and Addressing Modes | functional units, bus arbitration, registers, stack organization, addressing modes, register transfer | 7 | EC.4
+2 | Computer Arithmetic (ALU) | carry look ahead adder, Booth algorithm, array multiplier, division, floating point, IEEE 754 | 9 | EC.4
+3 | Control Unit and Pipelining | instruction cycle, micro-operations, hardwired control, microprogrammed control, RISC, CISC, pipelining | 9 | COA.1
+4 | Memory Organization | memory hierarchy, RAM, ROM, cache mapping, cache hit ratio, write through, auxiliary memory, virtual memory | 9 | COA.1
+5 | Input Output | I/O interface, interrupts, programmed I/O, DMA, I/O processor, serial communication | 6 | COA.1
+# DM | BCS303 | Discrete Structures and Theory of Logic | 3 | DSTL, Discrete Maths, KCS303 |
+1 | Sets, Relations and Lattices | sets, relations, equivalence relation, POSET, Hasse diagram, lattice | 8 |
+2 | Functions and Boolean Algebra | functions, injective, surjective, growth of functions, Boolean algebra, Karnaugh map, logic gates | 8 | DM.1
+3 | Propositional and Predicate Logic | proposition, truth table, tautology, contradiction, inference, predicate, quantifiers | 8 |
+4 | Algebraic Structures | group, subgroup, coset, Lagrange theorem, cyclic group, homomorphism, ring, field | 9 | DM.1
+5 | Graphs and Combinatorics | graph theory, planar graph, Euler path, Hamiltonian path, graph colouring, permutation, combination, pigeonhole principle, recurrence relation | 9 | DM.1
+# PY | BCC302 / BCC402 | Python Programming | 3,4 | Python, KNC302, KNC402 |
+1 | Python Basics | variables, operators, code blocks, data types, int, float | 4 |
+2 | Program Flow Control | if else, elif, for loop, while loop, range, pass, continue, break | 5 | PY.1
+3 | Complex Data Types and Functions | strings, list slicing, tuple, dictionary, functions | 7 | PY.2
+4 | File Operations | open file, read, readline, readlines, write, writelines, seek | 4 | PY.3
+5 | Packages and GUI | matplotlib, numpy, pandas, tkinter, widgets, IDE | 7 | PY.3
+# CYB | BCC301 / BCC401 | Cyber Security | 3,4 | KNC301, KNC401, Computer System Security |
+1 | Introduction to Cyber Crime | cybercrime, cybercriminals, social engineering, cyberstalking, botnet, attack vector | 4 |
+2 | Mobile and Wireless Security | mobile devices, credit card fraud, wireless security, attacks on mobile phones, organizational policy | 4 | CYB.1
+3 | Tools and Methods of Cybercrime | phishing, password cracking, keylogger, spyware, virus, worm, trojan, DoS, DDoS, SQL injection, buffer overflow | 6 | CYB.1
+4 | Computer Forensics | digital forensics, digital evidence, chain of custody, email forensics, network forensics | 4 | CYB.3
+5 | Security Policies and Cyber Laws | security policy, Indian cyber law, IT Act, Digital Personal Data Protection Act, copyright, patent, trademark | 4 | CYB.1
+# OS | BCS401 | Operating System | 4 | OS, KCS401 |
+1 | OS Introduction and Structure | batch, multiprogramming, time sharing, real time, monolithic kernel, microkernel, system calls | 6 |
+2 | Concurrent Processes | critical section, mutual exclusion, semaphore, Peterson solution, producer consumer, dining philosophers, test and set | 9 | OS.1
+3 | CPU Scheduling and Deadlock | FCFS, SJF, round robin, process states, PCB, threads, deadlock, Banker's algorithm | 10 | OS.1
+4 | Memory Management | paging, segmentation, virtual memory, demand paging, page replacement, LRU, thrashing, fragmentation, TLB | 10 | OS.1
+5 | I/O, Disk Scheduling and File Systems | disk scheduling, SSTF, SCAN, C-SCAN, RAID, file allocation, directory, inode, file protection | 8 | OS.1
+# TOC | BCS402 | Theory of Automata and Formal Languages | 4 | TAFL, TOC, Theory of Computation, KCS402 |
+1 | Finite Automata | DFA, NFA, epsilon NFA, Moore machine, Mealy machine, minimization of automata | 9 | DM.1
+2 | Regular Expressions and Languages | regular expression, Kleene theorem, Arden theorem, pumping lemma, closure properties | 8 | TOC.1
+3 | Context-Free Grammars | context free grammar, derivation, ambiguity, CNF, GNF, Chomsky hierarchy | 8 | TOC.2
+4 | Pushdown Automata | pushdown automata, PDA, context free language, deterministic PDA, pumping lemma for CFL | 7 | TOC.3
+5 | Turing Machines and Decidability | Turing machine, halting problem, decidability, recursive, recursively enumerable, Church thesis, post correspondence problem | 8 | TOC.4
+# JAVA | BCS403 | Object Oriented Programming with Java | 4 | OOPS, Java, KOE064 |
+1 | Java and OOP Basics | JVM, class, object, inheritance, polymorphism, encapsulation, abstraction, interface, package | 10 | PL.2
+2 | Exceptions, I/O and Multithreading | exception handling, try catch, throw, throws, file I/O, thread, synchronization | 9 | JAVA.1
+3 | Modern Java Features | lambda expression, functional interface, stream API, method reference, records, sealed classes | 7 | JAVA.1
+4 | Collections Framework | ArrayList, LinkedList, HashSet, HashMap, TreeMap, Comparable, Comparator, iterator | 7 | JAVA.1
+5 | Spring and Spring Boot | Spring core, dependency injection, inversion of control, bean, Spring Boot, REST web service | 10 | JAVA.4
+# DBMS | BCS501 | Database Management System | 5 | DBMS, KCS501 |
+1 | DBMS Basics and ER Model | data independence, three schema architecture, ER diagram, keys, super key, candidate key, generalization, aggregation | 8 |
+2 | Relational Model and SQL | relational algebra, tuple calculus, SQL, joins, subquery, aggregate functions, views, triggers, cursors, integrity constraints | 10 | DBMS.1
+3 | Normalization | functional dependency, 1NF, 2NF, 3NF, BCNF, lossless join, dependency preservation, multivalued dependency, attribute closure | 9 | DBMS.2
+4 | Transactions and Recovery | ACID, serializability, conflict serializable, view serializable, recoverability, log based recovery, checkpoint, deadlock | 9 | DBMS.2
+5 | Concurrency Control | two phase locking, timestamp ordering, validation protocol, multiple granularity, multiversion | 7 | DBMS.4
+# WT | BCS502 | Web Technology | 5 | Web Designing, KCS602, KCS052 |
+1 | HTML and XML | HTML, tables, forms, client server, web protocols, XML, DTD, XML schema, DOM, SAX | 7 |
+2 | CSS | CSS selectors, box model, positioning, flexbox, grid, responsive design, media query | 7 | WT.1
+3 | JavaScript, AJAX and Java Networking | javascript, DOM events, functions, objects, AJAX, sockets, TCP UDP sockets, URL | 10 | WT.2
+4 | EJB, Node.js and MongoDB | Enterprise JavaBeans, Node.js, npm, Express, REST API, MongoDB, CRUD | 10 | WT.3
+5 | Servlets and JSP | servlet lifecycle, GET POST, cookies, session tracking, JSP, implicit objects, custom tags | 8 | WT.1,JAVA.1
+# DAA | BCS503 | Design and Analysis of Algorithms | 5 | DAA, KCS503 |
+1 | Algorithm Analysis and Sorting | recurrence, master theorem, growth of functions, shell sort, quick sort, merge sort, heap sort, counting sort | 9 | DS.3
+2 | Advanced Data Structures | red black tree, B-tree, binomial heap, Fibonacci heap, trie, skip list | 9 | DS.4
+3 | Divide and Conquer, Greedy | Strassen matrix multiplication, convex hull, fractional knapsack, minimum spanning tree, Prim, Kruskal, Dijkstra, Bellman Ford | 9 | DAA.1,DS.5
+4 | Dynamic Programming and Backtracking | 0/1 knapsack, Floyd Warshall, longest common subsequence, branch and bound, travelling salesman, n-queens, graph colouring, sum of subsets | 11 | DAA.3
+5 | String Matching, NP-Completeness, Approximation | KMP, Rabin Karp, naive string matching, NP complete, NP hard, approximation algorithm, randomized algorithm, FFT | 8 | DAA.4
+# DA | BCS052 / BIT601 | Data Analytics | 5,6 | DA, KCS051, KIT601 |
+1 | Analytics Basics and Lifecycle | structured data, unstructured data, big data platform, data analytics lifecycle, discovery, data preparation | 5 |
+2 | Data Analysis Techniques | regression, multivariate analysis, Bayesian network, support vector, time series, PCA, fuzzy logic | 9 | DA.1
+3 | Mining Data Streams | stream data model, sampling, filtering streams, Bloom filter, distinct elements, moments, decaying window | 7 | DA.1
+4 | Frequent Itemsets and Clustering | market basket, Apriori, support, confidence, K-means, hierarchical clustering, CLIQUE | 8 | DA.2
+5 | Hadoop, NoSQL, Visualization and R | MapReduce, Hadoop, Pig, Hive, HBase, HDFS, NoSQL, R language, visual data analysis | 8 | DA.1
+# ML | BCS055 / BCAI601 / BCDS062 | Machine Learning Techniques | 5,6 | ML, MLT, KCS055, BOE073 |
+1 | Introduction to Machine Learning | types of learning, supervised, unsupervised, designing a learning system, issues in machine learning, data science vs ML | 5 |
+2 | Regression, Bayesian Learning and SVM | linear regression, logistic regression, Bayes theorem, naive Bayes, EM algorithm, support vector machine, kernel | 10 | ML.1
+3 | Decision Trees and Instance-Based Learning | decision tree, entropy, information gain, ID3, KNN, k nearest neighbour, radial basis function | 8 | ML.1
+4 | Neural Networks and Deep Learning | perceptron, multilayer perceptron, gradient descent, backpropagation, CNN, convolution, self organizing map | 11 | ML.2
+5 | Reinforcement Learning and Genetic Algorithms | Markov decision process, Q-learning, deep Q learning, genetic algorithm, crossover, mutation | 8 | ML.1
+# SE | BCS601 | Software Engineering | 6 | SE, KCS601 |
+1 | SDLC Models | software crisis, waterfall model, prototype model, spiral model, evolutionary, iterative, software quality attributes | 6 |
+2 | Requirements and SRS | requirement engineering, feasibility study, data flow diagram, DFD, decision table, SRS, IEEE standard, ISO 9000, CMM | 7 | SE.1
+3 | Software Design | cohesion, coupling, modularization, structure chart, function oriented design, object oriented design, Halstead, function point, cyclomatic complexity | 8 | SE.2
+4 | Software Testing | unit testing, integration testing, acceptance testing, regression testing, white box, black box, stubs, drivers, alpha beta testing | 7 | SE.2
+5 | Maintenance and Project Management | software maintenance, reverse engineering, configuration management, CASE tools, COCOMO, risk management | 6 | SE.1
+# CD | BCS602 / BIT052 | Compiler Design | 5,6 | CD, KCS502 |
+1 | Phases and Lexical Analysis | phases of compiler, passes, bootstrapping, lexical analysis, LEX, token, grammar, ambiguity, YACC | 8 | TOC.1
+2 | Parsing | shift reduce parsing, operator precedence, top down parsing, LL1, FIRST, FOLLOW, LR, SLR, CLR, LALR | 12 | CD.1,TOC.3
+3 | Syntax-Directed Translation | syntax directed translation, intermediate code, postfix, syntax tree, three address code, quadruples, triples | 8 | CD.2
+4 | Symbol Tables and Runtime | symbol table, runtime storage, activation record, storage allocation, error detection, error recovery | 6 | CD.1
+5 | Code Generation and Optimization | basic block, flow graph, loop optimization, DAG, global data flow analysis, code generation, peephole | 8 | CD.3
+# CN | BCS603 | Computer Networks | 6 | CN, KCS603 |
+1 | Network Models and Physical Layer | OSI model, TCP/IP model, topology, transmission media, switching, multiplexing, hub, router | 8 |
+2 | Data Link Layer | framing, CRC, Hamming code, error detection, sliding window, go back n, selective repeat, CSMA/CD, ALOHA, Ethernet, bridge | 9 | CN.1
+3 | Network Layer | IP addressing, subnetting, CIDR, ARP, DHCP, ICMP, routing, distance vector, link state, congestion control, IPv6 | 11 | CN.2
+4 | Transport Layer | TCP, UDP, three way handshake, flow control, congestion window, port number, quality of service | 8 | CN.3
+5 | Application Layer | DNS, HTTP, SMTP, FTP, telnet, SNMP, email, data compression, cryptography basics | 7 | CN.4
+# AI | BCS701 / BCAI501 | Artificial Intelligence | 5,7 | AI, KCS071, BCIT054 |
+1 | Intelligent Agents | AI history, rational agent, environment types, PEAS, agent architecture, problem solving agent | 6 |
+2 | Search and Game Playing | BFS, DFS, iterative deepening, A star, heuristic, hill climbing, simulated annealing, constraint satisfaction, minimax, alpha beta pruning | 10 | AI.1,DS.5
+3 | Knowledge Representation and Logic | propositional logic, first order logic, Wumpus world, Prolog, forward chaining, backward chaining, resolution, ontology | 9 | DM.3
+4 | Uncertainty and Learning | Bayes rule, Bayesian network, fuzzy logic, perceptron, backpropagation, supervised learning | 9 | AI.1
+5 | NLP, Robotics and Explainable AI | natural language processing, machine translation, information retrieval, robotics, speech recognition, multi agent system, explainable AI | 6 | AI.4
+# CC | BCS071 / BCAM051 / BOE082 | Cloud Computing | 5,7,8 | CC, KCS713 |
+1 | Cloud Fundamentals | cloud definition, parallel computing, distributed computing, elasticity, on demand provisioning | 5 |
+2 | Virtualization and SOA | virtualization, hypervisor, service oriented architecture, REST, web services, publish subscribe, disaster recovery | 7 | CC.1
+3 | Cloud Architecture and Services | NIST reference model, public cloud, private cloud, hybrid cloud, IaaS, PaaS, SaaS, cloud storage, S3 | 6 | CC.1
+4 | Resource Management and Cloud Security | inter cloud, resource provisioning, virtual machine security, IAM, security standards | 7 | CC.3
+5 | Cloud Platforms | Hadoop, MapReduce, Google App Engine, OpenStack, cloud federation | 7 | CC.3
+# CNS | BCS072 / BCCS601 | Cryptography and Network Security | 6,7 | CNS, KCS074, Network Security |
+1 | Classical Ciphers and DES | security attacks, Caesar cipher, Playfair, steganography, DES, block cipher modes, triple DES | 8 |
+2 | Number Theory, AES and RSA | modular arithmetic, Euclidean algorithm, AES, Fermat theorem, Euler theorem, Chinese remainder theorem, RSA | 10 | CNS.1
+3 | Hashes and Digital Signatures | message authentication code, hash function, birthday attack, SHA, digital signature, ElGamal, DSS | 8 | CNS.2
+4 | Key Management and Authentication | Diffie Hellman, public key infrastructure, X.509, Kerberos, PGP, S/MIME | 7 | CNS.2
+5 | IP and Web Security | IPsec, SSL, TLS, intrusion detection, virus, firewall | 7 | CNS.4
+# GX | GATE | GATE-only topics | 0
+1 | Quantitative Aptitude | percentage, ratio, time and work, speed distance, averages, data interpretation, numerical ability | 12 |
+2 | Verbal and Logical Reasoning | grammar, vocabulary, reading comprehension, syllogism, analogies, spatial aptitude | 8 |
+3 | Combinational Logic | minimization, K-map, multiplexer, decoder, adder, number representation, digital logic | 8 |
+4 | Sequential Circuits | flip flop, counter, shift register, state diagram, sequential circuit | 7 | GX.3
+5 | Probability and Statistics | random variable, conditional probability, Bayes theorem, mean, median, standard deviation, uniform, normal, exponential, Poisson, binomial | 10 |
+# SK | SKILL | Industry skills | 0
+1 | Git and GitHub | git, commit, branch, merge, pull request, github, version control | 5 |
+2 | React Frontend | react, component, state, props, hooks, single page application, frontend | 16 | WT.3
+3 | Backend APIs and Authentication | backend, REST API, authentication, password hashing, JWT, sessions, status codes, full stack | 14 | WT.3,DBMS.2
+4 | Excel for Analysis | excel, spreadsheet, pivot table, vlookup, xlookup, formulas | 7 |
+5 | Statistics for Data | mean, variance, correlation, hypothesis testing, p-value, sampling, distribution, statistics | 10 |
+6 | Pandas and Data Cleaning | pandas, dataframe, missing values, groupby, merge, data cleaning | 9 | PY.3
+7 | Data Visualization and Dashboards | power bi, dashboard, chart, bar chart, line chart, storytelling, visualization | 8 | SK.5
+8 | LLM Applications | large language model, prompt, embeddings, retrieval augmented generation, RAG, fine tuning, watsonx, chatbot | 10 | PY.3
+9 | Deploying Apps and Models | deployment, cloud hosting, environment variables, model serving, Flask, FastAPI, monitoring | 8 | SK.1
+10 | Linux and Shell | linux, command line, shell, permissions, chmod, processes, ssh, bash | 8 |
+11 | Docker and Containers | docker, container, image, dockerfile, volume, compose, kubernetes | 9 | SK.10
+12 | CI/CD Pipelines | continuous integration, continuous deployment, github actions, pipeline, automated tests, devops | 7 | SK.1,SK.11
+13 | Web Application Security | OWASP, XSS, CSRF, SQL injection prevention, input validation, ethical hacking | 10 | CYB.3
+14 | Coding Interview Patterns | two pointers, sliding window, binary search on answer, recursion patterns, leetcode, placement, interview | 25 | DS.3
+15 | Portfolio Project and Resume | portfolio, project, resume, readme, demo, interview preparation, internship | 15 | SK.1
+# M1 | BAS103 / KAS103 | Engineering Mathematics 1 (Maths 1) | 1 | M1, Maths 1, Maths I, Mathematics 1, Engineering Mathematics-I, KAS-103T, BAS-103 | old
+1 | Matrices for Maths 1 | rank of a matrix, inverse by elementary transformation, Cayley Hamilton theorem, eigenvalues, eigenvectors, system of linear equations | 8 |
+2 | Successive and Partial Differentiation | nth derivative, Leibnitz theorem, curve tracing, partial derivatives, Euler's theorem on homogeneous functions | 9 |
+3 | Taylor Series, Maxima and Jacobian | Taylor theorem, Maclaurin series, maxima and minima, Lagrange multipliers, Jacobian, approximation of errors | 8 | M1.2
+4 | Multiple Integration | double integral, triple integral, change of order of integration, Beta function, Gamma function, Dirichlet integral | 9 | M1.2
+5 | Vector Calculus for Maths 1 | gradient, divergence, curl, line integral, Gauss divergence theorem, Green's theorem, Stokes theorem | 8 | M1.4
+# M2 | BAS203 / KAS203 | Engineering Mathematics 2 (Maths 2) | 2 | M2, Maths 2, Maths II, Mathematics 2, Engineering Mathematics-II, KAS-203T, BAS-203 | old
+1 | Ordinary Differential Equations | higher order linear differential equation, complementary function, particular integral, variation of parameters, Cauchy Euler equation | 9 |
+2 | Laplace Transform | Laplace transform, shifting theorem, unit step function, periodic function, inverse Laplace, convolution theorem, solving differential equations | 9 | M2.1
+3 | Sequence, Series and Fourier Series | convergence, ratio test, Raabe's test, comparison test, Fourier series, half range series | 8 |
+4 | Complex Variable: Differentiation | analytic function, Cauchy Riemann equations, harmonic function, Milne Thomson method, conformal mapping, Mobius transformation | 8 |
+5 | Complex Variable: Integration | Cauchy integral theorem, Cauchy integral formula, Laurent series, singularities, residue theorem | 8 | M2.4
+# M3 | BAS302 / BAS402 / KAS302 | Mathematics 3 (Maths 3) | 3,4 | M3, Maths 3, Maths III, Mathematics III, Engineering Mathematics-III |
+1 | Partial Differential Equations | formation of PDE, Lagrange linear equation, Charpit method, linear PDE with constant coefficients | 8 |
+2 | Applications of PDE and Fourier Transform | separation of variables, one dimensional wave equation, heat equation, Fourier sine and cosine transform | 8 | M3.1
+3 | Statistical Techniques | moments, skewness, kurtosis, curve fitting, correlation, regression, binomial, Poisson and normal distribution | 8 |
+4 | Numerical Techniques: Roots and Interpolation | bisection method, regula falsi, Newton Raphson, Newton forward and backward interpolation, Lagrange interpolation | 8 |
+5 | Numerical Techniques: Systems and Integration | Gauss Seidel, Jacobi method, trapezoidal rule, Simpson rule, Picard method, Runge Kutta method | 8 | M3.4
+# M4 | BAS303 / BAS403 / KAS402 | Mathematics 4 (Maths 4) | 3,4 | M4, Maths 4, Maths IV, Mathematics IV, Engineering Mathematics-IV, KAS302, BAS-303, BAS-403 |
+1 | Partial Differential Equations for Maths 4 | origin of PDE, Lagrange method, Charpit's method, homogeneous linear PDE with constant coefficients | 8 |
+2 | Applications of PDE and Fourier Transforms | classification of second order PDE, method of separation of variables, wave equation, heat conduction, Laplace equation, Fourier transform, convolution | 9 | M4.1
+3 | Statistical Techniques I | moments, moment generating function, skewness, kurtosis, method of least squares, correlation, regression lines | 8 |
+4 | Statistical Techniques II | conditional probability, Bayes theorem, random variable, expectation, binomial distribution, Poisson distribution, normal distribution | 8 | M4.3
+5 | Statistical Techniques III | sampling, hypothesis testing, t test, z test, chi square test, control charts, X bar and R chart, p chart, c chart | 8 | M4.4
+# M5 | BAS304 / BAS404 | Mathematics 5 (Maths 5) | 3,4 | M5, Maths 5, Maths V, Mathematics V, Engineering Mathematics-V |
+1 | Integral Transforms and Z-Transform | Fourier integral, Fourier transform, Z transform, inverse Z transform, difference equations | 8 |
+2 | Probability Distributions | random variables, binomial, Poisson, normal, exponential distribution, mean and variance | 8 |
+3 | Numerical Methods for Maths 5 | Newton Raphson, interpolation, numerical differentiation, Simpson rule, Runge Kutta | 8 |
+4 | Tests of Hypothesis and ANOVA | null hypothesis, level of significance, t test, F test, chi square, analysis of variance | 8 | M5.2
+5 | Design of Experiments and Quality Control | completely randomised design, randomised block design, Latin square design, control charts | 7 | M5.4
+# PHY | BAS101 / BAS201 / KAS101 | Engineering Physics | 1,2 | Physics, Engg Physics, KAS-101T, KAS201 | old
+1 | Quantum Mechanics for Physics | black body radiation, Compton effect, matter waves, uncertainty principle, Schrodinger wave equation, particle in a box | 8 |
+2 | Electromagnetic Field Theory | continuity equation, displacement current, Maxwell equations, Poynting vector, electromagnetic waves in vacuum, skin depth | 8 |
+3 | Wave Optics | coherent sources, thin film interference, Newton's rings, single slit diffraction, diffraction grating, Rayleigh criterion | 9 |
+4 | Fibre Optics and Laser | acceptance angle, numerical aperture, step index fibre, attenuation, stimulated emission, population inversion, ruby and He-Ne laser | 8 |
+5 | Superconductors and Nano-materials | Meissner effect, critical temperature, Type I and Type II superconductors, nanoparticles, top down and bottom up method, quantum dots | 7 |
+# CHEM | BAS102 / BAS202 / KAS102 | Engineering Chemistry | 1,2 | Chemistry, Engg Chemistry, KAS-102T, KAS202 | old
+1 | Molecular Structure and Advanced Materials | molecular orbital theory, bond order, band theory, liquid crystals, graphite, fullerene, nanomaterials, green chemistry | 8 |
+2 | Spectroscopy and Stereochemistry | UV visible spectroscopy, IR spectroscopy, NMR, optical isomerism, enantiomers, diastereomers, R and S configuration | 8 |
+3 | Electrochemistry, Batteries and Corrosion | electrochemical cell, Nernst equation, lead acid battery, corrosion, galvanic corrosion, Portland cement, setting of cement | 8 |
+4 | Water Technology and Fuels | hardness of water, EDTA method, zeolite process, ion exchange, reverse osmosis, calorific value, bomb calorimeter, Dulong formula | 8 |
+5 | Polymers and Organometallics | thermoplastic, thermosetting, Buna S, nylon, conducting polymers, biodegradable polymers, polymer composites, Grignard reagent | 8 |
+# ACHEM | AAS102D / AAS202D | Applied Chemistry for Smart Systems | 1,2 | Chemistry, Engineering Chemistry, BAS102, KAS102 | new
+1 | Chemistry of Hardware Materials | semiconductor materials, doping, silicon wafer, printed circuit board, dielectric materials | 7 |
+2 | Energy Storage Materials | lithium ion battery, supercapacitor, fuel cell, electrode, electrolyte, energy density | 8 |
+3 | Sensors and Detection | gas sensor, biosensor, electrochemical sensor, RFID, transducer | 7 |
+4 | Nanomaterials and Smart Materials | carbon nanotube, graphene, quantum dots, shape memory alloy, smart polymers | 7 |
+5 | Green Chemistry and E-waste | twelve principles of green chemistry, RoHS, WEEE, e-waste recycling, recovery of metals | 6 |
+# PPS | BCS101 / BCS201 / KCS101 | Programming for Problem Solving (C) | 1,2 | PPS, C Programming, C Language, KCS-101T, KCS201 | old
+1 | Computer Basics and Introduction to C | components of computer, operating system, algorithm, flowchart, pseudocode, data types, variables, storage classes | 7 |
+2 | Operators and Conditional Branching | arithmetic operators, relational operators, bitwise operators, operator precedence, type conversion, if else, switch case | 7 | PPS.1
+3 | Loops, Arrays and Structures | for loop, while loop, do while, break, continue, one dimensional array, two dimensional array, strings, structure, union, enum | 9 | PPS.2
+4 | Functions, Recursion and Sorting | call by value, call by reference, recursion, linear search, binary search, bubble sort, insertion sort, selection sort | 9 | PPS.3
+5 | Pointers, Files and Dynamic Memory | pointer, malloc, calloc, free, realloc, file handling, fopen, preprocessor, macros, command line arguments | 8 | PPS.4
+# OEE | BEE101 / BEE201 / KEE101 | Basic Electrical Engineering | 1,2 | Electrical, BEE, Fundamentals of Electrical Engineering, KEE-101T, KEE201 | old
+1 | D.C. Circuit Analysis | Kirchhoff's laws, mesh analysis, nodal analysis, star delta, Thevenin theorem, Norton, superposition | 8 |
+2 | Single Phase and Three Phase A.C. | RMS value, average value, form factor, series RLC, resonance, power factor, star and delta connection | 9 | OEE.1
+3 | Transformers | magnetic circuit, ideal transformer, EMF equation, equivalent circuit, copper loss, iron loss, efficiency, autotransformer | 8 | OEE.2
+4 | Electrical Machines | DC motor, back EMF, DC generator, three phase induction motor, slip, single phase induction motor, synchronous generator | 8 | OEE.3
+5 | Electrical Installations | MCB, ELCB, MCCB, fuse, types of wires, earthing, battery characteristics, energy bill | 6 |
+# OEC | BEC101 / BEC201 | Fundamentals of Electronics Engineering | 1,2 | Electronics, FEC, Emerging Domain in Electronics, KEC101, KEC201 | old
+1 | Semiconductor Diode | depletion layer, V-I characteristics, half wave rectifier, bridge rectifier, clipper, clamper, Zener diode, LED | 8 |
+2 | BJT and FET | common emitter, common base, amplifier, JFET, MOSFET, transfer characteristics | 8 | OEC.1
+3 | Operational Amplifier for Electronics | ideal op-amp, CMRR, slew rate, inverting and non-inverting amplifier, adder, integrator, differentiator | 8 | OEC.2
+4 | Number System and Logic Gates | binary, octal, hexadecimal, complement, universal gates, canonical form, K-map | 8 |
+5 | Communication Engineering Basics | modulation, need of modulation, amplitude modulation, elements of communication system, cellular communication, wireless evolution | 7 |
+# OME | BME101 / BME201 / KME101 | Fundamentals of Mechanical Engineering | 1,2 | Mechanical, FME, Mechatronics, KME-101T, KME201 | old
+1 | Mechanics and Stress Strain | force and moment, equilibrium, stress, strain, Hooke's law, factor of safety, stress strain diagram | 8 |
+2 | IC Engines and Electric Vehicles | two stroke engine, four stroke engine, petrol engine, diesel engine, compression ratio, hybrid vehicle | 8 |
+3 | Refrigeration and Air Conditioning | ton of refrigeration, coefficient of performance, refrigerant, psychrometry, window air conditioner | 7 |
+4 | Fluid Mechanics and Machines | viscosity, Pascal's law, continuity equation, Bernoulli equation, turbine, pump, hydraulic lift | 8 |
+5 | Measurement and Mechatronics | error, accuracy, precision, calibration, sensors, actuators, mechatronic systems | 7 |
+# MECH | AME101A / AME201A | Fundamentals of Mechanical Engineering (new) | 1,2 | Mechanical, FME, BME101, KME101, AME-101A | new
+1 | Mechanics and Engineering Materials | force system, equilibrium, stress, strain, properties of materials, ferrous metals, alloys | 8 |
+2 | Thermodynamics and Heat Transfer | zeroth law, first law of thermodynamics, second law, conduction, convection, radiation | 8 |
+3 | Pumps, Compressors and Fluids | fluid properties, viscosity, Bernoulli, centrifugal pump, reciprocating compressor | 7 |
+4 | Machine Elements | gears, belts, bearings, shaft, keys, coupling, clutch, brake | 7 |
+5 | Materials Processing | casting, forging, rolling, hot working, cold working, powder metallurgy | 7 |
+# EVS | BAS104 / BAS204 | Environment and Ecology | 1,2 | EVS, Environment, Ecology, Environmental Science, AS104 | old
+1 | Environment and Ecosystem | components of environment, ecosystem, food chain, food web, energy flow, ecological pyramid, nitrogen cycle | 6 |
+2 | Natural Resources | water resources, mineral resources, forest resources, renewable energy, non-renewable energy, hydrogen as fuel | 6 |
+3 | Pollution and Solid Waste | air pollution, water pollution, noise pollution, land pollution, public health, solid waste management | 6 |
+4 | Current Environmental Issues | global warming, greenhouse effect, climate change, acid rain, ozone layer depletion, population growth | 6 |
+5 | Environmental Protection | Environment Protection Act 1986, role of government, NGO, women education, environmental laws | 5 |
+# ESUS | AAC101 / AAC201 | Environment and Sustainability | 1,2 | EVS, Environment and Ecology, BAS104, Environmental Science | new
+1 | Environment and Biodiversity | environmental components, food web, energy flow, biodiversity, conservation of biodiversity | 5 |
+2 | Conservation of Natural Resources | water, forest, land, 3 R's, rainwater harvesting, over-exploitation | 5 |
+3 | Environmental Pollution and Waste | air pollution, water pollution, soil pollution, noise pollution, e-waste, plastic waste | 5 |
+4 | Climate Change and Sustainable Development | carbon footprint, greenhouse gas, sustainable development goals, renewable energy | 5 |
+5 | Environmental Law and Role of Engineers | environmental laws, green building, sustainable design, environmental ethics | 5 |
+# SOFT | BAS105 / BAS205 / KNC101 | Soft Skills | 1,2 | English, Professional English, Soft Skill, KAS104, KNC201, AS105 | old
+1 | Applied Grammar and Vocabulary | parts of speech, subject verb agreement, synonyms, antonyms, one word substitution, word formation | 6 |
+2 | Listening and Speaking Skills | active listening, types of listening, stress, intonation, phonetics, telephone etiquette | 6 |
+3 | Reading and Writing Skills | skimming, scanning, business letter, email, minutes of meeting, paragraph writing | 6 |
+4 | Presentation and Non-Verbal Skills | body language, kinesics, proxemics, chronemics, paralanguage, presentation strategies | 6 |
+5 | Work-Place Skills | leadership, teamwork, time management, stress management, conflict management, negotiation | 5 |
+# PCTW | AAS105 / AAS205 | Professional Communication and Technical Writing | 1,2 | English, Soft Skills, BAS105, Professional Communication | new
+1 | Workplace Readiness | business correspondence, resume, cover letter, interview, networking, digital etiquette | 6 |
+2 | Grammar and Vocabulary for Technical Writing | technical vocabulary, common grammatical errors, tone, clarity, proofreading | 6 |
+3 | Public Speaking and AI-Assisted Communication | presentation planning, slide design, elevator pitch, ethical use of AI tools | 6 |
+4 | Emotional Intelligence and Critical Thinking | emotional intelligence, self awareness, critical thinking, ethical decision making, Nyaya | 5 |
+5 | Leadership and Mindful Communication | leadership styles, feedback, work life balance, stress, Panchatantra stories | 5 |
+# IKS | AAS104 / AAS204 | Introduction to Indian Knowledge System | 1,2 | IKS, Indian Knowledge System | new
+1 | Foundations of Indian Knowledge | Vidyasthana, Vedas, pramana, gurukul, Nalanda, National Education Policy | 5 |
+2 | Mathematics and Astronomy in India | Sulbasutra, Aryabhata, Pingala, Brahmagupta, Kerala school of mathematics, zero | 5 |
+3 | Engineering and Materials in India | wootz steel, zinc distillation, Iron Pillar of Delhi, stepwell, town planning | 5 |
+4 | Health, Environment and Governance | Ayurveda, Yoga, Charaka, Sushruta, Arthashastra | 5 |
+5 | Indian Knowledge Today and AI | Traditional Knowledge Digital Library, intellectual property, Sanskrit computing, Panini grammar | 5 |
+# UHV | BVE301 / BVE401 / KVE301 | Universal Human Values | 3,4 | UHV, Human Values, Human Values and Professional Ethics, KVE401, UHVPE |
+1 | Value Education | self-exploration, natural acceptance, happiness and prosperity, right understanding, basic human aspirations | 6 |
+2 | Harmony in the Human Being | self and body, needs of self, needs of body, sanyam, health | 6 | UHV.1
+3 | Harmony in Family and Society | trust, respect, justice, nine feelings in relationship, undivided society | 6 | UHV.2
+4 | Harmony in Nature and Existence | four orders of nature, coexistence, recyclability, mutual fulfilment | 5 | UHV.3
+5 | Professional Ethics | ethical human conduct, humanistic education, holistic technology, competence in professional ethics | 5 | UHV.4
+# TC | BAS301 / BAS401 / KAS301 | Technical Communication | 3,4 | TC, Tech Comm, KAS401, KAS-301 |
+1 | Fundamentals of Technical Communication | technical communication features, language as a tool, levels of communication, flow of communication, barriers | 6 |
+2 | Forms of Technical Communication | technical report, thesis, dissertation, proposal, CV, 7 Cs, C.V. and resume | 6 |
+3 | Technical Presentation Strategies | purpose, audience, locale, nuances of delivery, body language, kinesics | 6 |
+4 | Technical Communication Skills | interview skills, group discussion, seminar, conference, listening | 6 |
+5 | Oral Communication and Personality | voice dynamics, code and content, individualisation, attitude, self motivation | 5 |
+# DE | BOE310 / BOE410 / KOE039 | Digital Electronics (science based open elective) | 3,4 | Digital Electronics, Digital Logic Design, KOE049, DLD |
+1 | Digital Systems and Minimisation | binary numbers, 1's and 2's complement, error detecting codes, K-map, Quine McCluskey, NAND and NOR implementation | 8 |
+2 | Combinational Logic | half adder, full adder, magnitude comparator, multiplexer, decoder, encoder, demultiplexer | 8 | DE.1
+3 | Sequential Logic | latch, SR flip-flop, JK flip-flop, T flip-flop, D flip-flop, shift register, ripple counter | 8 | DE.2
+4 | Synchronous and Asynchronous Design | state table, state diagram, state reduction, race condition, hazards | 8 | DE.3
+5 | Memory and Programmable Logic | RAM, ROM, PLA, PAL, logic families, TTL, CMOS, ECL | 7 |
+# COI | BNC501 / BNC601 / KNC501 | Constitution of India | 5,6 | COI, Constitution of India Law and Engineering, KNC601 |
+1 | Basics of the Constitution | Preamble, fundamental rights, fundamental duties, directive principles, federal structure, writs | 4 |
+2 | Union and State Executive | Parliament, President, Prime Minister, Supreme Court, Governor, Lokpal | 4 |
+3 | Indian Legal System | sources of law, court system, contract law, tort, arbitration, legislative process | 4 |
+4 | Election and Emergency Provisions | Election Commission, national emergency, President's rule, constitutional amendment, basic structure | 4 |
+5 | Business Organisations and E-governance | sole trader, partnership, company, e-governance, Digital India | 3 |
+# ITK | BNC502 / BNC602 / KNC502 | Essence of Indian Traditional Knowledge | 5,6 | ITK, Indian Tradition Culture and Society, KNC602, Indian Traditional Knowledge |
+1 | Society, State and Polity in India | gram sabha, varna, Mauryan administration, Kautilya, village administration | 4 |
+2 | Indian Literature and Culture | Vedas, Upanishads, Ramayana, Mahabharata, Pali literature, Sangam literature, Kabir | 4 |
+3 | Indian Religion and Philosophy | Buddhism, Jainism, Vedanta, six schools of philosophy, Bhakti movement, Sufi | 4 |
+4 | Science and Management in India | Aryabhata, Charaka Samhita, astronomy, Indus valley, Ayurveda | 4 |
+5 | Cultural Heritage and Performing Arts | Nagara style temple, Dravida style, Bharatanatyam, Kathak, Madhubani painting, puppetry | 4 |
+# STATC | BCS051 | Statistical Computing | 5 | Statistical Computing, BCS-051 |
+1 | Descriptive Statistics and Probability | mean, median, variance, probability distributions, conditional probability | 8 |
+2 | Inference and Matrix Computation | estimation, confidence interval, hypothesis testing, ANOVA, QR decomposition, singular value decomposition, PCA | 9 | STATC.1
+3 | Random Numbers and Monte Carlo | pseudo random numbers, inverse transform method, Monte Carlo integration, Markov chain Monte Carlo | 8 | STATC.1
+4 | Resampling and Optimisation | bootstrap, jackknife, cross validation, kernel density estimation, EM algorithm | 8 | STATC.2
+5 | R Programming | R vectors, data frame, factor, ggplot, functions in R | 7 |
+# CG | BCS053 / KCS053 | Computer Graphics | 5 | CG, Computer Graphics, KCS-053 |
+1 | Displays and Scan Conversion | raster scan, random scan, frame buffer, DDA line algorithm, Bresenham line algorithm, mid point circle | 8 |
+2 | 2D Transformation and Clipping | translation, rotation, scaling, homogeneous coordinates, window to viewport, Cohen Sutherland, Sutherland Hodgman | 8 | CG.1
+3 | 3D Transformation and Projection | 3D rotation, shear, parallel projection, perspective projection, vanishing point | 8 | CG.2
+4 | Curves and Surfaces | parametric curves, spline, Bezier curve, B-spline, quadric surface | 8 | CG.3
+5 | Hidden Surfaces and Illumination | back face detection, z-buffer, depth sorting, Phong model, Gouraud shading, diffuse reflection | 7 | CG.3
+# OOSD | BCS054 / KCS054 | Object Oriented System Design with C++ | 5 | OOSD, C++, OOSD with C++, KCS-054 |
+1 | Object Orientation and UML | object, class, encapsulation, abstraction, UML, conceptual model, architecture of UML | 8 |
+2 | Structural and Behavioural Modelling | class diagram, object diagram, sequence diagram, collaboration diagram, activity diagram, state machine, use case | 8 | OOSD.1
+3 | Object Oriented Analysis and Design | object design, functional model, structured analysis, SA SD, Jackson structured development | 7 | OOSD.2
+4 | C++ Basics and Functions | C++ tokens, inline function, default arguments, friend function, call by reference, function overloading | 8 |
+5 | Classes, Inheritance and Polymorphism in C++ | constructor, destructor, operator overloading, multiple inheritance, virtual function, pure virtual function | 9 | OOSD.4
+# SC | BCS056 / KCS056 | Application of Soft Computing | 5 | ASC, Soft Computing, KCS-056 |
+1 | Neural Networks Introduction | biological neuron, artificial neuron, activation function, perceptron, single layer network, learning rules | 8 |
+2 | Back Propagation Networks | multilayer perceptron, back propagation, learning rate, momentum, delta rule | 8 | SC.1
+3 | Fuzzy Logic | crisp set, fuzzy set, fuzzy operations, fuzzy relation, fuzzy to crisp conversion | 8 |
+4 | Fuzzy Membership and Rules | membership function, fuzzification, defuzzification, if then rules, fuzzy controller, Mamdani | 8 | SC.3
+5 | Genetic Algorithm | chromosome, selection, roulette wheel, crossover, mutation, fitness function | 7 |
+# IP | BCS057 / KCS062 | Image Processing | 5,6 | Digital Image Processing, DIP, KCS-062 |
+1 | Digital Image Fundamentals | sampling, quantisation, pixel, brightness, 2D DFT, DCT, colour image | 8 |
+2 | Image Enhancement | spatial domain, histogram equalisation, smoothing filter, sharpening filter, Butterworth filter, homomorphic filter | 8 | IP.1
+3 | Image Restoration | noise models, mean filter, order statistics filter, median filter, inverse filtering, Wiener filter | 8 | IP.2
+4 | Image Segmentation | edge detection, thresholding, region growing, Hough transform, watershed segmentation | 8 | IP.2
+5 | Image Compression and Recognition | redundancy, Huffman coding, JPEG, boundary descriptors, pattern matching | 7 | IP.4
+# DWDM | BCS058 / BOE094 | Data Warehousing and Data Mining | 5,8 | DWDM, Data Warehouse, Data Mining, KOE093 |
+1 | Data Warehouse Concepts | data warehouse, star schema, snowflake schema, fact constellation, data cube, OLTP and OLAP | 8 |
+2 | Warehouse Process and Architecture | three tier architecture, data mart, metadata, ETL, warehouse manager, distributed DBMS | 7 | DWDM.1
+3 | Data Mining Overview and Preprocessing | knowledge discovery, data cleaning, data reduction, data discretisation, decision tree, missing values | 8 |
+4 | Classification, Clustering and Association | naive Bayes, k-means, DBSCAN, hierarchical clustering, Apriori, support and confidence | 9 | DWDM.3
+5 | OLAP, Visualisation and Mining Trends | ROLAP, MOLAP, HOLAP, web mining, spatial mining, temporal mining, aggregation | 7 | DWDM.4
+# BD | BCS061 / BCDS601 / BOE098 / KCS061 | Big Data | 6,8 | Big Data and Analytics, Big Data Analytics, KCS-061 |
+1 | Introduction to Big Data | five Vs of big data, structured and unstructured data, drivers of big data, big data architecture, intelligent data analysis | 7 |
+2 | Hadoop and MapReduce | Hadoop ecosystem, MapReduce, mapper, reducer, combiner, shuffle and sort, Hadoop streaming | 9 | BD.1
+3 | HDFS and Hadoop Environment | name node, data node, block size, replication, HDFS federation, Sqoop, Flume, Kerberos in Hadoop | 8 | BD.2
+4 | YARN, NoSQL, Spark and Scala | YARN, resource manager, NoSQL, MongoDB, Apache Spark, RDD, Scala | 9 | BD.3
+5 | Hadoop Ecosystem Frameworks | Pig Latin, Hive, HiveQL, HBase, ZooKeeper, big data strategy | 8 | BD.3
+# ARVR | BCS062 / KCS057 | Augmented and Virtual Reality | 6 | AR VR, AR/VR, Virtual Reality, KCS-057 |
+1 | Virtual Reality and Displays | immersion, presence, head mounted display, haptic display, CAVE | 7 |
+2 | 3D User Interface Input | tracking devices, degrees of freedom, data glove, 3D mouse, input device characteristics | 7 | ARVR.1
+3 | Software Technologies for VR | level of detail, culling, scene database, world space, real time rendering | 8 | ARVR.1
+4 | 3D Interaction Techniques | selection and manipulation, travel, wayfinding, system control, ray casting | 7 | ARVR.2
+5 | Augmented and Mixed Reality | marker based AR, registration, mixed reality, wearable device, AR taxonomy | 7 | ARVR.1
+# BC | BCS063 / BAI071 / KCS714 | Blockchain Architecture Design | 6,7 | Blockchain, KCS-714 |
+1 | Introduction to Blockchain | distributed ledger, hash pointer, Merkle tree, digital signature, cryptographic hash, block structure | 8 |
+2 | Consensus | proof of work, proof of stake, Byzantine fault tolerance, permissioned blockchain, 51 percent attack | 8 | BC.1
+3 | Hyperledger Fabric | chaincode, endorsement, ordering service, membership service provider, channels, Hyperledger Composer | 8 | BC.2
+4 | Blockchain in Finance and Supply Chain | cross border payment, KYC, trade finance, provenance, insurance | 7 | BC.1
+5 | Blockchain in Government and Privacy | digital identity, land records, voting, public distribution, blockchain privacy | 7 | BC.1
+# DC | BCS064 / KCS064 | Data Compression | 6 | Data Compression, KCS-064 |
+1 | Compression Basics | lossless compression, lossy compression, entropy, prefix code, uniquely decodable code, compression ratio | 8 |
+2 | Huffman and Related Coding | minimum variance Huffman code, adaptive Huffman, Golomb code, Rice code, Tunstall code | 9 | DC.1
+3 | Arithmetic and Dictionary Coding | arithmetic coding, LZ77, LZ78, LZW, PPM, Burrows Wheeler transform | 9 | DC.2
+4 | Scalar Quantisation | distortion criteria, uniform quantiser, non-uniform quantisation, companding, adaptive quantisation | 8 | DC.1
+5 | Vector Quantisation | codebook, Linde Buzo Gray algorithm, tree structured vector quantiser, structured vector quantiser | 7 | DC.4
+# IOT | BCS070 / KCS712 | Internet of Things | 7 | IoT, KCS-712 |
+1 | IoT Fundamentals | IoT vision, machine to machine, IoT architecture, design principles for connected devices | 7 |
+2 | Hardware for IoT | sensors, actuators, RFID, wireless sensor network, Arduino board, Raspberry Pi | 8 | IOT.1
+3 | Network and Communication in IoT | wireless medium access, MAC protocol survey, sensor deployment, node discovery, data aggregation, routing in WSN | 8 | IOT.2
+4 | Programming the Arduino | Arduino IDE, sketch, setup and loop, digitalWrite, analogRead, emulator, libraries | 8 | IOT.2
+5 | IoT Challenges and Applications | IoT security challenges, smart metering, e-health, smart city, home automation | 7 | IOT.1
+# DDA | BCS073 / KCS075 | Design and Development of Applications | 7 | DDA, Mobile App Development, Android, KCS-075 |
+1 | Introduction to Mobile Apps | mobile web vs native app, embedded systems, market and business drivers, publishing an app | 6 |
+2 | Basic App Design | user interface design, memory management, app architecture, gathering requirements, wireframe | 7 | DDA.1
+3 | Advanced App Design | multimedia, web access on conserving bandwidth, design patterns, location awareness, cloud storage | 8 | DDA.2
+4 | Android Development | activity, activity lifecycle, intent, fragment, SQLite, notification, Android manifest | 9 | DDA.2
+5 | iOS Development | Swift, Xcode, UIKit, view controller, Core Location, App Store | 8 | DDA.2
+# MFAI | BCAI051 | Mathematical Foundation for AI, ML and Data Science | 5 | Mathematical Foundation, Maths for AI, BCAI-051 |
+1 | Statistics and Distributions | mean, variance, covariance, normal distribution, Bernoulli, central limit theorem | 8 |
+2 | Inference, Regression and PCA | maximum likelihood, hypothesis test, linear regression, least squares, principal component analysis | 9 | MFAI.1
+3 | Sampling and Monte Carlo | random number generation, Monte Carlo, MCMC, Metropolis, resampling | 8 | MFAI.1
+4 | Vector and Inner Product Spaces | vector space, basis, norm, orthogonality, Gram Schmidt process, inner product | 8 |
+5 | Linear Transformations and Eigenvalues | linear transformation, rank nullity theorem, eigenvalue, eigenvector, diagonalisation, SVD | 8 | MFAI.4
+# NLP | BCAI052 / BOE089 / KCS072 | Natural Language Processing | 5,7,8 | NLP, KCS-072 |
+1 | NLP Basics and Language Models | tokenisation, stemming, lemmatisation, n-gram language model, smoothing, minimum edit distance, regular expressions | 9 |
+2 | Syntax and Parsing | part of speech tagging, context free grammar, treebank, CKY parsing, probabilistic CFG, dependency parsing | 9 | NLP.1
+3 | Semantics and Word Senses | word sense disambiguation, WordNet, first order logic, semantic role, word embedding, thesaurus | 8 | NLP.2
+4 | Speech Fundamentals | phonetics, articulatory phonetics, short time Fourier transform, linear predictive coding, filter bank | 8 |
+5 | Speech Analysis and HMM | MFCC, hidden Markov model, dynamic time warping, Viterbi, speech recognition | 8 | NLP.4
+# CFA | BCAI061 | Cyber Forensic Analytics | 6 | Cyber Forensics, Digital Forensics, BCAI-061 |
+1 | Cyber Crime | hacking, phishing, identity theft, cyber stalking, computer as a tool and target | 6 |
+2 | Forensic Techniques | disk imaging, write blocker, file carving, slack space, volatile data, network forensics | 8 | CFA.1
+3 | Cyber Investigation | incident response, search and seizure, email tracking, IP tracking, recovering deleted files | 8 | CFA.2
+4 | Digital Evidence | chain of custody, hash value, evidence preservation, admissibility of evidence | 7 | CFA.2
+5 | Cyber Laws in India | IT Act 2000, section 66, electronic signature, electronic records, cyber appellate | 6 |
+# IMA | BCDS061 | Image Analytics | 6 | Image Analytics, BCDS-061 |
+1 | Intensity Transforms and Spatial Filters | log transform, gamma correction, histogram processing, convolution, smoothing | 8 |
+2 | Morphological Processing | erosion, dilation, opening, closing, hit or miss, structuring element | 7 | IMA.1
+3 | Colour Models and Segmentation | RGB model, HSI model, Otsu method, region splitting and merging, thresholding | 8 | IMA.1
+4 | Feature Extraction | SIFT, Harris corner, principal components, boundary features, region descriptors | 8 | IMA.3
+5 | Image Classification | minimum distance classifier, convolutional neural network, pooling, training a CNN | 9 | IMA.4
+# SMA | BCAM061 | Social Media Analytics and Data Analysis | 6 | Social Media Analytics, BCAM-061 |
+1 | Social Media Landscape | seven layers of social media analytics, types of social media, social media analytics cycle | 6 |
+2 | Graphs and Network Matrices | nodes and edges, adjacency matrix, incidence matrix, degree, clustering coefficient | 8 |
+3 | Network Structures | centrality, betweenness, closeness, community detection, small world network | 8 | SMA.2
+4 | Social Network Modelling and Tools | random graph, preferential attachment, Facebook analytics, Google analytics, key metrics | 8 | SMA.3
+5 | Influence, Link Prediction and Visualisation | influence maximisation, homophily, link prediction, collective classification, network visualisation | 8 | SMA.3
+# SP | BCAM062 | Stream Processing and Analytics | 6 | Stream Processing, Spark Streaming, BCAM-062 |
+1 | Introduction to Stream Processing | bounded and unbounded data, stateful stream processing, Apache Spark, event time, windowing | 8 |
+2 | Stream Processing Architectures | Lambda architecture, Kappa architecture, publish subscribe, message broker | 7 | SP.1
+3 | Distributed Execution and Fault Tolerance | micro batching, one at a time processing, backpressure, checkpoint, at least once and exactly once | 8 | SP.2
+4 | Structured Streaming | streaming DataFrame, output mode, watermark, trigger, streaming source and sink | 8 | SP.3
+5 | Spark Streaming | DStream, receiver, updateStateByKey, streaming context, performance tuning | 8 | SP.3
+# DL | BAI701 / KCS078 | Deep Learning | 7 | Deep Learning, KCS-078 |
+1 | Machine Learning Basics for Deep Nets | linear classifier, loss function, perceptron, shallow network, stochastic gradient descent, universal approximation | 8 |
+2 | Deep Networks, CNN and GAN | regularisation, dropout, batch normalisation, vanishing gradient, convolutional network, generative adversarial network | 9 | DL.1
+3 | Dimensionality Reduction and CNN Architectures | PCA, LDA, autoencoder, AlexNet, VGG, ResNet, Inception, weight initialisation | 9 | DL.2
+4 | Optimisation, RNN and LSTM | non convex optimisation, momentum, Adam, recurrent neural network, LSTM, neural language model | 9 | DL.2
+5 | Deep Learning Case Studies | ImageNet, object detection, WaveNet, word2vec, image captioning, face recognition | 8 | DL.4
+# GAI | BAI070 | Principles of Generative AI | 7 | Generative AI, GenAI, BAI-070 |
+1 | Generative AI Foundations | generative model, large language model, transformer, ChatGPT, Gemini, Copilot | 7 |
+2 | Prompt Engineering Methods | zero shot prompt, few shot prompt, chain of thought prompting, role prompt, prompt optimisation | 8 | GAI.1
+3 | Generative AI at Work and in Education | content creation, office productivity, automated assessment, summarisation | 6 | GAI.2
+4 | Generative AI in Domains | digital marketing, e-commerce, healthcare, agriculture, hallucination risk | 6 | GAI.2
+5 | Creative and Technical Uses of Generative AI | AI programming assistant, text to image, diffusion model, music generation, chatbot | 7 | GAI.2
+# DAV | BCDS501 | Introduction to Data Analytics and Visualization | 5 | Data Analytics, Data Visualization, BCDS-501 |
+1 | Data Analytics Life Cycle | discovery phase, data preparation, model planning, operationalise, structured data, big data sources | 7 |
+2 | Data Analysis Methods | regression modelling, Bayesian network, support vector machine, time series analysis, rule induction, fuzzy decision trees | 9 | DAV.1
+3 | Mining Data Streams | data stream model, sampling in a stream, Bloom filter, counting distinct elements, decaying window, real time analytics | 8 | DAV.1
+4 | Frequent Itemsets and Clusters | market basket model, Apriori algorithm, k-means, hierarchical clustering, CLIQUE, ProCLUS | 8 | DAV.2
+5 | Visualisation Principles | visual encoding, perception, bar chart, scatter plot, colour in visualisation, visual clutter | 7 |
+# BIA | BCDS051 | Business Intelligence and Analytics | 5 | Business Intelligence, BI, BCDS-051 |
+1 | BI Foundations | decision support system, BI architecture, key performance indicator, dashboard, operational and strategic decisions | 7 |
+2 | Data Warehousing and Mining for BI | data mart, ETL process, OLAP cube, data mining for business | 8 | BIA.1
+3 | Data Preparation for BI | data validation, data transformation, data reduction, incomplete data, outlier | 7 | BIA.2
+4 | Business Analytics Process | descriptive analytics, predictive analytics, prescriptive analytics, analytics models | 8 | BIA.3
+5 | BI Implementation | business requirements, BI project planning, cost and benefit, user adoption, cloud BI | 6 | BIA.1
+# WDS | BCCS051 | Web and Database Security | 5 | Web Security, Database Security, BCCS-051 |
+1 | Web Authentication and Injection | HTTP request, authentication flaws, SQL injection, command injection, session token | 8 |
+2 | Cross-Site Scripting and Browser Attacks | reflected XSS, stored XSS, DOM XSS, clickjacking, CSRF, same origin policy | 8 | WDS.1
+3 | Finding Flaws in Source Code | code review, tainted input, unsafe API, input validation, database security requirements | 7 | WDS.1
+4 | Database Access Control | grant and revoke, role based access control, password protection, database link, discretionary access control | 7 |
+5 | Database Hardening | least privilege, default accounts, data dictionary protection, auditing, encryption at rest | 7 | WDS.4
+# DFOR | BCCS052 | Data Forensics | 5 | Data Forensics, Mobile Forensics, BCCS-052 |
+1 | Wireless Technologies and Threats | WLAN, war driving, war dialling, GPS jamming, identity theft | 7 |
+2 | Mobile Phone Security | CIA triad, GSM interception, IMSI, SMS security, voice security | 7 | DFOR.1
+3 | Mobile and Android Forensics | SIM card, logical extraction, physical extraction, Android file system, Faraday bag | 8 | DFOR.2
+4 | Digital Forensics Basics | evidence potential, device handling, evidence bag, order of volatility | 7 |
+5 | Examination Principles | forensic imaging, hashing, audit log, evidence interpretation, hidden data | 8 | DFOR.4
+# CCL | BCCS053 | Cyber Crimes and Law | 5 | Cyber Law, Cyber Crime, BCCS-053 |
+1 | Types of Cyber Crime | cyber crime categories, jurisdiction, cyber squatting, copyright, intellectual property in cyberspace | 6 |
+2 | Internet Governance and E-contracts | click wrap contract, internet governance, ICANN, encryption policy, data security | 6 |
+3 | IT Act 2000 Terms | definitions in IT Act, asymmetric crypto system, intermediary, electronic form | 6 |
+4 | Electronic Records and Digital Signatures | legal recognition of electronic records, digital signature certificate, attribution, secure electronic record | 6 | CCL.3
+5 | Regulatory Framework and Offences | Controller of Certifying Authorities, section 43, section 66C, appellate tribunal, penalties | 6 | CCL.3
+# EH | BCCS054 / BCCS701 | Ethical Hacking | 5,7 | Ethical Hacking, BCCS-701, Penetration Testing |
+1 | Ethical Hacking Basics | hacker types, white hat, vulnerability, threat, five phases of hacking, penetration testing scope | 7 |
+2 | Footprinting and Scanning | reconnaissance, whois, Nmap, port scanning, ping sweep, enumeration | 8 | EH.1
+3 | System Hacking and Sniffing | password cracking, dictionary attack, keylogger, ARP spoofing, packet sniffing | 8 | EH.2
+4 | Web Application Attacks | session hijacking, cross site request forgery, parameter tampering, web server vulnerability | 8 | EH.2
+5 | Wireless Network Hacking | 802.11, WEP cracking, WPA2, rogue access point, wireless denial of service | 7 | EH.3
+# IOTS | BCCS055 | Internet of Things Security | 5 | IoT Security, BCCS-055 |
+1 | IoT Threats and Security Lifecycle | cyber physical system, attack surface, IoT threats, secure development lifecycle | 7 |
+2 | Cryptography for IoT | block cipher, hash function, public key infrastructure, digital signature, lightweight cryptography | 8 | IOTS.1
+3 | Privacy Preservation in IoT | location privacy, data anonymisation, pseudonym, privacy by design | 7 | IOTS.1
+4 | Trust and Authentication in IoT | trust model, mutual authentication, device identity, DTLS, access control | 7 | IOTS.2
+5 | Layered IoT Security | perception layer, network layer security, secure boot, firmware update, back-end security | 7 | IOTS.2
+# MWS | BCCS061 | Mobile and Wireless Security | 6 | Wireless Security, Mobile Security, BCCS-061 |
+1 | Mobile Communication Security Issues | wireless threats, confidentiality, integrity, availability, eavesdropping | 6 |
+2 | Device, Network and Server Security | mobile device management, Wi-Fi threats, sandboxing, evil twin | 7 | MWS.1
+3 | Cellular Network Security | GSM authentication, A3 A5 A8 algorithms, UMTS AKA, GPRS security | 8 | MWS.1
+4 | MANET Security | ad hoc network, black hole attack, wormhole attack, secure routing, ubiquitous computing | 8 | MWS.1
+5 | Cloud and Data Centre Security | encryption key management, virtualisation security, shared responsibility, data at rest | 7 |
+# SPM | BOE068 / KOE068 | Software Project Management (open elective) | 6 | SPM, KOE-068, Open Elective 1 |
+1 | Project Evaluation and Planning | software project, categorisation, cost benefit analysis, stepwise project planning, risk evaluation | 7 |
+2 | Life Cycle and Effort Estimation | process models, function point, COCOMO II, agile methods, extreme programming | 8 | SPM.1
+3 | Activity Planning and Risk Management | network planning, critical path, forward pass, backward pass, PERT, Monte Carlo simulation | 8 | SPM.2
+4 | Project Monitoring and Control | Gantt chart, earned value analysis, change control, software configuration management, contracts | 7 | SPM.3
+5 | Staffing in Software Projects | motivation, Oldham Hackman model, team structure, organisational behaviour, virtual teams | 6 |
+# PM | BOE070 | Project Management (open elective) | 7 | Open Elective 2, BOE-070 |
+1 | Project Basics and Planning | PMBOK, project manager, feasibility study, SWOT analysis, project life cycle | 7 |
+2 | Project Selection and Scheduling | break even analysis, discounted cash flow, work breakdown structure, critical path method, PERT estimate | 8 | PM.1
+3 | Procurement and Quality | vendor selection, just in time, total quality management, Six Sigma, ISO | 7 | PM.1
+4 | Project Control and Close-out | cost control, schedule control, project audit, change request, closure | 7 | PM.2
+5 | Site, Finance and International Projects | plant layout, site selection, project finance, safety, project handover | 6 | PM.1
+# RER | BOE074 / KOE074 | Renewable Energy Resources (open elective) | 7 | RER, Open Elective 2, KOE-074 |
+1 | Energy Sources and Solar Cells | conventional and non-conventional energy, solar cell, photovoltaic effect, fill factor, solar panel | 7 |
+2 | Solar Thermal Energy | flat plate collector, concentrating collector, solar pond, thermal storage, solar constant | 7 | RER.1
+3 | Geothermal, MHD and Fuel Cells | geothermal power plant, magneto hydrodynamics, fuel cell working, fuel cell efficiency | 7 |
+4 | Thermoelectric and Wind Energy | thermionic conversion, Seebeck effect, wind turbine, Betz limit, wind power equation | 7 |
+5 | Biomass, Ocean and Tidal Energy | biogas plant, ocean thermal energy conversion, wave energy, tidal power, waste recycling | 6 |
+# OR | BOE075 / KOE075 | Operations Research (open elective) | 7 | Open Elective 2, OR, KOE-075 |
+1 | Linear Programming | objective function, graphical method, simplex method, duality, sensitivity analysis | 9 |
+2 | Transportation and Assignment | north west corner, Vogel approximation, MODI method, Hungarian method, travelling salesman | 8 | OR.1
+3 | Network Techniques | shortest path, minimum spanning tree, maximum flow, CPM, PERT | 8 |
+4 | Game Theory and Queuing | two person zero sum game, saddle point, mixed strategy, M/M/1 queue, arrival rate | 8 |
+5 | Inventory and Replacement | economic order quantity, holding cost, reorder point, lead time, replacement of items | 7 |
+# DTH | BOE077 | Design Thinking (open elective) | 7 | Open Elective 2, BOE-077 |
+1 | Design Mindset | design thinking stages, innovation, invention, human centred design | 5 |
+2 | Empathy and Human Needs | empathy map, user interview, customer journey map, ethics in design | 6 | DTH.1
+3 | Problem Definition and Ideation | problem statement, persona, brainstorming, SCAMPER, root cause | 6 | DTH.2
+4 | Critical Thinking and Bias | cognitive bias, confirmation bias, anchoring, decision making | 5 |
+5 | Logic and Argumentation | premise and conclusion, fallacy, deductive reasoning, inductive reasoning | 5 | DTH.4
+# HS | BOE076 | Vision for Humane Society (open elective) | 7 | Open Elective 2, BOE-076, KOE-076 |
+1 | Human Aspirations and Universal Order | human aspiration, undivided society, universal human order | 5 |
+2 | Human Relationships and Justice | feelings in relationship, justice in relationship, mutual happiness | 5 | HS.1
+3 | From Family to World Family | family order, village family, world family order | 5 | HS.2
+4 | Programmes for a Humane Society | education and sanskar, health, production and work, exchange and storage | 5 | HS.3
+5 | Humane Tradition | human tradition, continuity, steps of transition | 5 | HS.4
+# ST | KCS076 | Software Testing (old elective) | 7 | Software Testing, KCS-076 | old
+1 | Testing Fundamentals | error, fault, failure, test case, verification and validation, testing principles | 7 |
+2 | Functional and Structural Testing | boundary value analysis, equivalence class, decision table, path testing, cyclomatic complexity, mutation testing | 9 | ST.1
+3 | Regression Testing | test case selection, test suite minimisation, prioritisation, code coverage | 7 | ST.2
+4 | Levels of Testing and Tools | unit testing, integration testing, stub, driver, system testing, debugging, Selenium | 8 | ST.2
+5 | Object Oriented and Web Testing | class testing, inheritance testing, browser compatibility, usability testing | 7 | ST.4
+# DSYS | KCS077 | Distributed Systems (old elective) | 7 | Distributed System, KCS-077 | old
+1 | Distributed Systems and Clocks | characteristics of distributed systems, Lamport logical clock, vector clock, causal ordering, global state | 8 |
+2 | Distributed Mutual Exclusion and Deadlock | Ricart Agrawala, token based algorithm, Suzuki Kasami, phantom deadlock, edge chasing | 8 | DSYS.1
+3 | Agreement, File Systems and Shared Memory | Byzantine agreement, distributed file system, caching, distributed shared memory | 8 | DSYS.1
+4 | Failure Recovery and Fault Tolerance | checkpointing, rollback recovery, domino effect, two phase commit, voting protocol | 8 | DSYS.3
+5 | Transactions and Replication | nested transactions, distributed transaction, optimistic concurrency control, replication, highly available service | 8 | DSYS.4
+# QCOM | KCS710 | Quantum Computing (old elective) | 7 | Quantum Computing, KCS-710 | old
+1 | Qubits and Quantum Mechanics | qubit state, Bloch sphere, Hilbert space, tensor product, measurement | 8 |
+2 | Quantum Circuits and Algorithms | Hadamard gate, CNOT gate, quantum Fourier transform, Grover search, Shor algorithm | 9 | QCOM.1
+3 | Quantum Computer Hardware | ion trap, superconducting qubit, optical photon computer, NMR quantum computer | 7 | QCOM.1
+4 | Quantum Noise and Information | quantum operations, bit flip channel, depolarising channel, fidelity, trace distance | 8 | QCOM.2
+5 | Quantum Error Correction | Shor code, stabiliser, no-cloning theorem, fault tolerant computation, quantum entropy | 8 | QCOM.4
+# MC | KCS711 | Mobile Computing (old elective) | 7 | Mobile Computing, KCS-711 | old
+1 | Mobile Computing and Cellular Systems | cellular concept, frequency reuse, GSM architecture, CDMA, handoff | 8 |
+2 | Wireless Networking and Mobile IP | 802.11 wireless LAN, Bluetooth, hidden terminal problem, Mobile IP, wireless TCP, WAP | 8 | MC.1
+3 | Mobile Data Management | data replication for mobile computers, adaptive clustering, disconnected operation, file system | 7 | MC.2
+4 | Mobile Agents and Security | mobile agent, fault tolerance, transaction processing in mobile environment, security of mobile systems | 7 | MC.2
+5 | Ad Hoc Networks | AODV, DSR, DSDV, routing in ad hoc networks, zone routing protocol, QoS | 8 | MC.2

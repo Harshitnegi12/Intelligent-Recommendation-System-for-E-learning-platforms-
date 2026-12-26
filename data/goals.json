@@ -1,0 +1,27 @@
+{
+ "gate": {
+  "name": "GATE CS",
+  "note": "GATE fixes only General Aptitude at 15 marks. The other weights are planning estimates, editable in data/goals.json.",
+  "sections": [
+   {"name": "General Aptitude", "weight": 15, "topics": ["GX.1", "GX.2"]},
+   {"name": "Engineering Mathematics", "weight": 13, "topics": ["DM.1", "DM.3", "DM.4", "DM.5", "CAL.1", "CAL.4", "GX.5"]},
+   {"name": "Digital Logic", "weight": 5, "topics": ["GX.3", "GX.4"]},
+   {"name": "Computer Organization", "weight": 8, "topics": ["COA.1", "COA.2", "COA.3", "COA.4", "COA.5"]},
+   {"name": "Programming and Data Structures", "weight": 11, "topics": ["PL.3", "DS.1", "DS.2", "DS.4", "DS.5"]},
+   {"name": "Algorithms", "weight": 8, "topics": ["DS.3", "DAA.1", "DAA.3", "DAA.4"]},
+   {"name": "Theory of Computation", "weight": 8, "topics": ["TOC.1", "TOC.2", "TOC.3", "TOC.4", "TOC.5"]},
+   {"name": "Compiler Design", "weight": 5, "topics": ["CD.1", "CD.2", "CD.3", "CD.4", "CD.5"]},
+   {"name": "Operating System", "weight": 9, "topics": ["OS.1", "OS.2", "OS.3", "OS.4", "OS.5"]},
+   {"name": "Databases", "weight": 8, "topics": ["DBMS.1", "DBMS.2", "DBMS.3", "DBMS.4", "DBMS.5"]},
+   {"name": "Computer Networks", "weight": 10, "topics": ["CN.1", "CN.2", "CN.3", "CN.4", "CN.5"]}
+  ]
+ },
+ "skills": {
+  "dsa": {"name": "Placements and DSA", "blurb": "Coding rounds plus the CS basics interviewers ask", "topics": ["PL.1", "PL.2", "PL.3", "DS.1", "DS.2", "DS.3", "DS.4", "DS.5", "DAA.3", "DAA.4", "SK.14", "OS.3", "DBMS.2", "GX.1", "SK.15"]},
+  "web": {"name": "Full-stack web development", "blurb": "Frontend, backend, database and deployment", "topics": ["WT.1", "WT.2", "WT.3", "SK.1", "SK.2", "WT.4", "DBMS.2", "SK.3", "SK.9", "SK.15"]},
+  "data": {"name": "Data analyst", "blurb": "Excel, SQL, Python, statistics and dashboards", "topics": ["SK.4", "DBMS.2", "PY.1", "PY.2", "PY.3", "PY.5", "SK.5", "SK.6", "SK.7", "SK.15"]},
+  "aiml": {"name": "AI and ML engineer", "blurb": "Maths, machine learning, deep learning and LLM apps", "topics": ["PY.1", "PY.2", "PY.3", "PY.5", "CAL.4", "SK.5", "SK.6", "ML.1", "ML.2", "ML.3", "ML.4", "SK.8", "SK.1", "SK.9", "SK.15"]},
+  "cloud": {"name": "Cloud and DevOps", "blurb": "Linux, networking, containers and automation", "topics": ["SK.10", "SK.1", "OS.1", "CN.1", "CN.3", "CC.1", "CC.2", "CC.3", "SK.11", "SK.12", "SK.15"]},
+  "cyber": {"name": "Cyber security", "blurb": "Networks, attacks, cryptography and web security", "topics": ["CN.1", "CN.3", "CN.5", "SK.10", "CYB.1", "CYB.3", "CYB.4", "CNS.1", "CNS.2", "CNS.5", "SK.13", "SK.15"]}
+ }
+}

@@ -1,0 +1,1898 @@
+[
+ {
+  "id": "r001",
+  "title": "DBMS complete playlist",
+  "provider": "Gate Smashers",
+  "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "DBMS"
+  ],
+  "tags": "dbms sql normalization transactions er model",
+  "thumb": "kBdlM6hNDAE"
+ },
+ {
+  "id": "r002",
+  "title": "Computer Networks complete playlist",
+  "provider": "Gate Smashers",
+  "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiGFBD2-2joCpWOLUrDLvVV_",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "CN"
+  ],
+  "tags": "osi tcp ip subnetting routing networks",
+  "thumb": "JFF2vJaN0Cw"
+ },
+ {
+  "id": "r003",
+  "title": "Digital Logic complete playlist",
+  "provider": "Gate Smashers",
+  "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiGmXg4NoX6R31AsC5LeCPHe",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "GX.3",
+   "GX.4",
+   "EC.4",
+   "DM.2",
+   "COA.2"
+  ],
+  "tags": "digital logic k-map flip flop counter boolean"
+ },
+ {
+  "id": "r004",
+  "title": "Operating System: introduction and functions",
+  "provider": "Gate Smashers",
+  "url": "https://www.youtube.com/watch?v=WJ-UaAaumNA",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "OS.1"
+  ],
+  "tags": "operating system introduction"
+ },
+ {
+  "id": "r005",
+  "title": "Theory of Computation in one shot",
+  "provider": "YouTube one-shot revision",
+  "url": "https://www.youtube.com/watch?v=9kuynHcM3UA",
+  "type": "video",
+  "lang": "hi",
+  "level": 2,
+  "covers": [
+   "TOC"
+  ],
+  "tags": "toc automata one shot revision"
+ },
+ {
+  "id": "r006",
+  "title": "Compiler Design playlist",
+  "provider": "5 Minutes Engineering",
+  "url": "https://www.youtube.com/playlist?list=PLYwpaL_SFmcC6FupM--SachxUTOiQ7XHw",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "CD"
+  ],
+  "tags": "compiler design parsing lexical syntax code generation",
+  "thumb": "7ICf62fp_4I"
+ },
+ {
+  "id": "r007",
+  "title": "Compiler Design in one shot",
+  "provider": "KnowledgeGATE by Sanchit Sir",
+  "url": "https://www.youtube.com/watch?v=OQCjakjCJu4",
+  "type": "video",
+  "lang": "hi",
+  "level": 2,
+  "covers": [
+   "CD"
+  ],
+  "tags": "compiler parsing one shot revision"
+ },
+ {
+  "id": "r008",
+  "title": "Engineering Mathematics playlist",
+  "provider": "Dr. Gajendra Purohit",
+  "url": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfLPxjd-k-MaoG7qgRQ-2fKc",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "CAL",
+   "NM"
+  ],
+  "tags": "calculus matrices differential equations engineering mathematics",
+  "thumb": "p5rBJj5CKCg"
+ },
+ {
+  "id": "r009",
+  "title": "Laplace Transform playlist",
+  "provider": "Dr. Gajendra Purohit",
+  "url": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfILCRFpIM3fQdVIzOo71snJ",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "NM.3"
+  ],
+  "tags": "laplace transform inverse convolution",
+  "thumb": "EDVJotmT584"
+ },
+ {
+  "id": "r010",
+  "title": "Fourier Series 2.0 playlist",
+  "provider": "Dr. Gajendra Purohit",
+  "url": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfJfRHH0K1CgNkheUKk2fBb6",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "NM.4"
+  ],
+  "tags": "fourier series half range",
+  "thumb": "CDeT2yV_CbM"
+ },
+ {
+  "id": "r011",
+  "title": "Vector Space playlist",
+  "provider": "Dr. Gajendra Purohit",
+  "url": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfJOGZdxUpDk3w9o-w94-RoG",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "CAL.5",
+   "NM.5"
+  ],
+  "tags": "vector space basis dimension linear algebra",
+  "thumb": "1XlT3Y2oyAU"
+ },
+ {
+  "id": "r012",
+  "title": "Ordinary Differential Equations playlist",
+  "provider": "Dr. Gajendra Purohit",
+  "url": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfIuZVt20v-eNZBfFLENrM1F",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "NM.1"
+  ],
+  "tags": "differential equation cauchy euler",
+  "thumb": "bjJZKTrCBNw"
+ },
+ {
+  "id": "r013",
+  "title": "Sigma Web Development Course",
+  "provider": "CodeWithHarry",
+  "url": "https://www.youtube.com/playlist?list=PLu0W_9lII9agq5TrH9XLIKQvv0iaF2X3w",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "WT.1",
+   "WT.2",
+   "WT.3",
+   "WT.4",
+   "SK.2",
+   "SK.3"
+  ],
+  "tags": "html css javascript node express mongodb react web development",
+  "thumb": "tVzUXW6siu0"
+ },
+ {
+  "id": "r014",
+  "title": "Theory of Computation and Automata playlist",
+  "provider": "Neso Academy",
+  "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgp46KUv4ZY69yXmpwKOIev",
+  "type": "video",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "TOC"
+  ],
+  "tags": "dfa nfa regular expression pushdown turing",
+  "thumb": "58N2N7zJGrQ"
+ },
+ {
+  "id": "r015",
+  "title": "Data Structures playlist",
+  "provider": "Neso Academy",
+  "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRj9lld8sWIUNwlKfdUoPd1Y",
+  "type": "video",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "DS",
+   "EDS"
+  ],
+  "tags": "linked list stack queue tree data structure",
+  "thumb": "xLetJpcjHS0"
+ },
+ {
+  "id": "r016",
+  "title": "Digital Electronics playlist",
+  "provider": "Neso Academy",
+  "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm",
+  "type": "video",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "GX.3",
+   "GX.4",
+   "EC.4",
+   "DM.2"
+  ],
+  "tags": "digital electronics gates k-map flip flop",
+  "thumb": "M0mx8S05v60"
+ },
+ {
+  "id": "r017",
+  "title": "Algorithms lectures",
+  "provider": "Abdul Bari",
+  "url": "https://www.youtube.com/@abdul_bari/playlists",
+  "type": "video",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "DAA",
+   "DS.3",
+   "DS.5"
+  ],
+  "tags": "algorithms dynamic programming greedy sorting graph"
+ },
+ {
+  "id": "r018",
+  "title": "A2Z DSA course",
+  "provider": "takeUforward (Striver)",
+  "url": "https://www.youtube.com/playlist?list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz",
+  "type": "video",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "SK.14",
+   "DS",
+   "DAA.4"
+  ],
+  "tags": "dsa coding interview patterns placement leetcode",
+  "thumb": "0bHoB32fuj0"
+ },
+ {
+  "id": "r019",
+  "title": "Operating System full course in Hindi",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/playlist?list=PLAC6WcHCOQCGCqydPgxb8MBTQrX-mk9MY",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "OS"
+  ],
+  "tags": "operating system scheduling deadlock paging",
+  "thumb": "NvEg6cggykA"
+ },
+ {
+  "id": "r020",
+  "title": "Operating System in one shot, 7 hours",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/watch?v=A4G0hOI6XyQ",
+  "type": "video",
+  "lang": "hi",
+  "level": 2,
+  "covers": [
+   "OS"
+  ],
+  "tags": "operating system one shot revision exam"
+ },
+ {
+  "id": "r021",
+  "title": "Operating System playlist",
+  "provider": "Neso Academy",
+  "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
+  "type": "video",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "OS"
+  ],
+  "tags": "operating system processes threads scheduling",
+  "thumb": "vBURTt97EkA"
+ },
+ {
+  "id": "r022",
+  "title": "Computer Organization and Architecture in Hindi",
+  "provider": "Gate Smashers",
+  "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHMonh3G6QNKq53C6oNXGrX",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "COA"
+  ],
+  "tags": "computer organization architecture",
+  "thumb": "L9X7XXfHYdU"
+ },
+ {
+  "id": "r023",
+  "title": "COA in one shot, 6 hours",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/watch?v=1rUevQ3bSEY",
+  "type": "video",
+  "lang": "hi",
+  "level": 2,
+  "covers": [
+   "COA"
+  ],
+  "tags": "computer organization one shot revision"
+ },
+ {
+  "id": "r024",
+  "title": "Computer Organization and Architecture playlist",
+  "provider": "Neso Academy",
+  "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgLLlzdgiTUKULKJPYc0A4q",
+  "type": "video",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "COA"
+  ],
+  "tags": "computer organization cache pipelining",
+  "thumb": "Ol8D69VKX2k"
+ },
+ {
+  "id": "r025",
+  "title": "Discrete Mathematics in Hindi",
+  "provider": "Gate Smashers",
+  "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiH2wwES9vPWsEL6ipTaUSl3",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "DM"
+  ],
+  "tags": "discrete mathematics sets relations functions",
+  "thumb": "YBb2oYIzXK0"
+ },
+ {
+  "id": "r026",
+  "title": "Discrete Maths in one shot, 4 hours",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/watch?v=papVRQqtrgc",
+  "type": "video",
+  "lang": "hi",
+  "level": 2,
+  "covers": [
+   "DM"
+  ],
+  "tags": "discrete mathematics one shot revision"
+ },
+ {
+  "id": "r027",
+  "title": "Design and Analysis of Algorithms in Hindi",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/playlist?list=PL-JvKqQx2Atd--1Gs3WB8nmWOWRbEM7WW",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "DAA"
+  ],
+  "tags": "algorithms greedy dynamic programming",
+  "thumb": "twE1eiO7gEE"
+ },
+ {
+  "id": "r028",
+  "title": "DAA in one shot, 6 hours",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/watch?v=h1mAUcDXCG0",
+  "type": "video",
+  "lang": "hi",
+  "level": 2,
+  "covers": [
+   "DAA"
+  ],
+  "tags": "algorithms one shot revision"
+ },
+ {
+  "id": "r029",
+  "title": "Design and Analysis of Algorithms playlist",
+  "provider": "Neso Academy",
+  "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRhoF3cPp0mgOZPuXeu84nAd",
+  "type": "video",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "DAA"
+  ],
+  "tags": "algorithms analysis",
+  "thumb": "UglQN5S9-lc"
+ },
+ {
+  "id": "r030",
+  "title": "Software Engineering playlist",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/playlist?list=PLPIwNooIb9vgYGBaBDqufEfJC99oD3juf",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "SE"
+  ],
+  "tags": "software engineering sdlc testing cocomo",
+  "thumb": "5wvsw0yvDlc"
+ },
+ {
+  "id": "r031",
+  "title": "Python full course with notes and practice",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/watch?v=ERCMXc8x7mc",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "PY",
+   "PL.4",
+   "PL.5"
+  ],
+  "tags": "python beginner full course"
+ },
+ {
+  "id": "r032",
+  "title": "Java course in Hindi by CodeWithHarry",
+  "provider": "CodeWithHarry",
+  "url": "https://www.youtube.com/playlist?list=PLu0W_9lII9agS67Uits0UnJyrYiXhDS6q",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "JAVA.1",
+   "JAVA.2",
+   "JAVA.4"
+  ],
+  "tags": "java oop collections exception",
+  "thumb": "ntLJmHOJ0ME"
+ },
+ {
+  "id": "r033",
+  "title": "Artificial Intelligence playlist",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/playlist?list=PLPIwNooIb9vgB1DQEftkKA3qOdeC4vonA",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "AI",
+   "AIP.1"
+  ],
+  "tags": "artificial intelligence search logic",
+  "thumb": "saNiKk06f1Y"
+ },
+ {
+  "id": "r034",
+  "title": "Complete Machine Learning in 6 hours",
+  "provider": "Krish Naik",
+  "url": "https://www.youtube.com/watch?v=JxgmHe2NyeY",
+  "type": "video",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "ML.1",
+   "ML.2",
+   "ML.3",
+   "AIP.2",
+   "DA.2"
+  ],
+  "tags": "machine learning regression decision tree"
+ },
+ {
+  "id": "r035",
+  "title": "Complete RAG playlist",
+  "provider": "Krish Naik",
+  "url": "https://www.youtube.com/playlist?list=PLZoTAELRMXVM8Pf4U67L4UuDRgV4TNX9D",
+  "type": "video",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "SK.8"
+  ],
+  "tags": "rag llm embeddings retrieval",
+  "thumb": "fZM3oX4xEyg"
+ },
+ {
+  "id": "r036",
+  "title": "Cloud Computing in one shot, 4 hours",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/watch?v=6l88XYUjNIs",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "CC"
+  ],
+  "tags": "cloud computing one shot"
+ },
+ {
+  "id": "r037",
+  "title": "Cloud Computing for semester exams",
+  "provider": "Tarun Kumar",
+  "url": "https://www.youtube.com/playlist?list=PL09DGz_tVz8LGR12havgo4KHJ_eywVYxY",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "CC"
+  ],
+  "tags": "cloud computing semester exam notes",
+  "thumb": "vv16c3BazSs"
+ },
+ {
+  "id": "r038",
+  "title": "Cryptography and Network Security playlist",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/playlist?list=PLHEcKKWWhXy8O8L8QqBaAlQ_2GTINAYAu",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "CNS"
+  ],
+  "tags": "cryptography aes rsa des",
+  "thumb": "XFl1NSkJwXk"
+ },
+ {
+  "id": "r039",
+  "title": "Introduction to Cryptography",
+  "provider": "Neso Academy",
+  "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRhBsP45jUdcqBivf25hyVkU",
+  "type": "video",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "CNS.1"
+  ],
+  "tags": "cryptography ciphers",
+  "thumb": "JoeiLuFNBc4"
+ },
+ {
+  "id": "r040",
+  "title": "Cyber Security one-shot playlist for AKTU",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/playlist?list=PLaGBxvvw_eMXEntnLnYgMBPFtLp1SjmOX",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "CYB"
+  ],
+  "tags": "aktu cyber security bcc301 one shot",
+  "thumb": "v9mhwTROj3s"
+ },
+ {
+  "id": "r041",
+  "title": "Cyber Security BCC301/BCC401 playlist",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/playlist?list=PLRLB5WCqU54WCcwFsOBIfSSWsxB9r0e-d",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "CYB"
+  ],
+  "tags": "aktu cyber security units",
+  "thumb": "c4gbGAW_zFY"
+ },
+ {
+  "id": "r042",
+  "title": "AKTU Fundamentals of Electrical Engineering",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/playlist?list=PLg2LVpcRrOF4qNAsi-9v1PXriBZDgxvZ1",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "EE"
+  ],
+  "tags": "aktu electrical first year",
+  "thumb": "k1fowp4G5x0"
+ },
+ {
+  "id": "r043",
+  "title": "Fundamentals of Electronics Engineering",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/playlist?list=PL49mRA0Y_C8s5G_BlPJeheBxZfBMts3Vz",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "EC"
+  ],
+  "tags": "aktu electronics first year diode transistor",
+  "thumb": "7rH3i0cB7Pk"
+ },
+ {
+  "id": "r044",
+  "title": "Quantum Mechanics for AKTU first year",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/playlist?list=PL_u2iJUox0Xr85esTVHIKExLMYPGlMvvW",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "QP.1"
+  ],
+  "tags": "aktu quantum mechanics schrodinger",
+  "thumb": "00A3pe7pKPI"
+ },
+ {
+  "id": "r045",
+  "title": "Laser and Fibre Optics for AKTU",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/playlist?list=PLj9zwPI_sraI4RK8zZG-0B_Fsl7Xu5Arq",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "QP.4"
+  ],
+  "tags": "aktu laser optical fibre",
+  "thumb": "lORSpCywiMo"
+ },
+ {
+  "id": "r046",
+  "title": "React JS full course in Hindi",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/playlist?list=PL-CeQccLavFd_4zZSk07QYDnwnTFsCFcQ",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "SK.2"
+  ],
+  "tags": "react components hooks",
+  "thumb": "Qrsp4WY3axk"
+ },
+ {
+  "id": "r047",
+  "title": "Git and GitHub tutorial in Hindi",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/watch?v=AB3J8ufDYHQ",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "SK.1"
+  ],
+  "tags": "git github beginner"
+ },
+ {
+  "id": "r048",
+  "title": "Data Analyst full course: Excel, Power BI, SQL",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/watch?v=FlkRpHlDg1w",
+  "type": "video",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "SK.4",
+   "SK.7"
+  ],
+  "tags": "excel power bi tableau sql data analyst"
+ },
+ {
+  "id": "r049",
+  "title": "Statistics for data analysts and data science",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/playlist?list=PLqhcwkSGeSZF9Nx5E3295KLkhN4CBTGT3",
+  "type": "video",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "SK.5",
+   "GX.5"
+  ],
+  "tags": "statistics probability data science",
+  "thumb": "qh8FMxvg_c4"
+ },
+ {
+  "id": "r050",
+  "title": "Aptitude preparation playlist",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/playlist?list=PLMufDeLh5x2CuBcH_y1hmvmwIBgtGxVdv",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "GX.1"
+  ],
+  "tags": "quantitative aptitude placement",
+  "thumb": "TK2N82wqUlg"
+ },
+ {
+  "id": "r051",
+  "title": "Reasoning and Aptitude playlist",
+  "provider": "Neso Academy",
+  "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiUM_jYiNhhP9JrlWuHcNXF",
+  "type": "video",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "GX.1",
+   "GX.2"
+  ],
+  "tags": "reasoning aptitude",
+  "thumb": "haYHBT-5et0"
+ },
+ {
+  "id": "r052",
+  "title": "Data Analytics Unit 1 one shot (BCS052)",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/watch?v=O54RpRqbSEo",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "DA.1"
+  ],
+  "tags": "aktu data analytics unit 1"
+ },
+ {
+  "id": "r053",
+  "title": "Data Analytics Unit 2 one shot (BCS052)",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/watch?v=uMeJc7ae6wk",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "DA.2"
+  ],
+  "tags": "aktu data analytics unit 2"
+ },
+ {
+  "id": "r054",
+  "title": "Data Analytics Unit 4 one shot (BCS052)",
+  "provider": "YouTube",
+  "url": "https://www.youtube.com/watch?v=OW-OMncZQXg",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "DA.4"
+  ],
+  "tags": "aktu data analytics unit 4"
+ },
+ {
+  "id": "r055",
+  "title": "Operating System Fundamentals",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106105214",
+  "type": "course",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "OS"
+  ],
+  "tags": "operating system scheduling memory deadlock"
+ },
+ {
+  "id": "r056",
+  "title": "Programming and Data Structures",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106106130",
+  "type": "course",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "DS",
+   "PL.2",
+   "PL.3",
+   "EDS"
+  ],
+  "tags": "programming data structures c"
+ },
+ {
+  "id": "r057",
+  "title": "Compiler Design",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106105190",
+  "type": "course",
+  "lang": "en",
+  "level": 3,
+  "covers": [
+   "CD"
+  ],
+  "tags": "compiler parsing optimization"
+ },
+ {
+  "id": "r058",
+  "title": "Introduction to Database Systems",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106106220",
+  "type": "course",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "DBMS"
+  ],
+  "tags": "database relational sql normalization"
+ },
+ {
+  "id": "r059",
+  "title": "Data Structures and Algorithms",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106102064",
+  "type": "course",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "DS",
+   "DAA.1",
+   "DAA.2"
+  ],
+  "tags": "data structures algorithms trees hashing"
+ },
+ {
+  "id": "r060",
+  "title": "An Introduction to Artificial Intelligence",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106102220",
+  "type": "course",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "AI",
+   "AIP.1"
+  ],
+  "tags": "artificial intelligence search logic bayesian"
+ },
+ {
+  "id": "r061",
+  "title": "Discrete Mathematics",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106106183",
+  "type": "course",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "DM"
+  ],
+  "tags": "discrete mathematics logic sets graph"
+ },
+ {
+  "id": "r062",
+  "title": "Introduction to Machine Learning",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106106139",
+  "type": "course",
+  "lang": "en",
+  "level": 3,
+  "covers": [
+   "ML",
+   "DA.2",
+   "DA.4"
+  ],
+  "tags": "machine learning regression svm decision tree"
+ },
+ {
+  "id": "r063",
+  "title": "Computer Networks and Internet Protocol",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106105183",
+  "type": "course",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "CN"
+  ],
+  "tags": "networks internet protocol tcp routing"
+ },
+ {
+  "id": "r064",
+  "title": "Cloud Computing",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106105167",
+  "type": "course",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "CC"
+  ],
+  "tags": "cloud virtualization iaas paas saas"
+ },
+ {
+  "id": "r065",
+  "title": "Computer Architecture and Organization",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106105163",
+  "type": "course",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "COA"
+  ],
+  "tags": "computer architecture pipelining cache memory"
+ },
+ {
+  "id": "r066",
+  "title": "Design and Analysis of Algorithms",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106106131",
+  "type": "course",
+  "lang": "en",
+  "level": 3,
+  "covers": [
+   "DAA"
+  ],
+  "tags": "algorithms greedy dynamic programming np"
+ },
+ {
+  "id": "r067",
+  "title": "Cryptography and Network Security",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106105162",
+  "type": "course",
+  "lang": "en",
+  "level": 3,
+  "covers": [
+   "CNS"
+  ],
+  "tags": "cryptography aes rsa hash"
+ },
+ {
+  "id": "r068",
+  "title": "Data Mining",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106105174",
+  "type": "course",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "DA",
+   "ML.3"
+  ],
+  "tags": "data mining apriori clustering"
+ },
+ {
+  "id": "r069",
+  "title": "Big Data Computing",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106104189",
+  "type": "course",
+  "lang": "en",
+  "level": 3,
+  "covers": [
+   "DA.3",
+   "DA.5",
+   "CC.5"
+  ],
+  "tags": "hadoop mapreduce hdfs streams big data"
+ },
+ {
+  "id": "r070",
+  "title": "Digital Circuits",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/108105113",
+  "type": "course",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "GX.3",
+   "GX.4",
+   "EC.4"
+  ],
+  "tags": "digital circuits combinational sequential"
+ },
+ {
+  "id": "r071",
+  "title": "The Joy of Computing using Python",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106106182",
+  "type": "course",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "PY",
+   "PL.4",
+   "PL.5"
+  ],
+  "tags": "python programming beginner"
+ },
+ {
+  "id": "r072",
+  "title": "Programming in Java",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106105191",
+  "type": "course",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "JAVA.1",
+   "JAVA.2",
+   "JAVA.4"
+  ],
+  "tags": "java oop exception thread collections"
+ },
+ {
+  "id": "r073",
+  "title": "Theory of Computation",
+  "provider": "NPTEL",
+  "url": "https://nptel.ac.in/courses/106104148",
+  "type": "course",
+  "lang": "en",
+  "level": 3,
+  "covers": [
+   "TOC"
+  ],
+  "tags": "automata grammar turing machine decidability"
+ },
+ {
+  "id": "r074",
+  "title": "GATE CS notes, topic by topic",
+  "provider": "GeeksforGeeks",
+  "url": "https://www.geeksforgeeks.org/gate/gate-cs-notes-gq/",
+  "type": "notes",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "DS",
+   "DAA",
+   "OS",
+   "DBMS",
+   "CN",
+   "TOC",
+   "CD",
+   "COA",
+   "DM",
+   "GX.3",
+   "GX.4"
+  ],
+  "tags": "gate notes revision"
+ },
+ {
+  "id": "r075",
+  "title": "Last minute notes: Operating Systems",
+  "provider": "GeeksforGeeks",
+  "url": "https://www.geeksforgeeks.org/operating-systems/last-minute-notes-operating-systems/",
+  "type": "notes",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "OS"
+  ],
+  "tags": "operating system quick revision"
+ },
+ {
+  "id": "r076",
+  "title": "Last minute notes: DBMS",
+  "provider": "GeeksforGeeks",
+  "url": "https://www.geeksforgeeks.org/dbms/last-minute-notes-dbms/",
+  "type": "notes",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "DBMS"
+  ],
+  "tags": "dbms quick revision"
+ },
+ {
+  "id": "r077",
+  "title": "Last minute notes: Theory of Computation",
+  "provider": "GeeksforGeeks",
+  "url": "https://www.geeksforgeeks.org/theory-of-computation/lmn-toc/",
+  "type": "notes",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "TOC"
+  ],
+  "tags": "toc quick revision"
+ },
+ {
+  "id": "r078",
+  "title": "Last minute notes: Compiler Design",
+  "provider": "GeeksforGeeks",
+  "url": "https://www.geeksforgeeks.org/compiler-design/last-minute-notes-compiler-design-gq/",
+  "type": "notes",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "CD"
+  ],
+  "tags": "compiler quick revision"
+ },
+ {
+  "id": "r079",
+  "title": "Last minute notes: Engineering Mathematics",
+  "provider": "GeeksforGeeks",
+  "url": "https://www.geeksforgeeks.org/engineering-mathematics/last-minute-notes-engineering-mathematics/",
+  "type": "notes",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "CAL.1",
+   "CAL.4",
+   "GX.5",
+   "DM"
+  ],
+  "tags": "maths quick revision probability"
+ },
+ {
+  "id": "r080",
+  "title": "DSA tutorial",
+  "provider": "GeeksforGeeks",
+  "url": "https://www.geeksforgeeks.org/dsa/dsa-tutorial-learn-data-structures-and-algorithms/",
+  "type": "notes",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "DS",
+   "DAA",
+   "EDS",
+   "SK.14"
+  ],
+  "tags": "data structures algorithms tutorial"
+ },
+ {
+  "id": "r081",
+  "title": "Computer Networks GATE questions",
+  "provider": "GeeksforGeeks",
+  "url": "https://www.geeksforgeeks.org/computer-networks/computer-networks-gate-questions/",
+  "type": "practice",
+  "lang": "en",
+  "level": 3,
+  "covers": [
+   "CN"
+  ],
+  "tags": "networks gate practice questions"
+ },
+ {
+  "id": "r082",
+  "title": "The Python Tutorial (official)",
+  "provider": "python.org",
+  "url": "https://docs.python.org/3/tutorial/",
+  "type": "notes",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "PY",
+   "PL.4",
+   "PL.5"
+  ],
+  "tags": "python official documentation"
+ },
+ {
+  "id": "r083",
+  "title": "Web, SQL, Python and C tutorials",
+  "provider": "W3Schools",
+  "url": "https://www.w3schools.com/",
+  "type": "notes",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "WT.1",
+   "WT.2",
+   "WT.3",
+   "DBMS.2",
+   "PY",
+   "PL.1",
+   "PL.2",
+   "PL.4",
+   "JAVA.1",
+   "SK.4"
+  ],
+  "tags": "html css javascript sql python beginner examples"
+ },
+ {
+  "id": "r084",
+  "title": "Learn web development",
+  "provider": "MDN",
+  "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+  "type": "notes",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "WT.1",
+   "WT.2",
+   "WT.3"
+  ],
+  "tags": "html css javascript web"
+ },
+ {
+  "id": "r085",
+  "title": "Learn Java",
+  "provider": "dev.java (Oracle)",
+  "url": "https://dev.java/learn/",
+  "type": "notes",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "JAVA.1",
+   "JAVA.2",
+   "JAVA.3",
+   "JAVA.4"
+  ],
+  "tags": "java lambda stream records collections"
+ },
+ {
+  "id": "r086",
+  "title": "Spring guides",
+  "provider": "Spring",
+  "url": "https://spring.io/guides",
+  "type": "practice",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "JAVA.5"
+  ],
+  "tags": "spring boot rest dependency injection"
+ },
+ {
+  "id": "r087",
+  "title": "Electronics and electrical textbook",
+  "provider": "All About Circuits",
+  "url": "https://www.allaboutcircuits.com/textbook/",
+  "type": "notes",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "EE",
+   "EC"
+  ],
+  "tags": "dc ac circuits diode transistor op-amp motor"
+ },
+ {
+  "id": "r088",
+  "title": "IBM Quantum Learning",
+  "provider": "IBM",
+  "url": "https://quantum.cloud.ibm.com/learning",
+  "type": "course",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "QP.3",
+   "QP.1"
+  ],
+  "tags": "quantum computing qubit entanglement"
+ },
+ {
+  "id": "r089",
+  "title": "Prompt Engineering Guide",
+  "provider": "promptingguide.ai",
+  "url": "https://www.promptingguide.ai/",
+  "type": "notes",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "AIP.3",
+   "AIP.5",
+   "SK.8"
+  ],
+  "tags": "prompt zero-shot few-shot chain-of-thought llm rag"
+ },
+ {
+  "id": "r090",
+  "title": "Free AI and tech courses for students",
+  "provider": "IBM SkillsBuild",
+  "url": "https://skillsbuild.org/university/students",
+  "type": "course",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "AIP",
+   "AI.1",
+   "AI.5",
+   "SK.8",
+   "CYB.1",
+   "CC.1",
+   "SK.7"
+  ],
+  "tags": "artificial intelligence cybersecurity cloud certificate ibm"
+ },
+ {
+  "id": "r091",
+  "title": "Algorithm animations",
+  "provider": "VisuAlgo",
+  "url": "https://visualgo.net/en",
+  "type": "practice",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "DS",
+   "EDS",
+   "DAA.1",
+   "DAA.3"
+  ],
+  "tags": "visual animation sorting tree graph hashing"
+ },
+ {
+  "id": "r092",
+  "title": "Interactive SQL lessons",
+  "provider": "SQLBolt",
+  "url": "https://sqlbolt.com/",
+  "type": "practice",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "DBMS.2"
+  ],
+  "tags": "sql joins queries interactive"
+ },
+ {
+  "id": "r093",
+  "title": "LeetCode 75 study plan",
+  "provider": "LeetCode",
+  "url": "https://leetcode.com/studyplan/leetcode-75/",
+  "type": "practice",
+  "lang": "en",
+  "level": 3,
+  "covers": [
+   "SK.14",
+   "DS",
+   "DAA.4"
+  ],
+  "tags": "coding interview practice problems"
+ },
+ {
+  "id": "r094",
+  "title": "Free micro-courses with notebooks",
+  "provider": "Kaggle Learn",
+  "url": "https://www.kaggle.com/learn",
+  "type": "practice",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "SK.6",
+   "SK.7",
+   "PY",
+   "ML.1",
+   "ML.2",
+   "ML.4",
+   "DBMS.2"
+  ],
+  "tags": "python pandas sql data visualization machine learning"
+ },
+ {
+  "id": "r095",
+  "title": "Machine Learning Crash Course",
+  "provider": "Google",
+  "url": "https://developers.google.com/machine-learning/crash-course",
+  "type": "course",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "ML.1",
+   "ML.2",
+   "ML.4",
+   "AIP.2"
+  ],
+  "tags": "machine learning regression classification neural network"
+ },
+ {
+  "id": "r096",
+  "title": "CS50x",
+  "provider": "Harvard",
+  "url": "https://cs50.harvard.edu/x/",
+  "type": "course",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "PL",
+   "SK.3",
+   "PY"
+  ],
+  "tags": "programming c python sql web beginner"
+ },
+ {
+  "id": "r097",
+  "title": "Statistics and probability",
+  "provider": "Khan Academy",
+  "url": "https://www.khanacademy.org/math/statistics-probability",
+  "type": "course",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "SK.5",
+   "GX.5",
+   "DA.2"
+  ],
+  "tags": "statistics probability distribution hypothesis"
+ },
+ {
+  "id": "r098",
+  "title": "Learn Git Branching",
+  "provider": "learngitbranching.js.org",
+  "url": "https://learngitbranching.js.org/",
+  "type": "practice",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "SK.1"
+  ],
+  "tags": "git branch merge interactive"
+ },
+ {
+  "id": "r099",
+  "title": "Linux Journey",
+  "provider": "LabEx",
+  "url": "https://labex.io/linuxjourney",
+  "type": "notes",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "SK.10"
+  ],
+  "tags": "linux command line permissions"
+ },
+ {
+  "id": "r100",
+  "title": "Bandit wargame",
+  "provider": "OverTheWire",
+  "url": "https://overthewire.org/wargames/bandit/",
+  "type": "practice",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "SK.10",
+   "SK.13",
+   "CYB.3"
+  ],
+  "tags": "linux shell security wargame"
+ },
+ {
+  "id": "r101",
+  "title": "Web Security Academy",
+  "provider": "PortSwigger",
+  "url": "https://portswigger.net/web-security",
+  "type": "practice",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "SK.13",
+   "CYB.3",
+   "CNS.5"
+  ],
+  "tags": "xss csrf sql injection labs"
+ },
+ {
+  "id": "r102",
+  "title": "Get started with Docker",
+  "provider": "Docker Docs",
+  "url": "https://docs.docker.com/get-started/",
+  "type": "notes",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "SK.11"
+  ],
+  "tags": "docker container image compose"
+ },
+ {
+  "id": "r103",
+  "title": "GitHub Actions documentation",
+  "provider": "GitHub",
+  "url": "https://docs.github.com/en/actions",
+  "type": "notes",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "SK.12",
+   "SK.9"
+  ],
+  "tags": "ci cd pipeline automation deployment"
+ },
+ {
+  "id": "r104",
+  "title": "React quick start",
+  "provider": "react.dev",
+  "url": "https://react.dev/learn",
+  "type": "notes",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "SK.2"
+  ],
+  "tags": "react components state hooks"
+ },
+ {
+  "id": "r105",
+  "title": "Excel help and training",
+  "provider": "Microsoft",
+  "url": "https://support.microsoft.com/en-us/excel",
+  "type": "notes",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "SK.4"
+  ],
+  "tags": "excel pivot table formulas"
+ },
+ {
+  "id": "r106",
+  "title": "Developer roadmaps",
+  "provider": "roadmap.sh",
+  "url": "https://roadmap.sh/",
+  "type": "notes",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "SK"
+  ],
+  "tags": "roadmap full stack data analyst devops cyber security"
+ },
+ {
+  "id": "r107",
+  "title": "Aptitude questions with answers",
+  "provider": "IndiaBIX",
+  "url": "https://www.indiabix.com/",
+  "type": "practice",
+  "lang": "en",
+  "level": 1,
+  "covers": [
+   "GX.1",
+   "GX.2"
+  ],
+  "tags": "aptitude reasoning verbal placement"
+ },
+ {
+  "id": "r108",
+  "title": "GATE previous questions, discussed",
+  "provider": "GATE Overflow",
+  "url": "https://gateoverflow.in/",
+  "type": "practice",
+  "lang": "en",
+  "level": 3,
+  "covers": [
+   "GX",
+   "DS",
+   "DAA",
+   "OS",
+   "DBMS",
+   "CN",
+   "TOC",
+   "CD",
+   "COA",
+   "DM"
+  ],
+  "tags": "gate previous year questions practice"
+ },
+ {
+  "id": "r109",
+  "title": "GATE 2027 official downloads",
+  "provider": "IIT Madras",
+  "url": "https://gate2027.iitm.ac.in/download",
+  "type": "practice",
+  "lang": "en",
+  "level": 3,
+  "covers": [
+   "GX"
+  ],
+  "tags": "gate official papers syllabus"
+ },
+ {
+  "id": "r110",
+  "title": "AKTU 2nd year CSE previous papers",
+  "provider": "Notes Gallery",
+  "url": "https://notesgallery.com/cse-2nd-year-pyqs-pdf/",
+  "type": "practice",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "DS",
+   "COA",
+   "DM",
+   "OS",
+   "TOC",
+   "JAVA",
+   "PY",
+   "CYB"
+  ],
+  "tags": "aktu previous year question papers exam"
+ },
+ {
+  "id": "r111",
+  "title": "AKTU 3rd year CSE previous papers",
+  "provider": "Notes Gallery",
+  "url": "https://notesgallery.com/aktu-pyqs/aktu-3rd-year-pyqs/aktu-cse-3rd-year-pyqs/",
+  "type": "practice",
+  "lang": "en",
+  "level": 2,
+  "covers": [
+   "DBMS",
+   "WT",
+   "DAA",
+   "DA",
+   "ML",
+   "SE",
+   "CD",
+   "CN"
+  ],
+  "tags": "aktu previous year question papers exam"
+ },
+ {
+  "id": "r112",
+  "title": "Chai aur React, with projects",
+  "provider": "Chai aur Code",
+  "url": "https://www.youtube.com/playlist?list=PLu71SKxNbfoDqgPchmvIsL4hTnJIrtige",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "SK.2"
+  ],
+  "tags": "react components hooks state props projects",
+  "thumb": "vz1RlUyrc3w"
+ },
+ {
+  "id": "r113",
+  "title": "Chai aur JavaScript",
+  "provider": "Chai aur Code",
+  "url": "https://www.youtube.com/playlist?list=PLu71SKxNbfoBuX3f4EOACle2y-tRC5Q37",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "WT.3"
+  ],
+  "tags": "javascript dom events async",
+  "thumb": "Hr5iLG7sUa0"
+ },
+ {
+  "id": "r114",
+  "title": "Chai aur JavaScript Backend",
+  "provider": "Chai aur Code",
+  "url": "https://www.youtube.com/playlist?list=PLu71SKxNbfoBGh_8p_NS-ZAh6v7HhYqHW",
+  "type": "video",
+  "lang": "hi",
+  "level": 2,
+  "covers": [
+   "SK.3"
+  ],
+  "tags": "backend rest api authentication jwt node express",
+  "thumb": "EH3vGeqeIAo"
+ },
+ {
+  "id": "r115",
+  "title": "Statistics for Machine Learning",
+  "provider": "CampusX",
+  "url": "https://www.youtube.com/playlist?list=PLKnIA16_RmvbVrE0eZO2bCaFln6jaNq-1",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "SK.5",
+   "DA.2"
+  ],
+  "tags": "statistics probability distribution hypothesis testing",
+  "thumb": "tPhzDKjQBpo"
+ },
+ {
+  "id": "r116",
+  "title": "Pandas playlist",
+  "provider": "CampusX",
+  "url": "https://www.youtube.com/playlist?list=PLKnIA16_RmvbR85fgbfVRKOiMokUKVupy",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "SK.6"
+  ],
+  "tags": "pandas dataframe data cleaning groupby merge",
+  "thumb": "kq9Vmg5d7Sk"
+ },
+ {
+  "id": "r117",
+  "title": "Generative AI using LangChain",
+  "provider": "CampusX",
+  "url": "https://www.youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0",
+  "type": "video",
+  "lang": "hi",
+  "level": 2,
+  "covers": [
+   "SK.8"
+  ],
+  "tags": "llm langchain prompt embeddings chatbot",
+  "thumb": "pSVk-5WemQ0"
+ },
+ {
+  "id": "r118",
+  "title": "RAG playlist",
+  "provider": "CampusX",
+  "url": "https://www.youtube.com/playlist?list=PLKnIA16_Rmva0dRLWEHLznSHKbFD_RJfX",
+  "type": "video",
+  "lang": "hi",
+  "level": 2,
+  "covers": [
+   "SK.8"
+  ],
+  "tags": "rag retrieval augmented generation embeddings",
+  "thumb": "X0btK9X0Xnk"
+ },
+ {
+  "id": "r119",
+  "title": "FastAPI for Machine Learning",
+  "provider": "CampusX",
+  "url": "https://www.youtube.com/playlist?list=PLKnIA16_RmvZ41tjbKB2ZnwchfniNsMuQ",
+  "type": "video",
+  "lang": "hi",
+  "level": 2,
+  "covers": [
+   "SK.9",
+   "SK.3"
+  ],
+  "tags": "fastapi deployment model serving docker",
+  "thumb": "WJKsPchji0Q"
+ },
+ {
+  "id": "r120",
+  "title": "100 Days of Machine Learning",
+  "provider": "CampusX",
+  "url": "https://www.youtube.com/playlist?list=PLKnIA16_Rmvbr7zKYQuBfsVkjoLcJgxHH",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "ML.1",
+   "ML.2",
+   "ML.3",
+   "AIP.2"
+  ],
+  "tags": "machine learning regression classification",
+  "thumb": "ZftI2fEz0Fw"
+ },
+ {
+  "id": "r121",
+  "title": "100 Days of Python Programming",
+  "provider": "CampusX",
+  "url": "https://www.youtube.com/playlist?list=PLKnIA16_Rmvb1RYR-iTA_hzckhdONtSW4",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "PY",
+   "PL.4",
+   "PL.5"
+  ],
+  "tags": "python programming beginner",
+  "thumb": "u1RKh1kQqaE"
+ },
+ {
+  "id": "r122",
+  "title": "Linux for DevOps Engineer",
+  "provider": "TrainWithShubham",
+  "url": "https://www.youtube.com/playlist?list=PLlfy9GnSVerQr-Se9JRE_tZJk3OUoHCkh",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "SK.10"
+  ],
+  "tags": "linux command line shell permissions",
+  "thumb": "39oyFIStuaI"
+ },
+ {
+  "id": "r123",
+  "title": "DevOps in One Shot",
+  "provider": "TrainWithShubham",
+  "url": "https://www.youtube.com/playlist?list=PLlfy9GnSVerQjeoYfoYKEMS1yKl89NOvL",
+  "type": "video",
+  "lang": "hi",
+  "level": 2,
+  "covers": [
+   "SK.12",
+   "SK.11",
+   "SK.10"
+  ],
+  "tags": "devops ci cd pipeline docker kubernetes jenkins",
+  "thumb": "GwkGYP1vOEA"
+ },
+ {
+  "id": "r124",
+  "title": "Docker tutorial for beginners",
+  "provider": "Code Step By Step",
+  "url": "https://www.youtube.com/playlist?list=PL8p2I9GklV47v6WZTjHAqdsHxpTIpjRwn",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "SK.11"
+  ],
+  "tags": "docker container image compose volume",
+  "thumb": "iFiSYMdZWDk"
+ },
+ {
+  "id": "r125",
+  "title": "Power BI in depth, with 3 projects",
+  "provider": "The iScale",
+  "url": "https://www.youtube.com/playlist?list=PLxzTa0VPR9rw4QEQ49PdsFd3SmVXDR3-i",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "SK.7"
+  ],
+  "tags": "power bi dashboard visualization charts",
+  "thumb": "z2rSeFKrNIk"
+ },
+ {
+  "id": "r126",
+  "title": "Excel for Beginners",
+  "provider": "Rishabh Mishra",
+  "url": "https://www.youtube.com/playlist?list=PLdOKnrf8EcP1Y1XRUVSUc0g-WfeiBigbd",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "SK.4"
+  ],
+  "tags": "excel pivot table vlookup formulas",
+  "thumb": "B5lMVJoaQnA"
+ },
+ {
+  "id": "r127",
+  "title": "PortSwigger Web Security Academy in Hindi",
+  "provider": "Cyber Byte Academy",
+  "url": "https://www.youtube.com/playlist?list=PLm_Qg7Ducs4FQv0NGH73xFmRQXbU7HexY",
+  "type": "video",
+  "lang": "hi",
+  "level": 2,
+  "covers": [
+   "SK.13"
+  ],
+  "tags": "web security xss csrf sql injection",
+  "thumb": "9ovx5saj3kA"
+ },
+ {
+  "id": "r128",
+  "title": "Complete C++ DSA Course",
+  "provider": "Apna College",
+  "url": "https://www.youtube.com/playlist?list=PLfqMhTWNBTe137I_EPQd34TsgV6IO55pt",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "SK.14",
+   "DS",
+   "DAA.4"
+  ],
+  "tags": "dsa coding interview recursion binary search",
+  "thumb": "VTLCoHnyACE"
+ },
+ {
+  "id": "r129",
+  "title": "Interview questions",
+  "provider": "Apna College",
+  "url": "https://www.youtube.com/playlist?list=PLfqMhTWNBTe2B7jqoN28_WC6aRCg_WCRu",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "SK.15",
+   "SK.14"
+  ],
+  "tags": "interview preparation placement resume",
+  "thumb": "O44ZKCXclnA"
+ },
+ {
+  "id": "r130",
+  "title": "Git and GitHub full course",
+  "provider": "The Techzeen",
+  "url": "https://www.youtube.com/playlist?list=PL5OhSdfH4uDsST8fKglnkTRYMcannwHUi",
+  "type": "video",
+  "lang": "hi",
+  "level": 1,
+  "covers": [
+   "SK.1",
+   "SK.12"
+  ],
+  "tags": "git github branch merge pull request ci cd",
+  "thumb": "syUhhdDflNE"
+ }
+]

@@ -1,0 +1,1108 @@
+{
+ "branches": [
+  {
+   "name": "CSE",
+   "scheme": "cse",
+   "unsure": []
+  },
+  {
+   "name": "CSE (AI and ML)",
+   "scheme": "aiml",
+   "unsure": []
+  },
+  {
+   "name": "CSE (Data Science)",
+   "scheme": "ds",
+   "unsure": [
+    7
+   ]
+  },
+  {
+   "name": "CSE (Cyber Security)",
+   "scheme": "cyber",
+   "unsure": [
+    7
+   ]
+  },
+  {
+   "name": "CSE (AI)",
+   "scheme": "ai",
+   "unsure": [
+    5,
+    6
+   ]
+  },
+  {
+   "name": "AI and ML",
+   "scheme": "aiml",
+   "unsure": [
+    5,
+    6
+   ]
+  },
+  {
+   "name": "AI and Data Science",
+   "scheme": "ds",
+   "unsure": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "name": "CSE (IoT)",
+   "scheme": "cse",
+   "unsure": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "name": "CS",
+   "scheme": "cse",
+   "unsure": []
+  },
+  {
+   "name": "CS and IT",
+   "scheme": "it",
+   "unsure": []
+  },
+  {
+   "name": "IT",
+   "scheme": "it",
+   "unsure": []
+  },
+  {
+   "name": "Other",
+   "scheme": "cse",
+   "unsure": [
+    5,
+    6,
+    7
+   ]
+  }
+ ],
+ "first": {
+  "new": {
+   "1": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["AAS103D", "CAL"],
+      ["ACS101", "PL"]
+     ]
+    },
+    {
+     "name": "Science paper (this semester)",
+     "choose": 1,
+     "papers": [
+      ["AAS101E", "QP"],
+      ["AAS102D", "ACHEM"]
+     ]
+    },
+    {
+     "name": "Engineering paper (this semester)",
+     "choose": 1,
+     "papers": [
+      ["AEE101A", "EE"],
+      ["AEC101A", "EC"]
+     ]
+    },
+    {
+     "name": "Other papers (choose what your class has)",
+     "choose": 1,
+     "papers": [
+      ["AAI101", "AIP"],
+      ["AME101A", "MECH"],
+      ["AAS104", "IKS"],
+      ["AAS105", "PCTW"],
+      ["AAC101", "ESUS"]
+     ]
+    }
+   ],
+   "2": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["AAS203D", "NM"],
+      ["ACS201", "EDS"]
+     ]
+    },
+    {
+     "name": "Science paper (this semester)",
+     "choose": 1,
+     "papers": [
+      ["AAS201E", "QP"],
+      ["AAS202D", "ACHEM"]
+     ]
+    },
+    {
+     "name": "Engineering paper (this semester)",
+     "choose": 1,
+     "papers": [
+      ["AEE201A", "EE"],
+      ["AEC201A", "EC"]
+     ]
+    },
+    {
+     "name": "Other papers (choose what your class has)",
+     "choose": 1,
+     "papers": [
+      ["AAI201", "AIP"],
+      ["AME201A", "MECH"],
+      ["AAS204", "IKS"],
+      ["AAS205", "PCTW"],
+      ["AAC201", "ESUS"]
+     ]
+    }
+   ]
+  },
+  "old": {
+   "1": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BAS103", "M1"]
+     ]
+    },
+    {
+     "name": "Science paper (this semester)",
+     "choose": 1,
+     "papers": [
+      ["BAS101", "PHY"],
+      ["BAS102", "CHEM"]
+     ]
+    },
+    {
+     "name": "Engineering papers (choose what you had)",
+     "choose": 1,
+     "papers": [
+      ["BEE101", "OEE"],
+      ["BEC101", "OEC"],
+      ["BCS101", "PPS"],
+      ["BME101", "OME"]
+     ]
+    },
+    {
+     "name": "Other papers",
+     "choose": 1,
+     "papers": [
+      ["BAS104", "EVS"],
+      ["BAS105", "SOFT"]
+     ]
+    }
+   ],
+   "2": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BAS203", "M2"]
+     ]
+    },
+    {
+     "name": "Science paper (this semester)",
+     "choose": 1,
+     "papers": [
+      ["BAS201", "PHY"],
+      ["BAS202", "CHEM"]
+     ]
+    },
+    {
+     "name": "Engineering papers (choose what you had)",
+     "choose": 1,
+     "papers": [
+      ["BEE201", "OEE"],
+      ["BEC201", "OEC"],
+      ["BCS201", "PPS"],
+      ["BME201", "OME"]
+     ]
+    },
+    {
+     "name": "Other papers",
+     "choose": 1,
+     "papers": [
+      ["BAS204", "EVS"],
+      ["BAS205", "SOFT"]
+     ]
+    }
+   ]
+  }
+ },
+ "second": {
+  "3": [
+   {
+    "name": "Core papers",
+    "choose": 0,
+    "papers": [
+     ["BCS301", "DS"],
+     ["BCS302", "COA"],
+     ["BCS303", "DM"]
+    ]
+   },
+   {
+    "name": "Maths or science elective (one of these)",
+    "choose": 1,
+    "papers": [
+     ["BAS303", "M4"],
+     ["BAS302", "M3"],
+     ["BAS304", "M5"],
+     ["BOE310", "DE"]
+    ]
+   },
+   {
+    "name": "Values or communication (one of these)",
+    "choose": 1,
+    "papers": [
+     ["BVE301", "UHV"],
+     ["BAS301", "TC"]
+    ]
+   },
+   {
+    "name": "Cyber Security or Python (one of these)",
+    "choose": 1,
+    "papers": [
+     ["BCC301", "CYB"],
+     ["BCC302", "PY"]
+    ]
+   }
+  ],
+  "4": [
+   {
+    "name": "Core papers",
+    "choose": 0,
+    "papers": [
+     ["BCS401", "OS"],
+     ["BCS402", "TOC"],
+     ["BCS403", "JAVA"]
+    ]
+   },
+   {
+    "name": "Maths or science elective (one of these)",
+    "choose": 1,
+    "papers": [
+     ["BAS403", "M4"],
+     ["BAS402", "M3"],
+     ["BAS404", "M5"],
+     ["BOE410", "DE"]
+    ]
+   },
+   {
+    "name": "Values or communication (one of these)",
+    "choose": 1,
+    "papers": [
+     ["BVE401", "UHV"],
+     ["BAS401", "TC"]
+    ]
+   },
+   {
+    "name": "Cyber Security or Python (one of these)",
+    "choose": 1,
+    "papers": [
+     ["BCC401", "CYB"],
+     ["BCC402", "PY"]
+    ]
+   }
+  ]
+ },
+ "later": {
+  "cse": {
+   "5": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BCS501", "DBMS"],
+      ["BCS502", "WT"],
+      ["BCS503", "DAA"]
+     ]
+    },
+    {
+     "name": "Elective 1 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCS051", "STATC"],
+      ["BCS052", "DA"],
+      ["BCS053", "CG"],
+      ["BCS054", "OOSD"]
+     ]
+    },
+    {
+     "name": "Elective 2 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCS055", "ML"],
+      ["BCS056", "SC"],
+      ["BCS057", "IP"],
+      ["BCS058", "DWDM"]
+     ]
+    },
+    {
+     "name": "Non-credit paper (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BNC501", "COI"],
+      ["BNC502", "ITK"]
+     ]
+    }
+   ],
+   "6": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BCS601", "SE"],
+      ["BCS602", "CD"],
+      ["BCS603", "CN"]
+     ]
+    },
+    {
+     "name": "Elective 3 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCS061", "BD"],
+      ["BCS062", "ARVR"],
+      ["BCS063", "BC"],
+      ["BCS064", "DC"]
+     ]
+    },
+    {
+     "name": "Open elective 1 (your college decides)",
+     "choose": 1,
+     "papers": [
+      ["BOE068", "SPM"]
+     ]
+    },
+    {
+     "name": "Non-credit paper (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BNC601", "COI"],
+      ["BNC602", "ITK"]
+     ]
+    }
+   ],
+   "7": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BCS701", "AI"]
+     ]
+    },
+    {
+     "name": "Elective 4 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCS070", "IOT"],
+      ["BCS071", "CC"],
+      ["BCS072", "CNS"],
+      ["BCS073", "DDA"]
+     ]
+    },
+    {
+     "name": "Open elective 2 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE070", "PM"],
+      ["BOE073", "ML"],
+      ["BOE074", "RER"],
+      ["BOE075", "OR"],
+      ["BOE076", "HS"],
+      ["BOE077", "DTH"]
+     ]
+    }
+   ],
+   "8": [
+    {
+     "name": "Open elective 3 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE082", "CC"],
+      ["BOE089", "NLP"]
+     ]
+    },
+    {
+     "name": "Open elective 4 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE094", "DWDM"],
+      ["BOE098", "BD"]
+     ]
+    }
+   ]
+  },
+  "it": {
+   "5": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BCS501", "DBMS"],
+      ["BCS502", "WT"],
+      ["BCS503", "DAA"]
+     ]
+    },
+    {
+     "name": "Elective 1 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCS051", "STATC"],
+      ["BIT052", "CD"],
+      ["BCS053", "CG"],
+      ["BCS054", "OOSD"]
+     ]
+    },
+    {
+     "name": "Elective 2 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCS055", "ML"],
+      ["BCS056", "SC"],
+      ["BCS057", "IP"],
+      ["BCS058", "DWDM"]
+     ]
+    },
+    {
+     "name": "Non-credit paper (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BNC501", "COI"],
+      ["BNC502", "ITK"]
+     ]
+    }
+   ],
+   "6": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BCS601", "SE"],
+      ["BIT601", "DA"],
+      ["BCS603", "CN"]
+     ]
+    },
+    {
+     "name": "Elective 3 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCS061", "BD"],
+      ["BCS062", "ARVR"],
+      ["BCS063", "BC"],
+      ["BCS064", "DC"]
+     ]
+    },
+    {
+     "name": "Open elective 1 (your college decides)",
+     "choose": 1,
+     "papers": [
+      ["BOE068", "SPM"]
+     ]
+    },
+    {
+     "name": "Non-credit paper (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BNC601", "COI"],
+      ["BNC602", "ITK"]
+     ]
+    }
+   ],
+   "7": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BCS701", "AI"]
+     ]
+    },
+    {
+     "name": "Elective 4 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCS070", "IOT"],
+      ["BCS071", "CC"],
+      ["BCS072", "CNS"],
+      ["BCS073", "DDA"]
+     ]
+    },
+    {
+     "name": "Open elective 2 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE070", "PM"],
+      ["BOE073", "ML"],
+      ["BOE074", "RER"],
+      ["BOE075", "OR"],
+      ["BOE076", "HS"],
+      ["BOE077", "DTH"]
+     ]
+    }
+   ],
+   "8": [
+    {
+     "name": "Open elective 3 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE082", "CC"],
+      ["BOE089", "NLP"]
+     ]
+    },
+    {
+     "name": "Open elective 4 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE094", "DWDM"],
+      ["BOE098", "BD"]
+     ]
+    }
+   ]
+  },
+  "aiml": {
+   "5": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BCS501", "DBMS"],
+      ["BCAI501", "AI"],
+      ["BCS503", "DAA"]
+     ]
+    },
+    {
+     "name": "Elective 1 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCAI051", "MFAI"],
+      ["BCS058", "DWDM"],
+      ["BCS052", "DA"],
+      ["BCS054", "OOSD"]
+     ]
+    },
+    {
+     "name": "Elective 2 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCAM051", "CC"],
+      ["BCAI052", "NLP"],
+      ["BCS056", "SC"],
+      ["BCS057", "IP"]
+     ]
+    },
+    {
+     "name": "Non-credit paper (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BNC501", "COI"],
+      ["BNC502", "ITK"]
+     ]
+    }
+   ],
+   "6": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BCS601", "SE"],
+      ["BCAI601", "ML"],
+      ["BCS603", "CN"]
+     ]
+    },
+    {
+     "name": "Elective 3 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCAI061", "CFA"],
+      ["BCDS061", "IMA"],
+      ["BCAM061", "SMA"],
+      ["BCAM062", "SP"]
+     ]
+    },
+    {
+     "name": "Open elective 1 (your college decides)",
+     "choose": 1,
+     "papers": [
+      ["BOE068", "SPM"]
+     ]
+    },
+    {
+     "name": "Non-credit paper (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BNC601", "COI"],
+      ["BNC602", "ITK"]
+     ]
+    }
+   ],
+   "7": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BAI701", "DL"]
+     ]
+    },
+    {
+     "name": "Elective 4 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCS070", "IOT"],
+      ["BCS072", "CNS"],
+      ["BAI070", "GAI"],
+      ["BAI071", "BC"]
+     ]
+    },
+    {
+     "name": "Open elective 2 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE070", "PM"],
+      ["BOE073", "ML"],
+      ["BOE074", "RER"],
+      ["BOE075", "OR"],
+      ["BOE076", "HS"],
+      ["BOE077", "DTH"]
+     ]
+    }
+   ],
+   "8": [
+    {
+     "name": "Open elective 3 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE082", "CC"],
+      ["BOE089", "NLP"]
+     ]
+    },
+    {
+     "name": "Open elective 4 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE094", "DWDM"],
+      ["BOE098", "BD"]
+     ]
+    }
+   ]
+  },
+  "ai": {
+   "5": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BCS501", "DBMS"],
+      ["BCAI501", "AI"],
+      ["BCS503", "DAA"]
+     ]
+    },
+    {
+     "name": "Elective 1 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCAI051", "MFAI"],
+      ["BCS058", "DWDM"],
+      ["BCS052", "DA"],
+      ["BCS054", "OOSD"]
+     ]
+    },
+    {
+     "name": "Elective 2 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCAM051", "CC"],
+      ["BCAI052", "NLP"],
+      ["BCS056", "SC"],
+      ["BCS057", "IP"]
+     ]
+    },
+    {
+     "name": "Non-credit paper (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BNC501", "COI"],
+      ["BNC502", "ITK"]
+     ]
+    }
+   ],
+   "6": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BCS601", "SE"],
+      ["BCAI601", "ML"],
+      ["BCS603", "CN"]
+     ]
+    },
+    {
+     "name": "Elective 3 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCAI061", "CFA"],
+      ["BCDS061", "IMA"],
+      ["BCAM061", "SMA"],
+      ["BCAM062", "SP"]
+     ]
+    },
+    {
+     "name": "Open elective 1 (your college decides)",
+     "choose": 1,
+     "papers": [
+      ["BOE068", "SPM"]
+     ]
+    },
+    {
+     "name": "Non-credit paper (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BNC601", "COI"],
+      ["BNC602", "ITK"]
+     ]
+    }
+   ],
+   "7": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BAI701", "DL"]
+     ]
+    },
+    {
+     "name": "Elective 4 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCS070", "IOT"],
+      ["BCS072", "CNS"],
+      ["BAI070", "GAI"],
+      ["BAI071", "BC"]
+     ]
+    },
+    {
+     "name": "Open elective 2 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE070", "PM"],
+      ["BOE073", "ML"],
+      ["BOE074", "RER"],
+      ["BOE075", "OR"],
+      ["BOE076", "HS"],
+      ["BOE077", "DTH"]
+     ]
+    }
+   ],
+   "8": [
+    {
+     "name": "Open elective 3 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE082", "CC"],
+      ["BOE089", "NLP"]
+     ]
+    },
+    {
+     "name": "Open elective 4 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE094", "DWDM"],
+      ["BOE098", "BD"]
+     ]
+    }
+   ]
+  },
+  "ds": {
+   "5": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BCS501", "DBMS"],
+      ["BCDS501", "DAV"],
+      ["BCS503", "DAA"]
+     ]
+    },
+    {
+     "name": "Elective 1 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCAI051", "MFAI"],
+      ["BCS058", "DWDM"],
+      ["BCDS051", "BIA"],
+      ["BCS054", "OOSD"]
+     ]
+    },
+    {
+     "name": "Elective 2 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCAM051", "CC"],
+      ["BCAI052", "NLP"],
+      ["BCS056", "SC"],
+      ["BCS057", "IP"]
+     ]
+    },
+    {
+     "name": "Non-credit paper (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BNC501", "COI"],
+      ["BNC502", "ITK"]
+     ]
+    }
+   ],
+   "6": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BCS601", "SE"],
+      ["BCDS601", "BD"],
+      ["BCS603", "CN"]
+     ]
+    },
+    {
+     "name": "Elective 3 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCAI061", "CFA"],
+      ["BCDS061", "IMA"],
+      ["BCAM061", "SMA"],
+      ["BCDS062", "ML"]
+     ]
+    },
+    {
+     "name": "Open elective 1 (your college decides)",
+     "choose": 1,
+     "papers": [
+      ["BOE068", "SPM"]
+     ]
+    },
+    {
+     "name": "Non-credit paper (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BNC601", "COI"],
+      ["BNC602", "ITK"]
+     ]
+    }
+   ],
+   "7": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BAI701", "DL"]
+     ]
+    },
+    {
+     "name": "Elective 4 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCS070", "IOT"],
+      ["BCS072", "CNS"],
+      ["BAI070", "GAI"],
+      ["BAI071", "BC"]
+     ]
+    },
+    {
+     "name": "Open elective 2 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE070", "PM"],
+      ["BOE073", "ML"],
+      ["BOE074", "RER"],
+      ["BOE075", "OR"],
+      ["BOE076", "HS"],
+      ["BOE077", "DTH"]
+     ]
+    }
+   ],
+   "8": [
+    {
+     "name": "Open elective 3 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE082", "CC"],
+      ["BOE089", "NLP"]
+     ]
+    },
+    {
+     "name": "Open elective 4 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE094", "DWDM"],
+      ["BOE098", "BD"]
+     ]
+    }
+   ]
+  },
+  "cyber": {
+   "5": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BCS501", "DBMS"],
+      ["BCS502", "WT"],
+      ["BCS503", "DAA"]
+     ]
+    },
+    {
+     "name": "Elective 1 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCCS051", "WDS"],
+      ["BCS052", "DA"],
+      ["BCS053", "CG"],
+      ["BCCS052", "DFOR"]
+     ]
+    },
+    {
+     "name": "Elective 2 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCCS053", "CCL"],
+      ["BCIT054", "AI"],
+      ["BCCS054", "EH"],
+      ["BCCS055", "IOTS"]
+     ]
+    },
+    {
+     "name": "Non-credit paper (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BNC501", "COI"],
+      ["BNC502", "ITK"]
+     ]
+    }
+   ],
+   "6": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BCS601", "SE"],
+      ["BCCS601", "CNS"],
+      ["BCS603", "CN"]
+     ]
+    },
+    {
+     "name": "Elective 3 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCCS061", "MWS"],
+      ["BCDS062", "ML"],
+      ["BCS063", "BC"],
+      ["BCS064", "DC"]
+     ]
+    },
+    {
+     "name": "Open elective 1 (your college decides)",
+     "choose": 1,
+     "papers": [
+      ["BOE068", "SPM"]
+     ]
+    },
+    {
+     "name": "Non-credit paper (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BNC601", "COI"],
+      ["BNC602", "ITK"]
+     ]
+    }
+   ],
+   "7": [
+    {
+     "name": "Core papers",
+     "choose": 0,
+     "papers": [
+      ["BCCS701", "EH"]
+     ]
+    },
+    {
+     "name": "Elective 4 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BCS070", "IOT"],
+      ["BCS071", "CC"]
+     ]
+    },
+    {
+     "name": "Open elective 2 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE070", "PM"],
+      ["BOE073", "ML"],
+      ["BOE074", "RER"],
+      ["BOE075", "OR"],
+      ["BOE076", "HS"],
+      ["BOE077", "DTH"]
+     ]
+    }
+   ],
+   "8": [
+    {
+     "name": "Open elective 3 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE082", "CC"],
+      ["BOE089", "NLP"]
+     ]
+    },
+    {
+     "name": "Open elective 4 (one of these)",
+     "choose": 1,
+     "papers": [
+      ["BOE094", "DWDM"],
+      ["BOE098", "BD"]
+     ]
+    }
+   ]
+  }
+ },
+ "pdf": {
+  "first": {
+   "new": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2627/CSE_Stream_AKTU_UG_B_Tech__Course_Structure_Syllabus_Evaluation_Scheme_Hyperlinked.pdf",
+   "old": "https://aktu.ac.in/pdf/syllabus/syllabus2223/Syllabus_BTech_First_Yr_Common_other_than_AG_&_BT_effective_from_2022_23_R.pdf"
+  },
+  "second": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2324/B.Tech_2nd_Yr_CSE_v3.pdf",
+  "third": {
+   "cse": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2425/B.Tech.%20CST_CS_CE%20and%20CSE%20Syllabus%203rd%20Year%202024-25_15072026.pdf",
+   "it": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2425/B.TECH%20CE&IT%20,%20CSIT,%20IT%203rd%20YR%202024-25.pdf",
+   "ai": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2425/B.Tech.%20CSE%20(Artificial%20Intelligence)%20Syllabus%203rd%20year%202024-25.pdf",
+   "aiml": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2425/B.Tech.%20CSE%20(Arttificial%20Intelligence%20&%20Machine%20Learning%20)%20Syllabus%203rd%20year%202024-25.pdf",
+   "ds": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2425/B.Tech.%20CSE%20(Data%20Science)%20Syllabus%203rd%20year.pdf",
+   "cyber": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2425/B.Tech.%20CSE(Cyber%20Security)%20Syllabus%203rd%20year%202024-25.pdf"
+  },
+  "fourth": {
+   "cse": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2526/B.Tech.%20CS_CE%20and%20CSE%20Syllabus%20%204th%20Year%202025-26.pdf",
+   "it": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2526/B.Tech.%20CE&IT,CSIT%20and%20IT%20Syllabus%20%204th%20Year%202025-26.pdf",
+   "ai": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2526/B.Tech.%20CSE_AI%20Syllabus%204th%20Year%202025-26.pdf",
+   "aiml": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2526/B.Tech.%20CSE_AIML%20Syllabus%204th%20Year%202025-26.pdf",
+   "ds": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2526/B.Tech.%20CSE_DS%20Syllabus%204th%20Year%202025-26.pdf",
+   "cyber": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2526/B.%20Tech.%20Computer%20Science%20Engineering%20(Cyber%20Security)%20Syllabus%20-%204th%20Year%202025-26.pdf"
+  },
+  "papers": {
+   "M3": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2324/Mathematics-III_Mathematics_IV_Mathematics_V.pdf",
+   "M4": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2324/Mathematics-III_Mathematics_IV_Mathematics_V.pdf",
+   "M5": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2324/Mathematics-III_Mathematics_IV_Mathematics_V.pdf",
+   "UHV": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2324/AKTU_UHVPE.pdf",
+   "PY": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2324/B.Tech_Common_Course_BCC.pdf",
+   "CYB": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2324/B.Tech_Common_Course_BCC.pdf",
+   "COI": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2425/Common%20Non-Credit%20%20Courses%20V%20&%20VI%20semester%202024-25.pdf",
+   "ITK": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2425/Common%20Non-Credit%20%20Courses%20V%20&%20VI%20semester%202024-25.pdf",
+   "SPM": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2425/B.Tech.%20Open%20Elective%201%20_3rd%20Year%20VI%20Semester%202024-25%20(1).pdf",
+   "PM": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2526/B.Tech.%20Final%20Year%20VIIth%20Semester_Open%20Elective-II%20Syllabus.pdf",
+   "RER": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2526/B.Tech.%20Final%20Year%20VIIth%20Semester_Open%20Elective-II%20Syllabus.pdf",
+   "OR": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2526/B.Tech.%20Final%20Year%20VIIth%20Semester_Open%20Elective-II%20Syllabus.pdf",
+   "DTH": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2526/B.Tech.%20Final%20Year%20VIIth%20Semester_Open%20Elective-II%20Syllabus.pdf",
+   "HS": "https://fms.aktu.ac.in/Resources/aktu/pdf/syllabus/Syllabus2526/B.Tech.%20Final%20Year%20VIIth%20Semester_Open%20Elective-II%20Syllabus.pdf"
+  },
+  "index": "https://aktu.ac.in/syllabus.html"
+ }
+}

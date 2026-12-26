@@ -1,0 +1,934 @@
+# topic | difficulty 1-3 | question | correct | wrong | wrong | wrong
+CAL.1 | 1 | If u is a homogeneous function of degree n in x and y, then x(∂u/∂x) + y(∂u/∂y) equals | n·u | u/n | n(n-1)u | 0
+CAL.1 | 2 | For x = r cosθ, y = r sinθ, the Jacobian ∂(x,y)/∂(r,θ) is | r | 1/r | r² | 1
+CAL.2 | 1 | The value of the Gamma function Γ(5) is | 24 | 120 | 5 | 25
+CAL.2 | 2 | Beta function B(m,n) in terms of Gamma functions is | Γ(m)Γ(n)/Γ(m+n) | Γ(m+n)/Γ(m)Γ(n) | Γ(m)+Γ(n) | Γ(m)Γ(n)
+CAL.3 | 1 | A vector field F is solenoidal when | div F = 0 | curl F = 0 | grad F = 0 | F is constant
+CAL.3 | 2 | Stokes' theorem relates a surface integral to | a line integral around its boundary | a volume integral | another surface integral | a double derivative
+CAL.4 | 1 | The sum of the eigenvalues of a square matrix equals its | trace | determinant | rank | inverse
+CAL.4 | 2 | A system AX = B in n unknowns has a unique solution when | rank(A) = rank(A|B) = n | rank(A) < rank(A|B) | rank(A) = rank(A|B) < n | det(A) = 0
+CAL.5 | 1 | The dimension of a vector space is the number of vectors in its | basis | largest subspace | zero set | field
+CAL.5 | 2 | Which set of vectors in R² is linearly dependent? | (1,2) and (2,4) | (1,0) and (0,1) | (1,1) and (1,-1) | (2,1) and (1,2)
+PL.1 | 1 | Which format specifier prints an int in C? | %d | %f | %c | %s
+PL.1 | 2 | In C, the value of 7/2 when both operands are int is | 3 | 3.5 | 4 | A compile error
+PL.2 | 1 | Which C loop always runs its body at least once? | do-while | while | for | None of them
+PL.2 | 2 | int f(int n){ return n<=1 ? 1 : n*f(n-1); } What is f(4)? | 24 | 10 | 4 | 12
+PL.3 | 1 | In C, what does *p give when p is a pointer to int? | The value stored at the address in p | The address of p | The size of p | The next address
+PL.3 | 2 | For int a[5], the expression a[i] is the same as | *(a+i) | &a+i | *a+i | a+*i
+PL.4 | 1 | Which keyword defines a function in Python? | def | func | function | define
+PL.4 | 2 | def f(x, y=2): return x*y. What does f(3) return? | 6 | 3 | 5 | An error
+PL.5 | 1 | Which Python type stores key-value pairs? | dict | list | tuple | set
+PL.5 | 2 | len(set([1,1,2,3,3])) gives | 3 | 5 | 2 | 4
+QP.1 | 1 | The de Broglie wavelength of a particle with momentum p is | h/p | p/h | hp | h/p²
+QP.1 | 2 | For a particle in a 1D box of width L, energy level Eₙ is proportional to | n² | n | 1/n | 1/n²
+QP.2 | 1 | At absolute zero, energy levels below the Fermi level are | completely filled | completely empty | half filled | randomly filled
+QP.2 | 2 | In an n-type semiconductor the Fermi level lies | closer to the conduction band | closer to the valence band | exactly at the valence band | inside the nucleus
+QP.3 | 1 | A qubit differs from a classical bit because it can be in | a superposition of 0 and 1 | only state 0 | only state 1 | no defined state ever
+QP.3 | 2 | Which gate puts |0⟩ into an equal superposition? | Hadamard | Pauli-X | Identity | Pauli-Z
+QP.4 | 1 | Light travels in an optical fibre because of | total internal reflection | diffraction | dispersion | polarisation
+QP.4 | 2 | He-Ne laser is a | four-level gas laser | three-level solid laser | two-level liquid laser | semiconductor laser
+QP.5 | 1 | The expulsion of magnetic field from a superconductor is called the | Meissner effect | Hall effect | Zeeman effect | Compton effect
+QP.5 | 2 | In a quantum dot, electrons are confined in | three dimensions | two dimensions | one dimension | zero dimensions
+EE.1 | 1 | Kirchhoff's current law is based on conservation of | charge | energy | momentum | power
+EE.1 | 2 | Thevenin's equivalent circuit consists of | a voltage source in series with a resistance | a current source in series with a resistance | a voltage source in parallel with a resistance | only a resistance
+EE.2 | 1 | The RMS value of a sine wave with peak Vm is | Vm/√2 | Vm/2 | 2Vm/π | Vm
+EE.2 | 2 | A lagging power factor is commonly corrected by adding | capacitors in parallel | inductors in parallel | resistors in series | diodes in series
+EE.3 | 1 | In a balanced star connection, line voltage equals | √3 × phase voltage | phase voltage | phase voltage/√3 | 3 × phase voltage
+EE.3 | 2 | In a balanced delta connection, line current equals | √3 × phase current | phase current | phase current/√3 | 3 × phase current
+EE.4 | 1 | A transformer works on the principle of | mutual induction | electrostatics | the photoelectric effect | piezoelectricity
+EE.4 | 2 | A transformer has 100 primary and 200 secondary turns. With 110 V on the primary, the ideal secondary voltage is | 220 V | 55 V | 110 V | 440 V
+EE.5 | 1 | Slip of an induction motor running at synchronous speed would be | 0 | 1 | 0.5 | infinite
+EE.5 | 2 | Back EMF in a DC motor is directly proportional to | speed × flux | armature resistance | supply frequency | load resistance
+EC.1 | 1 | A Zener diode used as a voltage regulator operates in | reverse breakdown | forward bias | zero bias | saturation
+EC.1 | 2 | A full-wave rectifier fed at 50 Hz has a ripple frequency of | 100 Hz | 50 Hz | 25 Hz | 200 Hz
+EC.2 | 1 | A BJT used as a closed (ON) switch operates in | saturation | cutoff | active region | breakdown
+EC.2 | 2 | A MOSFET is mainly a | voltage-controlled device | current-controlled device | light-controlled device | temperature-controlled device
+EC.3 | 1 | An ideal op-amp has input impedance that is | infinite | zero | 1 kΩ | equal to its output impedance
+EC.3 | 2 | An inverting op-amp has Rf = 10 kΩ and Rin = 2 kΩ. Its gain is | -5 | 5 | 6 | -0.2
+EC.4 | 1 | Which gate is a universal gate? | NAND | AND | OR | XOR
+EC.4 | 2 | A + A'B simplifies to | A + B | AB | A | A' + B
+EC.5 | 1 | An ADC converts | analog signals to digital | digital signals to analog | AC to DC | DC to AC
+EC.5 | 2 | Which interface uses only two shared lines, SDA and SCL? | I2C | SPI | UART | PWM
+AIP.1 | 1 | Learning from labelled examples is called | supervised learning | unsupervised learning | reinforcement learning | clustering
+AIP.1 | 2 | Which one learns through rewards and penalties? | Reinforcement learning | Supervised learning | K-Means | Data cleaning
+AIP.2 | 1 | K-Means is an algorithm for | clustering | classification | regression | sorting
+AIP.2 | 2 | Precision is defined as | TP/(TP+FP) | TP/(TP+FN) | (TP+TN)/all | FP/(FP+TN)
+AIP.3 | 1 | When an LLM confidently gives false information, it is called | hallucination | overclocking | tokenization | compression
+AIP.3 | 2 | Raising the temperature of an LLM makes its output | more random | more deterministic | shorter | always correct
+AIP.4 | 1 | An AI model that treats groups unfairly because of skewed training data shows | bias | latency | redundancy | recursion
+AIP.4 | 2 | Which practice best supports responsible AI? | Human review of high-stakes decisions | Hiding the model's limits | Collecting data without consent | Never testing the model
+AIP.5 | 1 | Giving a model a few worked examples inside the prompt is called | few-shot prompting | zero-shot prompting | fine-tuning | pruning
+AIP.5 | 2 | Chain-of-thought prompting asks the model to | reason step by step | answer in one word | translate the prompt | repeat the question
+NM.1 | 1 | The auxiliary equation of y'' - 3y' + 2y = 0 has roots | 1 and 2 | -1 and -2 | 3 and 2 | 0 and 3
+NM.1 | 2 | The substitution used to solve a Cauchy-Euler equation is | x = e^t | x = t² | y = vx | x = sin t
+NM.2 | 1 | The Cauchy-Riemann equations for f = u + iv are | u_x = v_y and u_y = -v_x | u_x = -v_y and u_y = v_x | u_x = v_x and u_y = v_y | u_x + v_y = 0
+NM.2 | 2 | The residue of 1/(z-2) at z = 2 is | 1 | 2 | 0 | 2πi
+NM.3 | 1 | The Laplace transform of 1 is | 1/s | s | 1/s² | 1
+NM.3 | 2 | The Laplace transform of e^(at) is | 1/(s-a) | 1/(s+a) | a/(s²+a²) | s/(s²-a²)
+NM.4 | 1 | The Fourier series of an even function contains only | cosine terms and a constant | sine terms | no terms | exponential decay terms
+NM.4 | 2 | For f(x) = x on (-π, π), the Fourier coefficients aₙ are | 0 | 1/n | π | 2/n
+NM.5 | 1 | LU decomposition writes a matrix as a product of | lower and upper triangular matrices | two diagonal matrices | two symmetric matrices | a matrix and its inverse
+NM.5 | 2 | In a QR decomposition, Q is | orthogonal | upper triangular | singular | diagonal
+EDS.1 | 1 | Accessing an array element by its index takes | O(1) | O(n) | O(log n) | O(n²)
+EDS.1 | 2 | Inserting at the beginning of an array of n elements takes | O(n) | O(1) | O(log n) | O(n log n)
+EDS.2 | 1 | Each node of a singly linked list stores | data and the next link | data only | two links only | an index
+EDS.2 | 2 | In a circular singly linked list, the last node points to | the first node | NULL | itself only | the middle node
+EDS.3 | 1 | A stack follows which order? | LIFO | FIFO | Random | Sorted
+EDS.3 | 2 | Which structure is used to check balanced parentheses? | Stack | Queue | Graph | Heap
+EDS.4 | 1 | Binary search needs the data to be | sorted | unsorted | unique only | stored in a linked list
+EDS.4 | 2 | After the first full pass of bubble sort (ascending), which element is in its final place? | The largest | The smallest | The middle one | None
+EDS.5 | 1 | Which traversal of a binary search tree gives sorted output? | Inorder | Preorder | Postorder | Level order
+EDS.5 | 2 | BFS of a graph uses a | queue | stack | heap | hash table
+DS.1 | 1 | Inserting a node at the head of a singly linked list takes | O(1) | O(n) | O(log n) | O(n²)
+DS.1 | 2 | A[10][20] starts at address 1000 with 0-based indexes, row-major order and 2-byte elements. The address of A[2][3] is | 1086 | 1043 | 1064 | 1046
+DS.1 | 3 | for(i=1;i<n;i*=2) for(j=0;j<n;j++) has time complexity | O(n log n) | O(n²) | O(n) | O(log n)
+DS.2 | 1 | Evaluate the postfix expression 5 3 + 2 * | 16 | 11 | 13 | 10
+DS.2 | 2 | A circular queue of array size n keeps one slot empty. It is full when | (rear+1) % n == front | rear == front | rear == n-1 | front == 0
+DS.2 | 3 | The postfix form of A + B * C is | ABC*+ | AB+C* | A+BC* | *+ABC
+DS.3 | 1 | The worst-case time of quick sort is | O(n²) | O(n log n) | O(n) | O(log n)
+DS.3 | 2 | Which sorting method is stable? | Merge sort | Heap sort | Quick sort (standard) | Selection sort (standard)
+DS.3 | 3 | Linear probing in hashing suffers from | primary clustering | infinite chains | memory leaks | negative keys
+DS.4 | 1 | The maximum number of nodes in a binary tree with 4 levels is | 15 | 16 | 8 | 7
+DS.4 | 2 | In an AVL tree, the balance factor of every node must be | -1, 0 or 1 | 0 only | 1 only | between -2 and 2
+DS.4 | 3 | Building a binary heap from n elements using heapify takes | O(n) | O(n log n) | O(log n) | O(n²)
+DS.5 | 1 | A spanning tree of a connected graph with n vertices has how many edges? | n-1 | n | n+1 | n(n-1)/2
+DS.5 | 2 | Dijkstra's algorithm may fail when the graph has | negative edge weights | cycles | more than 100 vertices | directed edges
+DS.5 | 3 | DFS on a graph stored as adjacency lists takes | O(V+E) | O(V²) always | O(E²) | O(V log V)
+COA.1 | 1 | In immediate addressing, the operand is | inside the instruction itself | in main memory | on the stack | in an I/O device
+COA.1 | 2 | Which register holds the address of the next instruction? | Program counter | Accumulator | Instruction register | Memory data register
+COA.2 | 1 | Booth's algorithm is used for | multiplication of signed numbers | division | floating point addition | memory access
+COA.2 | 2 | IEEE 754 single precision uses how many exponent bits? | 8 | 11 | 23 | 16
+COA.3 | 1 | Compared with hardwired control, microprogrammed control is generally | slower but more flexible | faster but less flexible | faster and more flexible | impossible to modify
+COA.3 | 2 | The ideal speedup of a k-stage pipeline for a very large number of instructions is | k | k² | 1/k | log k
+COA.4 | 1 | Which memory is the fastest? | CPU registers | Main memory | SSD | Cache L3
+COA.4 | 2 | Cache time 10 ns, memory time 100 ns, hit ratio 0.9. If a miss costs cache time plus memory time, average access time is | 20 ns | 19 ns | 55 ns | 100 ns
+COA.5 | 1 | DMA allows data transfer between I/O and memory | without the CPU handling each word | only through CPU registers | only during boot | without using memory
+COA.5 | 2 | In which I/O method does the CPU keep checking the device status? | Programmed I/O | Interrupt-driven I/O | DMA | Channel I/O
+DM.1 | 1 | A relation that is reflexive, symmetric and transitive is | an equivalence relation | a partial order | a function | a lattice
+DM.1 | 2 | How many subsets does a set with 5 elements have? | 32 | 25 | 10 | 5
+DM.2 | 1 | A function that is both one-one and onto is | bijective | only injective | only surjective | constant
+DM.2 | 2 | By De Morgan's law, (A·B)' equals | A' + B' | A'·B' | A + B | A·B
+DM.3 | 1 | p → q is false only when | p is true and q is false | p is false and q is true | both are false | both are true
+DM.3 | 2 | The negation of "for all x, P(x)" is | there exists x such that not P(x) | for all x, not P(x) | there exists x such that P(x) | no x exists
+DM.4 | 1 | By Lagrange's theorem, the order of a subgroup | divides the order of the finite group | equals the order of the group | is always prime | is greater than the group's order
+DM.4 | 2 | Which property is NOT required of every group? | Commutativity | Associativity | Identity element | Inverse elements
+DM.5 | 1 | A connected graph has an Euler circuit if and only if every vertex has | even degree | odd degree | degree 2 | degree 1
+DM.5 | 2 | A connected planar graph has 6 vertices and 9 edges. How many faces does it have? | 5 | 3 | 4 | 6
+PY.1 | 1 | In Python, 7 // 2 gives | 3 | 3.5 | 4 | 1
+PY.1 | 2 | type(3 / 1) in Python 3 is | float | int | str | complex
+PY.2 | 1 | Which keyword skips to the next loop iteration? | continue | break | pass | return
+PY.2 | 2 | A loop's else block in Python runs when the loop | ends without break | hits break | raises an error | has zero indentation
+PY.3 | 1 | For s = 'python', s[1:4] is | yth | pyt | ytho | tho
+PY.3 | 2 | Which of these is immutable? | tuple | list | dict | set
+PY.4 | 1 | Which mode opens a file for appending? | 'a' | 'r' | 'w' | 'x'
+PY.4 | 2 | f.seek(0) does what? | Moves the file pointer to the start | Closes the file | Deletes the content | Reads one line
+PY.5 | 1 | Which library provides the DataFrame? | pandas | tkinter | matplotlib | os
+PY.5 | 2 | np.array([1,2,3]) * 2 gives | [2 4 6] | [1 2 3 1 2 3] | 12 | An error
+CYB.1 | 1 | Tricking people into revealing confidential information is | social engineering | encryption | firewalling | load balancing
+CYB.1 | 2 | A network of compromised computers controlled by an attacker is a | botnet | intranet | VPN | honeypot
+CYB.2 | 1 | Which is the safest practice on public Wi-Fi? | Use a VPN and HTTPS sites | Turn off the screen lock | Share the hotspot password | Disable updates
+CYB.2 | 2 | Phishing done through SMS is called | smishing | vishing | pharming | spoofing
+CYB.3 | 1 | Which malware spreads by itself without a host file? | Worm | Virus | Trojan | Adware
+CYB.3 | 2 | The best defence against SQL injection is | parameterised queries | longer table names | hiding the login page | using GET requests
+CYB.4 | 1 | The documented record of who handled evidence is the | chain of custody | chain of command | hash table | audit committee
+CYB.4 | 2 | Forensic experts hash a disk image to | prove it has not been altered | make it smaller | encrypt it | delete malware
+CYB.5 | 1 | The main Indian law for cybercrime and electronic commerce is the | Information Technology Act, 2000 | Companies Act, 2013 | Patents Act, 1970 | Consumer Protection Act, 2019
+CYB.5 | 2 | Source code of a program is normally protected by | copyright | trademark | geographical indication | industrial design
+OS.1 | 1 | The interface between a user program and the kernel is a | system call | compiler | device driver | shell script
+OS.1 | 2 | In a microkernel, most OS services run in | user space | the BIOS | kernel space | the CPU cache
+OS.2 | 1 | A semaphore initialised to 1 is mainly used for | mutual exclusion | paging | disk scheduling | deadlock detection
+OS.2 | 2 | Which is NOT a requirement of a critical section solution? | Strict alternation | Mutual exclusion | Progress | Bounded waiting
+OS.2 | 3 | A counting semaphore starts at 7. After 10 P and 4 V operations its value is | 1 | 3 | 7 | -3
+OS.3 | 1 | Which is NOT one of the four necessary conditions for deadlock? | Preemption allowed | Mutual exclusion | Hold and wait | Circular wait
+OS.3 | 2 | Processes with bursts 6, 2 and 4 all arrive at time 0. The average waiting time under SJF is | 2.67 | 4.67 | 4 | 3.33
+OS.3 | 3 | 3 processes each need up to 3 units of one resource type. The minimum number of units that guarantees no deadlock is | 7 | 6 | 9 | 8
+OS.4 | 1 | Paging removes | external fragmentation | internal fragmentation | thrashing | page faults
+OS.4 | 2 | With 4 KB pages, how many bits is the page offset? | 12 | 10 | 14 | 4
+OS.4 | 3 | Belady's anomaly can occur in | FIFO page replacement | LRU page replacement | optimal page replacement | any stack algorithm
+OS.5 | 1 | SSTF disk scheduling picks the request | nearest to the current head position | that arrived first | farthest from the head | on track 0
+OS.5 | 2 | Which RAID level is striping with no redundancy? | RAID 0 | RAID 1 | RAID 5 | RAID 6
+TOC.1 | 1 | Every NFA can be converted to | an equivalent DFA | only a PDA | only a Turing machine | nothing equivalent
+TOC.1 | 2 | The minimum number of DFA states for binary strings ending in 01 is | 3 | 2 | 4 | 5
+TOC.2 | 1 | Which language is NOT regular? | { aⁿbⁿ : n ≥ 0 } | a*b* | (ab)* | strings of even length
+TOC.2 | 2 | The pumping lemma for regular languages is used to prove that a language is | not regular | regular | finite | decidable
+TOC.3 | 1 | In Chomsky normal form, productions look like | A → BC or A → a | A → aB only | A → aBC only | aA → b
+TOC.3 | 2 | A grammar is ambiguous if some string has | more than one leftmost derivation | no derivation | a very long derivation | only one parse tree
+TOC.4 | 1 | A pushdown automaton is a finite automaton with a | stack | queue | random access memory | second input tape
+TOC.4 | 2 | Context-free languages are NOT closed under | intersection | union | concatenation | Kleene star
+TOC.5 | 1 | The halting problem is | undecidable | decidable in linear time | regular | context-free
+TOC.5 | 2 | If a language and its complement are both recursively enumerable, the language is | recursive | not recursive | always regular | always finite
+JAVA.1 | 1 | Which feature lets a subclass provide its own version of a parent method? | Method overriding | Method overloading | Encapsulation | Constructor chaining
+JAVA.1 | 2 | A Java class can | extend one class and implement many interfaces | extend many classes | implement only one interface | extend an interface
+JAVA.2 | 1 | Which block normally runs whether or not an exception occurs? | finally | catch | throw | try
+JAVA.2 | 2 | Which keyword restricts a method to one thread at a time per object? | synchronized | volatile | static | transient
+JAVA.3 | 1 | A functional interface has exactly | one abstract method | one default method | two abstract methods | no methods
+JAVA.3 | 2 | List.of(1,2,3,4).stream().filter(x -> x%2==0).count() returns | 2 | 4 | 6 | 1
+JAVA.4 | 1 | Which collection does not allow duplicates? | HashSet | ArrayList | LinkedList | Vector
+JAVA.4 | 2 | Which map keeps its keys sorted? | TreeMap | HashMap | LinkedHashMap | Hashtable
+JAVA.5 | 1 | In Spring, objects receiving what they need from the container is called | dependency injection | method overloading | garbage collection | serialization
+JAVA.5 | 2 | Which annotation marks a Spring REST controller? | @RestController | @Entity | @Repository | @Override
+DBMS.1 | 1 | A minimal super key is called a | candidate key | foreign key | composite attribute | weak key
+DBMS.1 | 2 | Changing the physical storage without changing the logical schema is | physical data independence | logical data independence | view independence | referential integrity
+DBMS.2 | 1 | Which clause filters groups after GROUP BY? | HAVING | WHERE | ORDER BY | DISTINCT
+DBMS.2 | 2 | Which join keeps all rows of the left table? | LEFT OUTER JOIN | INNER JOIN | CROSS JOIN | NATURAL JOIN
+DBMS.2 | 3 | A column has values 10, NULL and 20. What does AVG(column) return? | 15 | 10 | NULL | 30
+DBMS.3 | 1 | A relation with only atomic values is at least in | 1NF | 2NF | 3NF | BCNF
+DBMS.3 | 2 | R(A,B,C) has A→B and B→C. The highest normal form of R is | 2NF | 1NF | 3NF | BCNF
+DBMS.3 | 3 | R(A,B,C,D) has AB→C and C→D. The closure of AB is | {A,B,C,D} | {A,B} | {A,B,C} | {C,D}
+DBMS.4 | 1 | The A in ACID stands for | Atomicity | Accuracy | Availability | Authentication
+DBMS.4 | 2 | A schedule is conflict serializable if its precedence graph | has no cycle | has a cycle | is complete | has no edges at all, always
+DBMS.4 | 3 | T2 reads a value written by T1 and commits before T1 commits. The schedule is | irrecoverable | strict | cascadeless | serial
+DBMS.5 | 1 | In two-phase locking, after releasing its first lock a transaction | cannot acquire new locks | must acquire more locks | must abort | restarts
+DBMS.5 | 2 | Basic timestamp ordering guarantees freedom from | deadlock | cascading rollback | all aborts | starvation
+WT.1 | 1 | Which HTML element creates a hyperlink? | <a> | <link> | <href> | <url>
+WT.1 | 2 | Which XML parser builds the whole document tree in memory? | DOM | SAX | DTD | CSS
+WT.2 | 1 | From the content outwards, the CSS box model order is | padding, border, margin | margin, border, padding | border, padding, margin | padding, margin, border
+WT.2 | 2 | Which rule applies styles by screen width? | @media | @import | @font-face | @keyframes
+WT.3 | 1 | Which method selects an element by its id? | document.getElementById() | document.getId() | window.element() | document.find()
+WT.3 | 2 | In JavaScript, '5' === 5 evaluates to | false | true | undefined | an error
+WT.4 | 1 | In a REST API, which HTTP method normally creates a resource? | POST | GET | DELETE | HEAD
+WT.4 | 2 | MongoDB stores records as | BSON documents | fixed rows | XML tables | spreadsheets
+WT.5 | 1 | Which servlet method is called only once when it is loaded? | init() | service() | doGet() | doPost()
+WT.5 | 2 | HTTP is stateless, so a servlet remembers a user with | sessions and cookies | CSS | the DTD | the compiler
+DAA.1 | 1 | T(n) = 2T(n/2) + n solves to | Θ(n log n) | Θ(n) | Θ(n²) | Θ(log n)
+DAA.1 | 2 | The lower bound for comparison-based sorting is | Ω(n log n) | Ω(n) | Ω(n²) | Ω(log n)
+DAA.2 | 1 | The root of a red-black tree is always | black | red | a leaf | either colour
+DAA.2 | 2 | The time to search a string of length m in a trie is about | O(m) | O(n log n) | O(m²) | O(2^m)
+DAA.3 | 1 | Which knapsack problem is solved optimally by a greedy method? | Fractional knapsack | 0/1 knapsack | Both | Neither
+DAA.3 | 2 | Which algorithm finds shortest paths even with negative edges (no negative cycle)? | Bellman-Ford | Dijkstra | Prim | Kruskal
+DAA.4 | 1 | Dynamic programming is useful when a problem has | overlapping subproblems and optimal substructure | no repeated subproblems | only one input | random inputs
+DAA.4 | 2 | Floyd-Warshall runs in | O(V³) | O(V²) | O(V+E) | O(E log V)
+DAA.4 | 3 | The longest common subsequence of ABCBDAB and BDCABA has length | 4 | 3 | 5 | 6
+DAA.5 | 1 | KMP string matching runs in | O(n+m) | O(nm) always | O(n²) | O(2ⁿ)
+DAA.5 | 2 | If any NP-complete problem is solved in polynomial time, then | P = NP | P ≠ NP | NP is empty | all problems become linear
+DA.1 | 1 | Which is unstructured data? | A video file | A SQL table | A CSV of marks | A spreadsheet of fees
+DA.1 | 2 | The first phase of the data analytics lifecycle is | discovery | model building | operationalize | data visualization
+DA.2 | 1 | PCA is mainly used for | reducing the number of dimensions | labelling data | encrypting data | sorting records
+DA.2 | 2 | Predicting a continuous value from inputs is | regression | classification | clustering | association
+DA.3 | 1 | A Bloom filter can give | false positives but not false negatives | false negatives but not false positives | both kinds of error | no errors
+DA.3 | 2 | Stream mining usually relies on approximate answers because | the full stream cannot be stored | streams are always small | exact answers are illegal | streams have no order
+DA.4 | 1 | The Apriori algorithm finds | frequent itemsets | shortest paths | eigenvectors | spelling errors
+DA.4 | 2 | The confidence of the rule X→Y is | support(X∪Y)/support(X) | support(X)/support(Y) | support(X)·support(Y) | support(Y)
+DA.5 | 1 | HDFS is the ____ layer of Hadoop | storage | visualization | query language | scheduling only
+DA.5 | 2 | In MapReduce, grouping of values by key happens between map and reduce in the | shuffle and sort step | commit step | compile step | bootstrap step
+ML.1 | 1 | Predicting whether an email is spam is a | classification task | clustering task | regression task | dimensionality reduction task
+ML.1 | 2 | A model does very well on training data but badly on new data. This is | overfitting | underfitting | regularization | normalization
+ML.2 | 1 | Logistic regression outputs | a probability between 0 and 1 | any real number | a cluster label only | a decision tree
+ML.2 | 2 | Naive Bayes assumes that features are | conditionally independent given the class | always correlated | normally equal | all numeric
+ML.3 | 1 | ID3 picks the attribute with the highest | information gain | entropy after the split | number of values | alphabetical order
+ML.3 | 2 | The entropy of a set with 50% positive and 50% negative examples is | 1 bit | 0 bits | 0.5 bits | 2 bits
+ML.4 | 1 | Backpropagation computes | gradients of the loss for the weights | the training labels | the number of layers | the test accuracy
+ML.4 | 2 | A single-layer perceptron cannot learn | XOR | AND | OR | NOT
+ML.5 | 1 | In a genetic algorithm, combining two parents to make a child is | crossover | mutation | selection | elitism
+ML.5 | 2 | In Q-learning, the discount factor γ controls | how much future rewards matter | the learning dataset size | the number of states | the colour of the graph
+SE.1 | 1 | Which model is best known for its explicit risk analysis in every cycle? | Spiral model | Waterfall model | Big bang model | V model
+SE.1 | 2 | The waterfall model suits projects where requirements are | clear and stable | unknown | changing daily | undocumented
+SE.2 | 1 | SRS stands for | Software Requirements Specification | System Runtime Script | Software Review Standard | Source Release Schedule
+SE.2 | 2 | In a data flow diagram, a circle or bubble represents a | process | data store | external entity | decision
+SE.3 | 1 | Good software design aims for | high cohesion and low coupling | low cohesion and high coupling | high cohesion and high coupling | low cohesion and low coupling
+SE.3 | 2 | A flow graph has 9 edges and 7 nodes in one connected component. Its cyclomatic complexity is | 4 | 2 | 16 | 3
+SE.4 | 1 | Re-running old tests after a code change is | regression testing | alpha testing | stress testing | unit testing
+SE.4 | 2 | A dummy module that replaces a called lower-level module is a | stub | driver | fixture | mockup
+SE.5 | 1 | COCOMO is used to estimate | effort and cost | UI colours | network speed | memory leaks
+SE.5 | 2 | Changing software to work on a new operating system is | adaptive maintenance | corrective maintenance | perfective maintenance | preventive maintenance
+CD.1 | 1 | Lexical analysis outputs a stream of | tokens | parse trees | machine code | quadruples
+CD.1 | 2 | LEX generates a | lexical analyzer | parser | linker | loader
+CD.2 | 1 | LL(1) is a | top-down parser | bottom-up parser | lexical analyzer | code optimizer
+CD.2 | 2 | Which is the most powerful of these parsers? | Canonical LR(1) | SLR(1) | LALR(1) | LR(0)
+CD.3 | 1 | A three-address statement has at most | one operator on the right side | three operators | no operands | two assignments
+CD.3 | 2 | An attribute computed only from the children of a node is | synthesized | inherited | circular | static
+CD.4 | 1 | The symbol table stores | information about identifiers | only machine code | only comments | parse errors only
+CD.4 | 2 | The activation record of a function call is normally kept on the | runtime stack | code segment | symbol file | cache
+CD.5 | 1 | Moving a computation whose value never changes out of a loop is | loop-invariant code motion | strength reduction | loop unrolling | constant folding
+CD.5 | 2 | A DAG of a basic block mainly helps to find | common subexpressions | syntax errors | unused files | tokens
+CN.1 | 1 | How many layers does the OSI model have? | 7 | 4 | 5 | 6
+CN.1 | 2 | A router mainly works at the | network layer | data link layer | physical layer | session layer
+CN.2 | 1 | CRC is used for | error detection | routing | encryption | flow control
+CN.2 | 2 | With an m-bit sequence number, the maximum Go-Back-N sender window is | 2^m - 1 | 2^m | 2^(m-1) | m
+CN.3 | 1 | Which protocol finds the MAC address for an IP address? | ARP | DNS | DHCP | ICMP
+CN.3 | 2 | How many usable host addresses does a /26 IPv4 subnet have? | 62 | 64 | 30 | 126
+CN.3 | 3 | Which address is the network address of 192.168.10.77/27? | 192.168.10.64 | 192.168.10.32 | 192.168.10.96 | 192.168.10.0
+CN.4 | 1 | How many segments are exchanged in TCP connection setup? | 3 | 2 | 4 | 1
+CN.4 | 2 | During TCP slow start, the congestion window | roughly doubles every RTT | grows by 1 every RTT | stays constant | halves every RTT
+CN.5 | 1 | DNS translates | domain names to IP addresses | IP to MAC addresses | HTTP to HTTPS | ports to processes
+CN.5 | 2 | Which protocol is used to send mail between servers? | SMTP | POP3 | IMAP | FTP
+AI.1 | 1 | In PEAS, the letter P stands for | Performance measure | Program | Perception | Probability
+AI.1 | 2 | Chess without a clock is an environment that is | fully observable and deterministic | partially observable | stochastic | continuous
+AI.2 | 1 | A* chooses the node with the lowest | g(n) + h(n) | h(n) only | g(n) only | depth
+AI.2 | 2 | A* tree search is optimal if the heuristic is | admissible | negative | larger than the true cost | random
+AI.3 | 1 | Forward chaining starts from | known facts | the goal | a random rule | the negated goal
+AI.3 | 2 | Resolution proves a statement by | deriving a contradiction from its negation | testing all examples | drawing a graph | guessing
+AI.4 | 1 | A Bayesian network is a | directed acyclic graph | cyclic graph | sorted list | binary heap
+AI.4 | 2 | In fuzzy logic, the usual AND of memberships 0.3 and 0.8 is | 0.3 | 0.8 | 0.24 | 1.1
+AI.5 | 1 | Splitting text into words is | tokenization | translation | clustering | rendering
+AI.5 | 2 | Explainable AI mainly aims to | show why a model gave its output | make models larger | remove training data | speed up hardware
+CC.1 | 1 | Automatically adding resources when load rises is | elasticity | latency | encryption | caching
+CC.1 | 2 | Which is an essential characteristic of cloud computing? | On-demand self-service | Buying servers in advance | Single-user access only | No network needed
+CC.2 | 1 | Software that creates and runs virtual machines is a | hypervisor | compiler | browser | router
+CC.2 | 2 | A Type 1 hypervisor runs | directly on the hardware | inside a browser | on top of a host OS | inside a container
+CC.3 | 1 | Gmail used in a browser is an example of | SaaS | PaaS | IaaS | on-premises software
+CC.3 | 2 | A company keeps sensitive data on its private cloud and uses public cloud for peak load. This is a | hybrid cloud | community cloud | public cloud | personal cloud
+CC.4 | 1 | IAM controls | who can access which resources | the CPU clock speed | the cable type | the screen resolution
+CC.4 | 2 | Giving a user only the permissions they need is the principle of | least privilege | open access | shared root | full trust
+CC.5 | 1 | OpenStack is a | platform for building clouds | programming language | web browser | database query language
+CC.5 | 2 | Google App Engine is mainly offered as | PaaS | IaaS | on-premises hardware | a desktop app
+CNS.1 | 1 | Caesar cipher with shift 3 encrypts A as | D | C | X | B
+CNS.1 | 2 | The effective key length of DES is | 56 bits | 64 bits | 128 bits | 48 bits
+CNS.2 | 1 | The security of RSA depends on the difficulty of | factoring large numbers | sorting numbers | matrix addition | finding prime number 2
+CNS.2 | 2 | In RSA with p = 3 and q = 11, φ(n) is | 20 | 33 | 14 | 30
+CNS.3 | 1 | A digital signature is created with the sender's | private key | public key | receiver's public key | shared password
+CNS.3 | 2 | SHA-256 produces a digest of | 256 bits | 128 bits | 512 bits | a size that depends on the message
+CNS.4 | 1 | Diffie-Hellman is used to | agree on a shared secret key | sign documents | hash passwords | compress files
+CNS.4 | 2 | X.509 is a standard for | public key certificates | email format | block ciphers | firewalls
+CNS.5 | 1 | IPsec works mainly at the | network layer | application layer | physical layer | presentation layer
+CNS.5 | 2 | An IDS differs from a firewall because it mainly | detects and reports suspicious activity | assigns IP addresses | encrypts disks | translates domain names
+GX.1 | 1 | A price rises 20% and then falls 20%. The net change is | 4% decrease | no change | 4% increase | 2% decrease
+GX.1 | 2 | A does a job in 10 days and B in 15 days. Together they take | 6 days | 12.5 days | 5 days | 8 days
+GX.2 | 1 | Choose the correct sentence. | Neither of the boys has finished. | Neither of the boys have finished. | Neither of the boy has finished. | Neither of the boys having finished.
+GX.2 | 2 | All cats are animals. Some animals are black. Which follows for certain? | None of the other options | Some cats are black | All black things are cats | No cat is black
+GX.3 | 1 | A 8-to-1 multiplexer needs how many select lines? | 3 | 8 | 2 | 4
+GX.3 | 2 | The 4-bit two's complement of 0110 is | 1010 | 1001 | 1110 | 0111
+GX.4 | 1 | How many flip-flops does a mod-16 counter need? | 4 | 16 | 8 | 5
+GX.4 | 2 | A JK flip-flop with J = K = 1 on a clock edge will | toggle | reset | set | hold
+GX.5 | 1 | A fair coin is tossed twice. The probability of at least one head is | 3/4 | 1/2 | 1/4 | 1
+GX.5 | 2 | For a Poisson distribution with mean 4, the variance is | 4 | 2 | 16 | 8
+SK.1 | 1 | Which command saves staged changes to the local repository? | git commit | git push | git add | git clone
+SK.1 | 2 | A pull request is used to | propose and review changes before merging | download Git | delete a repository | undo every commit
+SK.2 | 1 | Data that a React component manages itself and can change is | state | props | JSX | a route
+SK.2 | 2 | Which hook runs side effects such as data fetching? | useEffect | useState | useRef | useMemo
+SK.3 | 1 | Passwords should be stored as | salted hashes | plain text | Base64 text | encrypted cookies
+SK.3 | 2 | Which status code means the user is not authenticated? | 401 | 200 | 404 | 500
+SK.4 | 1 | Which Excel tool summarises data by category without formulas? | PivotTable | Merge cells | Freeze panes | Wrap text
+SK.4 | 2 | =SUMIF(A2:A9,"CSE",B2:B9) does what? | Adds B values where A is CSE | Counts CSE in A | Adds all of A | Joins text
+SK.5 | 1 | Which measure is least affected by an extreme outlier? | Median | Mean | Range | Variance
+SK.5 | 2 | A p-value of 0.01 at a 5% significance level means you | reject the null hypothesis | accept the null hypothesis | need no data | proved the result with certainty
+SK.6 | 1 | Which pandas call shows the count of missing values per column? | df.isnull().sum() | df.count_missing() | df.nulls | df.head()
+SK.6 | 2 | df.groupby('branch')['marks'].mean() returns | average marks per branch | the total of all marks | the highest marks | a list of branches
+SK.7 | 1 | The best chart for a trend over time is usually a | line chart | pie chart | word cloud | scatter of names
+SK.7 | 2 | Bar charts should normally start their value axis at | zero | the smallest value | the average | one hundred
+SK.8 | 1 | In RAG, the model is given | retrieved documents along with the question | more GPUs | a new keyboard | only random text
+SK.8 | 2 | Embeddings represent text as | numeric vectors | images | SQL tables | passwords
+SK.9 | 1 | API keys for a deployed app should be kept in | environment variables | the public repository | the page HTML | the file name
+SK.9 | 2 | Checking a live model's accuracy over time helps detect | data drift | syntax errors | screen size | file names
+SK.10 | 1 | Which command lists files in a Linux directory? | ls | cd | pwd | rm
+SK.10 | 2 | chmod 755 file gives the owner | read, write and execute | read only | write only | no permission
+SK.11 | 1 | A Docker container is a running instance of | an image | a kernel | a virtual disk | a repository
+SK.11 | 2 | To keep data after a container is removed, use a | volume | tag | port | label
+SK.12 | 1 | CI mainly means | building and testing every change automatically | deploying once a year | writing code without tests | copying files by hand
+SK.12 | 2 | If an automated test fails, a good pipeline should | stop the release | release anyway | delete the test | skip the build
+SK.13 | 1 | XSS lets an attacker | run scripts in another user's browser | crash the CPU | read router settings only | change the domain name
+SK.13 | 2 | CSRF attacks are commonly prevented with | anti-CSRF tokens | longer URLs | larger images | faster servers
+SK.14 | 1 | Finding a pair with a given sum in a sorted array is best done with | two pointers | recursion on all subsets | bubble sort | DFS
+SK.14 | 2 | Longest substring without repeating characters is a classic | sliding window problem | union-find problem | topological sort problem | bit reversal problem
+SK.15 | 1 | The strongest project line on a resume shows | what you built and its measurable result | only the tool names | the file size | a copied description
+SK.15 | 2 | The first thing a README should explain is | what the project does and how to run it | your hobbies | every commit | the licence history
+M1.1 | 1 | By the Cayley-Hamilton theorem, every square matrix satisfies its own | characteristic equation | transpose | inverse | rank equation
+M1.1 | 2 | The sum of the eigenvalues of a matrix equals its | trace | determinant | rank | order
+M1.2 | 1 | The nth derivative of e^(ax) is | aⁿ e^(ax) | n a e^(ax) | a e^(nx) | n! e^(ax)
+M1.2 | 2 | Leibnitz theorem gives the nth derivative of | a product of two functions | a quotient only | an inverse function | a constant
+M1.3 | 1 | Lagrange multipliers are used to find extrema of a function | under a given condition | without any variables | only at the origin | with no derivatives
+M1.3 | 2 | At a stationary point with r = f_xx, s = f_xy, t = f_yy, there is a minimum when | rt − s² > 0 and r > 0 | rt − s² > 0 and r < 0 | rt − s² < 0 | rt − s² = 0
+M1.4 | 1 | Γ(n+1) equals | n Γ(n) | (n+1) Γ(n) | Γ(n)/n | n² Γ(n)
+M1.4 | 2 | The value of Γ(1/2) is | √π | π | 1/2 | 2π
+M1.5 | 1 | A vector field F is irrotational when | curl F = 0 | div F = 0 | F = 0 | grad F = 0
+M1.5 | 2 | Gauss divergence theorem connects a surface integral with a | volume integral | line integral | single integral | contour integral
+M2.1 | 1 | The complementary function of y'' − 3y' + 2y = 0 is | c₁eˣ + c₂e²ˣ | c₁e⁻ˣ + c₂e⁻²ˣ | (c₁ + c₂x)eˣ | c₁cos x + c₂sin x
+M2.1 | 2 | A Cauchy-Euler equation becomes one with constant coefficients by putting | x = eᶻ | x = z² | y = eᶻ | x = 1/z
+M2.2 | 1 | The Laplace transform of 1 is | 1/s | s | 1/s² | 1
+M2.2 | 2 | The Laplace transform of e^(at) f(t) is | F(s − a) | F(s + a) | e^(as) F(s) | F(s)/a
+M2.3 | 1 | The series Σ 1/nᵖ converges when | p > 1 | p = 1 | p < 1 | p = 0
+M2.3 | 2 | The Fourier series of an odd function on (−π, π) contains only | sine terms | cosine terms | a constant | sine and cosine terms
+M2.4 | 1 | For f(z) = u + iv, the Cauchy-Riemann equations are | u_x = v_y and u_y = −v_x | u_x = −v_y and u_y = v_x | u_x = v_x and u_y = v_y | u_x = u_y and v_x = v_y
+M2.4 | 2 | A function u(x, y) is harmonic when | u_xx + u_yy = 0 | u_x + u_y = 0 | u_xx = u_yy | u_xy = 0
+M2.5 | 1 | If f(z) is analytic inside and on a closed curve C, then ∮ f(z) dz equals | 0 | 2πi | 1 | f(0)
+M2.5 | 2 | By the residue theorem, ∮ f(z) dz equals | 2πi × sum of residues inside C | πi × sum of residues | sum of residues only | 0 always
+M3.1 | 1 | For the Lagrange equation Pp + Qq = R, the auxiliary equations are | dx/P = dy/Q = dz/R | dx/Q = dy/P = dz/R | P dx = Q dy = R dz | dx/R = dy/P = dz/Q
+M3.1 | 2 | Charpit's method is used to solve | non-linear first order PDEs | only ordinary equations | algebraic equations | second order linear ODEs
+M3.2 | 1 | The one dimensional wave equation is | u_tt = c² u_xx | u_t = c² u_xx | u_xx + u_yy = 0 | u_t = c u_x²
+M3.2 | 2 | In separation of variables for u(x, t) we assume u equals | X(x) · T(t) | X(x) + T(t) + xt | X(x) / t² | X(t) − T(x)
+M3.3 | 1 | The two regression lines always cross at the point | (mean of x, mean of y) | (0, 0) | (median, mode) | (variance of x, variance of y)
+M3.3 | 2 | The correlation coefficient always lies between | −1 and 1 | 0 and 1 | −∞ and ∞ | 0 and 100
+M3.4 | 1 | The Newton-Raphson formula is xₙ₊₁ = | xₙ − f(xₙ)/f'(xₙ) | xₙ + f(xₙ)/f'(xₙ) | xₙ − f'(xₙ)/f(xₙ) | xₙ · f(xₙ)
+M3.4 | 2 | The bisection method needs a starting interval [a, b] where | f(a) and f(b) have opposite signs | f(a) = f(b) | both are positive | f'(a) = 0
+M3.5 | 1 | Simpson's 1/3 rule needs the number of intervals to be | even | odd | a multiple of 3 only | prime
+M3.5 | 2 | Gauss-Seidel usually converges faster than Jacobi because it | uses new values as soon as they are found | needs no starting value | uses determinants | solves only two equations
+M4.1 | 1 | Eliminating the arbitrary constants from z = ax + by + ab gives | z = px + qy + pq | z = px − qy | z = pq | z = p + q
+M4.1 | 2 | The complementary function of (D² − 3DD' + 2D'²)z = 0 is | f₁(y + x) + f₂(y + 2x) | f₁(y − x) + f₂(y − 2x) | f₁(x) + f₂(y) | f₁(y + 3x)
+M4.2 | 1 | The equation A u_xx + B u_xy + C u_yy + … = 0 is parabolic when | B² − 4AC = 0 | B² − 4AC > 0 | B² − 4AC < 0 | A = C
+M4.2 | 2 | The one dimensional heat equation u_t = c² u_xx is | parabolic | elliptic | hyperbolic | not a PDE
+M4.3 | 1 | For a normal curve the moment coefficient of kurtosis β₂ is | 3 | 0 | 1 | 2
+M4.3 | 2 | If the regression coefficients are 0.8 and 0.2, the correlation coefficient is | 0.4 | 0.16 | 1.0 | 0.5
+M4.4 | 1 | For a Poisson distribution the mean and variance are | equal | always 0 and 1 | opposite in sign | never defined
+M4.4 | 2 | The mean and variance of a binomial distribution B(n, p) are | np and npq | npq and np | n and p | np and np²
+M4.5 | 1 | Student's t test is mainly used when the sample is | small and the population variance is unknown | larger than 1000 | not numeric | the whole population
+M4.5 | 2 | A p chart in quality control watches the | fraction of defective items | average length | range of samples | number of workers
+M5.1 | 1 | The Z transform of the unit impulse δ(n) is | 1 | z | 0 | 1/z
+M5.1 | 2 | The Z transform of aⁿ (n ≥ 0) is | z/(z − a) | a/(z − a) | z/(z + a) | 1/(z − 1)
+M5.2 | 1 | The area under any probability density curve is | 1 | 0 | 0.5 | equal to the mean
+M5.2 | 2 | The exponential distribution with rate λ has mean | 1/λ | λ | λ² | e^λ
+M5.3 | 1 | Which method solves dy/dx = f(x, y) numerically? | Runge-Kutta | Bisection | Regula falsi | Cramer's rule
+M5.3 | 2 | The trapezoidal rule replaces the curve between two points with a | straight line | parabola | circle | cubic
+M5.4 | 1 | Rejecting a true null hypothesis is called | Type I error | Type II error | power | sampling error
+M5.4 | 2 | ANOVA compares the | means of three or more groups | medians of one group | correlation of two variables | mode of a sample
+M5.5 | 1 | Dividing the plots into similar groups before giving treatments is called a | randomised block design | census | control chart | regression design
+M5.5 | 2 | A Latin square with 4 treatments needs how many plots? | 16 | 4 | 8 | 12
+PHY.1 | 1 | The de Broglie wavelength of a particle is | h/p | hp | p/h | h/c
+PHY.1 | 2 | The energy of a particle in a one dimensional box is proportional to | n² | n | 1/n | √n
+PHY.2 | 1 | Maxwell added which term to Ampere's law? | Displacement current | Magnetic charge | Resistance | Skin depth
+PHY.2 | 2 | The Poynting vector gives the | energy flow per unit area per unit time | charge density | magnetic flux | electric potential
+PHY.3 | 1 | In reflected light the centre of Newton's rings is dark because of | a path change of λ/2 on reflection | no light entering | total internal reflection | polarisation
+PHY.3 | 2 | The resolving power of a grating increases when | the number of lines increases | the slit gets dirty | wavelength is ignored | the order is zero
+PHY.4 | 1 | The numerical aperture of a fibre with core n₁ and cladding n₂ is | √(n₁² − n₂²) | n₁ + n₂ | n₁/n₂ | n₁² + n₂²
+PHY.4 | 2 | Laser action needs | population inversion | equal refractive indices | a zero electric field | thermal equilibrium
+PHY.5 | 1 | A superconductor pushes out magnetic flux. This is the | Meissner effect | Hall effect | Compton effect | Raman effect
+PHY.5 | 2 | Making nano-particles by breaking bulk material into small pieces is the | top down method | bottom up method | sol method only | critical method
+CHEM.1 | 1 | The bond order of O₂ by molecular orbital theory is | 2 | 1 | 3 | 2.5
+CHEM.1 | 2 | Graphite conducts electricity because each carbon has | a free delocalised electron | four single bonds | no bonds | a positive ion
+CHEM.2 | 1 | IR spectroscopy mainly tells us about | functional groups | atomic mass | nuclear charge | colour only
+CHEM.2 | 2 | Two non-superimposable mirror images are called | enantiomers | diastereomers | conformers | isotopes
+CHEM.3 | 1 | In galvanic corrosion the metal that corrodes is the | anode | cathode | electrolyte | insulator
+CHEM.3 | 2 | Gypsum is added to cement to | slow down the setting | make it green | increase corrosion | remove water
+CHEM.4 | 1 | Temporary hardness of water is due to | bicarbonates of Ca and Mg | sodium chloride | dissolved oxygen | sulphates of Ca only
+CHEM.4 | 2 | A bomb calorimeter measures the | calorific value of a fuel | hardness of water | pH of acid | viscosity of oil
+CHEM.5 | 1 | Bakelite is an example of a | thermosetting polymer | thermoplastic | natural fibre | elastomer
+CHEM.5 | 2 | A Grignard reagent has the general formula | RMgX | RCOOH | R₂O | RNH₂
+ACHEM.1 | 1 | Doping silicon with phosphorus gives | an n-type semiconductor | a p-type semiconductor | an insulator | a superconductor
+ACHEM.1 | 2 | The conducting tracks on a printed circuit board are usually made of | copper | glass | silicon dioxide | epoxy
+ACHEM.2 | 1 | During discharge of a lithium ion battery, lithium ions move | from anode to cathode | from cathode to anode | out of the cell | nowhere
+ACHEM.2 | 2 | Compared with a battery, a supercapacitor has | higher power density | higher energy density | no electrodes | a chemical fuel supply
+ACHEM.3 | 1 | A biosensor joins a biological element with a | transducer | battery only | printer | polymer bottle
+ACHEM.3 | 2 | A passive RFID tag gets its power from | the reader's radio waves | a mains plug | solar cells only | a fuel cell
+ACHEM.4 | 1 | Graphene is | a single layer of carbon atoms | a metal alloy | a liquid crystal | a polymer of silicon
+ACHEM.4 | 2 | A shape memory alloy returns to its old shape when it is | heated | painted | weighed | kept in the dark
+ACHEM.5 | 1 | RoHS limits the use of | hazardous substances in electronics | paper in offices | water in factories | plastic bags in shops
+ACHEM.5 | 2 | The first principle of green chemistry is to | prevent waste | use more solvent | increase temperature | recycle later
+PPS.1 | 1 | A diagram that shows the steps of an algorithm is a | flowchart | compiler | keyword | header file
+PPS.1 | 2 | Which storage class keeps a local variable's value between function calls? | static | auto | register | goto
+PPS.2 | 1 | In C, 7 / 2 with integers gives | 3 | 3.5 | 4 | 1
+PPS.2 | 2 | If break is left out of a switch case, control | continues into the next case | stops the program | gives an error | goes back to the first case
+PPS.3 | 1 | Which loop always runs its body at least once? | do while | while | for | none of them
+PPS.3 | 2 | The size of a union equals the size of its | largest member | smallest member | first member | members added together
+PPS.4 | 1 | Binary search needs the array to be | sorted | empty | of characters | of odd length
+PPS.4 | 2 | A recursive function without a base case will | keep calling until the stack overflows | return zero | not compile | run once
+PPS.5 | 1 | Which function sets the allocated memory to zero? | calloc | malloc | free | fopen
+PPS.5 | 2 | If int *p points to an int at address 1000 and int has 4 bytes, p + 1 is | 1004 | 1001 | 1002 | 1008
+OEE.1 | 1 | Kirchhoff's current law is based on conservation of | charge | energy | momentum | mass
+OEE.1 | 2 | Maximum power goes to the load when the load resistance equals | the Thevenin resistance | zero | infinity | twice the source voltage
+OEE.2 | 1 | The RMS value of a sine wave with peak Vm is | Vm/√2 | Vm/2 | Vm | 2Vm/π
+OEE.2 | 2 | At resonance a series RLC circuit has power factor | 1 | 0 | 0.5 lagging | 0.5 leading
+OEE.3 | 1 | A transformer works on | mutual induction | self heating | the Hall effect | electrostatics
+OEE.3 | 2 | Transformer efficiency is maximum when | copper loss equals iron loss | copper loss is zero | the load is zero | iron loss is double
+OEE.4 | 1 | The slip of an induction motor at standstill is | 1 | 0 | 0.05 | −1
+OEE.4 | 2 | The back EMF of a DC motor is proportional to | flux and speed | armature resistance | supply frequency | brush width
+OEE.5 | 1 | An MCB opens the circuit on | overload or short circuit | low light | normal current | high frequency only
+OEE.5 | 2 | A 1000 W heater used for 2 hours consumes | 2 units | 1 unit | 0.2 unit | 20 units
+OEC.1 | 1 | A Zener diode as a voltage regulator is used in | reverse breakdown | forward bias | an open circuit | cut-in region
+OEC.1 | 2 | A bridge rectifier uses how many diodes? | 4 | 1 | 2 | 6
+OEC.2 | 1 | For a BJT, the collector current in the active region is about | β times the base current | equal to base current | zero | β times the emitter voltage
+OEC.2 | 2 | A FET is called a voltage controlled device because its drain current depends on | the gate to source voltage | the base current | temperature only | the load
+OEC.3 | 1 | The input resistance of an ideal op-amp is | infinite | zero | 1 kΩ | 75 Ω
+OEC.3 | 2 | An inverting amplifier with Rf = 10 kΩ and R1 = 2 kΩ has gain | −5 | 5 | 6 | −0.2
+OEC.4 | 1 | The binary form of decimal 13 is | 1101 | 1011 | 1110 | 1001
+OEC.4 | 2 | Which gates are universal? | NAND and NOR | AND and OR | XOR and NOT | OR and NOT
+OEC.5 | 1 | In amplitude modulation the message changes the carrier's | amplitude | frequency | phase | colour
+OEC.5 | 2 | One reason for modulation is to | reduce the antenna height needed | remove the message | stop the carrier | lower the frequency
+OME.1 | 1 | Within the elastic limit, stress is proportional to | strain | area | time | mass
+OME.1 | 2 | Factor of safety is | ultimate stress / working stress | working stress / ultimate stress | load / area | strain / stress
+OME.2 | 1 | A four stroke engine completes one cycle in how many crank revolutions? | 2 | 1 | 4 | 8
+OME.2 | 2 | In a diesel engine the fuel is ignited by | hot compressed air | a spark plug | a battery flame | exhaust gas
+OME.3 | 1 | COP of a refrigerator is | heat removed / work done | work done / heat removed | heat / mass | power / time
+OME.3 | 2 | One ton of refrigeration is about | 3.5 kW | 1 kW | 10 kW | 0.35 kW
+OME.4 | 1 | A hydraulic lift works on | Pascal's law | Hooke's law | Ohm's law | Faraday's law
+OME.4 | 2 | If a pipe gets narrower in steady flow, the fluid speed | increases | decreases | becomes zero | stays the same
+OME.5 | 1 | How close repeated readings are to each other is | precision | accuracy | range | error
+OME.5 | 2 | In a mechatronic system, the part that moves something is the | actuator | sensor | display | power cable
+MECH.1 | 1 | A body is in equilibrium when | net force and net moment are zero | only its speed is high | it is heated | its mass is zero
+MECH.1 | 2 | Steel is an alloy of iron and | carbon | copper | zinc | tin
+MECH.2 | 1 | The first law of thermodynamics is about conservation of | energy | entropy | mass flow | pressure
+MECH.2 | 2 | Heat from the Sun reaches the Earth by | radiation | conduction | convection | diffusion
+MECH.3 | 1 | A centrifugal pump raises pressure using a rotating | impeller | piston | belt | valve
+MECH.3 | 2 | Resistance of a fluid to flow is called | viscosity | density | buoyancy | porosity
+MECH.4 | 1 | Which element supports a rotating shaft with less friction? | Bearing | Key | Belt | Bolt
+MECH.4 | 2 | A clutch is used to | connect and disconnect power | store fuel | measure speed | cool the shaft
+MECH.5 | 1 | Hot working is done | above the recrystallisation temperature | at 0 °C | below room temperature | only in water
+MECH.5 | 2 | In powder metallurgy, heating the pressed powder below its melting point is called | sintering | casting | rolling | quenching
+EVS.1 | 1 | The flow of energy in an ecosystem is | one way | circular | random | from top to bottom consumers
+EVS.1 | 2 | By the ten percent law, if plants store 10,000 J, herbivores get about | 1,000 J | 5,000 J | 100 J | 10,000 J
+EVS.2 | 1 | Which is a non-renewable source? | Coal | Wind | Solar | Tidal
+EVS.2 | 2 | Burning hydrogen as a fuel mainly produces | water | carbon dioxide | sulphur dioxide | ash
+EVS.3 | 1 | Noise is measured in | decibel | pascal | lux | hertz only
+EVS.3 | 2 | High BOD in river water means | more organic pollution | very clean water | no bacteria | high salt only
+EVS.4 | 1 | Which gases damage the ozone layer? | CFCs | Nitrogen | Oxygen | Argon
+EVS.4 | 2 | Acid rain is mainly caused by oxides of | sulphur and nitrogen | iron and copper | calcium and sodium | helium and neon
+EVS.5 | 1 | The Environment (Protection) Act of India was passed in | 1986 | 1947 | 1974 | 2005
+EVS.5 | 2 | The Act of 1986 came after which disaster? | Bhopal gas tragedy | Chernobyl | Latur earthquake | Kosi flood
+ESUS.1 | 1 | Protecting tigers in a national park is | in-situ conservation | ex-situ conservation | mining | afforestation only
+ESUS.1 | 2 | Green plants in a food chain are | producers | primary consumers | decomposers | secondary consumers
+ESUS.2 | 1 | The 3 R's are | reduce, reuse, recycle | read, repeat, revise | remove, refill, return | rain, river, reservoir
+ESUS.2 | 2 | Rainwater harvesting mainly helps to | raise the ground water level | increase soil erosion | make water salty | stop the monsoon
+ESUS.3 | 1 | Old phones and computers are an example of | e-waste | biomedical waste | wet waste | sewage
+ESUS.3 | 2 | Which gas from vehicles stops blood from carrying oxygen? | Carbon monoxide | Nitrogen | Argon | Water vapour
+ESUS.4 | 1 | How many Sustainable Development Goals did the UN set? | 17 | 8 | 10 | 25
+ESUS.4 | 2 | A carbon footprint measures | greenhouse gases caused by a person or product | area of a forest | coal under the ground | size of a city
+ESUS.5 | 1 | A green building is designed to | use less energy and water | be painted green | have no windows | be taller
+ESUS.5 | 2 | India's Water (Prevention and Control of Pollution) Act is from | 1974 | 1991 | 2010 | 1950
+SOFT.1 | 1 | Choose the correct sentence | Each of the boys has a book | Each of the boys have a book | Each of the boy have a book | Each boys has a book
+SOFT.1 | 2 | One word for a person who can speak many languages is | polyglot | pedestrian | optimist | veteran
+SOFT.2 | 1 | Active listening means | paying full attention and responding | hearing while using a phone | talking more than the speaker | waiting to disagree
+SOFT.2 | 2 | The rise and fall of the voice in speech is called | intonation | syllable | grammar | proxemics
+SOFT.3 | 1 | Reading quickly to get the main idea is | skimming | scanning | proofreading | dictation
+SOFT.3 | 2 | Minutes of a meeting are | a written record of what was decided | the length of the meeting | an invitation | a private diary
+SOFT.4 | 1 | Kinesics is the study of | body movement | use of time | use of space | colours
+SOFT.4 | 2 | Proxemics is about | personal space and distance | tone of voice | written reports | grammar
+SOFT.5 | 1 | A win-win result in negotiation means | both sides gain | one side loses | nobody talks | the boss decides
+SOFT.5 | 2 | The Eisenhower matrix sorts work by | urgency and importance | cost and colour | name and date | team and place
+PCTW.1 | 1 | A cover letter is sent with a | resume | salary slip | exam form | thesis
+PCTW.1 | 2 | Which email subject is best for a leave request? | Leave request for 12 March | Hi | Urgent!!! | Read this
+PCTW.2 | 1 | Technical writing should be | clear and exact | full of idioms | emotional | as long as possible
+PCTW.2 | 2 | Checking a final draft for spelling and punctuation is | proofreading | brainstorming | outlining | skimming
+PCTW.3 | 1 | An elevator pitch is | a short talk about an idea in under about a minute | a one hour lecture | a written report | a lift manual
+PCTW.3 | 2 | Ethical use of an AI writing tool means | checking its facts and saying that you used it | copying without reading | hiding it from the teacher | giving it other people's private data
+PCTW.4 | 1 | Understanding your own feelings is | self awareness | plagiarism | multitasking | delegation
+PCTW.4 | 2 | Critical thinking starts with | questioning the evidence | accepting the first answer | following the crowd | avoiding facts
+PCTW.5 | 1 | A leader who takes the team's opinion before deciding is | democratic | autocratic | absent | bureaucratic
+PCTW.5 | 2 | Good feedback is | specific and about the work | about the person's family | given only once a year | always negative
+IKS.1 | 1 | In Indian philosophy, pramana means | a valid means of knowledge | a temple | a season | a musical note
+IKS.1 | 2 | How many Vedas are there? | 4 | 2 | 6 | 18
+IKS.2 | 1 | The Sulbasutras mainly deal with | geometry for building altars | medicine | grammar | dance
+IKS.2 | 2 | The Kerala school, with Madhava, is known for | infinite series for π and sine | wootz steel | surgery | town planning
+IKS.3 | 1 | The Iron Pillar of Delhi is famous because it | resists rust | is made of gold | floats | is hollow glass
+IKS.3 | 2 | Wootz was an Indian | high carbon steel | cotton cloth | water clock | zinc coin
+IKS.4 | 1 | Sushruta Samhita is best known for | surgery | astronomy | law | architecture
+IKS.4 | 2 | Arthashastra, on statecraft and economy, is by | Kautilya | Panini | Charaka | Bhaskara
+IKS.5 | 1 | The Traditional Knowledge Digital Library was made to | stop wrong patents on Indian knowledge | sell books | teach coding | store films
+IKS.5 | 2 | Panini's grammar interests computer scientists because it is | rule based like a formal system | written in binary | a list of numbers | an encryption key
+UHV.1 | 1 | The process of self-exploration checks a proposal by | natural acceptance and experience | exam marks | what others say | its price
+UHV.1 | 2 | Basic human aspirations are | continuous happiness and prosperity | only money | fame and power | long sleep
+UHV.2 | 1 | The need of the self is mainly | happiness | food | clothes | shelter
+UHV.2 | 2 | Needs of the body are | physical and limited in quantity | unlimited | only feelings | always continuous
+UHV.3 | 1 | The foundation value in a relationship is | trust | glory | fear | wealth
+UHV.3 | 2 | Respect means | right evaluation of the other person | fear of elders | giving gifts | agreeing always
+UHV.4 | 1 | The four orders of nature include the material, plant, animal and | human order | digital order | solar order | social order
+UHV.4 | 2 | Existence is described in this course as units in | space, in coexistence | competition | conflict | isolation
+UHV.5 | 1 | Ethical human conduct is based on | right understanding | fear of punishment | profit | company rules only
+UHV.5 | 2 | Holistic technology should be | people friendly and eco friendly | as costly as possible | secret | only for export
+TC.1 | 1 | Technical communication should be | precise and objective | poetic | emotional | full of slang
+TC.1 | 2 | Information going from a worker to a manager is | upward communication | downward communication | horizontal communication | grapevine
+TC.2 | 1 | Which is one of the 7 Cs of communication? | Conciseness | Complexity | Confusion | Cost
+TC.2 | 2 | A document that asks for approval or money for a project is a | proposal | thesis | memo of thanks | glossary
+TC.3 | 1 | Before planning a presentation you should first know the | audience and purpose | font size | number of chairs | room colour
+TC.3 | 2 | Good eye contact in a talk | builds trust with the audience | wastes time | replaces the content | is needed only in writing
+TC.4 | 1 | In a group discussion you should | listen and add relevant points | speak without stopping | attack others | stay silent
+TC.4 | 2 | “Tell me about a time you led a team” is a | behavioural interview question | stress question | technical question | yes or no question
+TC.5 | 1 | Voice dynamics include | pitch, pace and volume | font and margin | paper size | grammar only
+TC.5 | 2 | Self motivation that comes from interest in the work is | intrinsic | extrinsic | forced | passive
+DE.1 | 1 | The 2's complement of 0101 is | 1011 | 1010 | 0110 | 1101
+DE.1 | 2 | Even parity can detect | an odd number of bit errors | every error | only two bit errors | no error
+DE.2 | 1 | A 4 to 1 multiplexer has how many select lines? | 2 | 1 | 4 | 8
+DE.2 | 2 | The sum output of a half adder is | A XOR B | A AND B | A OR B | A NAND B
+DE.3 | 1 | A JK flip-flop with J = K = 1 will | toggle | reset | set | hold
+DE.3 | 2 | A mod-10 counter needs at least how many flip-flops? | 4 | 3 | 5 | 10
+DE.4 | 1 | In a Mealy machine the output depends on | the present state and the input | the state only | the clock only | the next state only
+DE.4 | 2 | A race condition can occur when | two state variables change at the same time | the clock stops | there is one state | all inputs are 0
+DE.5 | 1 | In a PAL | the AND array is programmable and the OR array is fixed | both arrays are fixed | the OR array is programmable only | there is no AND array
+DE.5 | 2 | Which logic family uses very little static power? | CMOS | TTL | ECL | RTL
+COI.1 | 1 | The Constitution of India came into force on | 26 January 1950 | 15 August 1947 | 26 November 1949 | 2 October 1950
+COI.1 | 2 | Which article lets a citizen go straight to the Supreme Court to enforce fundamental rights? | Article 32 | Article 14 | Article 356 | Article 44
+COI.2 | 1 | Money bills can be introduced only in the | Lok Sabha | Rajya Sabha | Supreme Court | State Council
+COI.2 | 2 | The Governor of a state is appointed by the | President | Chief Minister | Lok Sabha Speaker | Chief Justice
+COI.3 | 1 | A civil wrong for which one can claim damages, apart from breach of contract, is a | tort | writ | treaty | bye-law
+COI.3 | 2 | Settling a dispute outside court through a neutral person whose award is binding is | arbitration | negotiation | appeal | legislation
+COI.4 | 1 | President's rule in a state is under Article | 356 | 352 | 360 | 370
+COI.4 | 2 | The basic structure doctrine comes from the case of | Kesavananda Bharati | Maneka Gandhi | Golaknath only | Vishaka
+COI.5 | 1 | In a partnership firm under the 1932 Act, the partners' liability is generally | unlimited | zero | limited to one rupee | paid by the state
+COI.5 | 2 | G2C in e-governance means | government to citizen | goods to customer | grant to company | group to college
+ITK.1 | 1 | The Arthashastra describes the administration of the | Mauryan period | Mughal period | British period | Chola navy only
+ITK.1 | 2 | The Sabha and Samiti of the Vedic age were | assemblies | taxes | temples | coins
+ITK.2 | 1 | The oldest Veda is the | Rigveda | Samaveda | Yajurveda | Atharvaveda
+ITK.2 | 2 | Sangam literature was written in | Tamil | Pali | Persian | Prakrit
+ITK.3 | 1 | The Four Noble Truths belong to | Buddhism | Jainism | Sikhism | Sufism
+ITK.3 | 2 | The Advaita Vedanta teacher was | Shankaracharya | Mahavira | Kabir | Panini
+ITK.4 | 1 | Charaka Samhita is a text on | medicine | music | law | metallurgy
+ITK.4 | 2 | The Indus valley cities are well known for | planned streets and drainage | iron pillars | paper making | stone bridges
+ITK.5 | 1 | Kathak is a classical dance linked mainly with | North India | Kerala | Odisha | Assam
+ITK.5 | 2 | Tall pyramid-like vimanas are a feature of which temple style? | Dravida | Nagara | Gandhara | Indo-Islamic
+STATC.1 | 1 | The middle value of sorted data is the | median | mean | mode | variance
+STATC.1 | 2 | If P(A) = 0.4, P(B) = 0.5 and they are independent, P(A and B) is | 0.2 | 0.9 | 0.1 | 0.45
+STATC.2 | 1 | PCA finds directions with the largest | variance | mean | error | sample size
+STATC.2 | 2 | A 95 percent confidence interval gets narrower when | the sample size increases | the variance increases | the sample shrinks | the mean changes
+STATC.3 | 1 | The inverse transform method makes random samples from | uniform random numbers | a sorted list | prime numbers | the median
+STATC.3 | 2 | The error of Monte Carlo integration falls with n samples as | 1/√n | 1/n² | 1/2ⁿ | log n
+STATC.4 | 1 | The bootstrap draws samples from the data | with replacement | without replacement | only once | after sorting
+STATC.4 | 2 | The two steps repeated in the EM algorithm are | expectation and maximisation | error and mean | encode and map | estimate and merge
+STATC.5 | 1 | In R, which operator is commonly used to assign a value? | <- | := | == | =>
+STATC.5 | 2 | An R data frame can hold columns | of different types | only of numbers | only of equal values | of different lengths
+CG.1 | 1 | The memory that stores pixel values for the screen is the | frame buffer | cache | register file | stack
+CG.1 | 2 | Bresenham's line algorithm is faster than DDA because it uses | only integer arithmetic | square roots | floating point division | trigonometry
+CG.2 | 1 | Homogeneous coordinates let translation be written as a | matrix multiplication | vector division | dot product only | determinant
+CG.2 | 2 | In Cohen-Sutherland clipping a line is rejected at once when | the AND of both outcodes is not zero | both outcodes are zero | the OR of outcodes is zero | the line is vertical
+CG.3 | 1 | In perspective projection, objects that are farther look | smaller | larger | the same | brighter
+CG.3 | 2 | Parallel lines meet in perspective projection at the | vanishing point | origin | centre of the window | view volume
+CG.4 | 1 | A Bezier curve with 4 control points has degree | 3 | 4 | 2 | 1
+CG.4 | 2 | A Bezier curve always passes through | its first and last control points | all control points | no control point | the origin
+CG.5 | 1 | The z-buffer algorithm stores for each pixel the | depth of the nearest surface | colour of the light | texture name | normal vector
+CG.5 | 2 | Gouraud shading interpolates | colours across a polygon | normals across a polygon | depth only | light sources
+OOSD.1 | 1 | Hiding data inside a class and giving access through methods is | encapsulation | inheritance | polymorphism | recursion
+OOSD.1 | 2 | Which is NOT a building block of UML? | Compilers | Things | Relationships | Diagrams
+OOSD.2 | 1 | Which UML diagram shows messages in time order? | Sequence diagram | Class diagram | Deployment diagram | Component diagram
+OOSD.2 | 2 | A filled diamond in a class diagram means | composition | aggregation | generalisation | dependency
+OOSD.3 | 1 | In SA/SD, structured analysis mainly uses | data flow diagrams | class diagrams | Gantt charts | truth tables
+OOSD.3 | 2 | Jackson Structured Development starts by modelling | real world entities and their actions | the database tables | the screen colours | machine code
+OOSD.4 | 1 | An inline function asks the compiler to | put the function body at the place of call | run it twice | hide it | make it recursive
+OOSD.4 | 2 | A friend function of a class can | access its private members | only read public members | never be called | be used only in main
+OOSD.5 | 1 | A class with at least one pure virtual function is | abstract | static | final | a friend
+OOSD.5 | 2 | Late binding in C++ is done with | virtual functions | inline functions | macros | constructors
+SC.1 | 1 | A single layer perceptron can only learn problems that are | linearly separable | cyclic | fuzzy | time based
+SC.1 | 2 | Which problem cannot be solved by a single perceptron? | XOR | AND | OR | NOT
+SC.2 | 1 | Back propagation changes weights using the | gradient of the error | sum of inputs | number of layers | sorted outputs
+SC.2 | 2 | A momentum term in training helps to | speed up learning and reduce oscillation | delete layers | sort the data | remove the bias
+SC.3 | 1 | In a fuzzy set the membership value lies in | 0 to 1 | only 0 or 1 | −1 to 1 | 0 to 100 only
+SC.3 | 2 | The usual fuzzy union of A and B takes the | maximum of the memberships | minimum of the memberships | product with zero | difference
+SC.4 | 1 | Turning a fuzzy output into one crisp value is | defuzzification | fuzzification | crossover | clustering
+SC.4 | 2 | The centroid method is a type of | defuzzification | selection | activation | inheritance
+SC.5 | 1 | In a genetic algorithm, joining parts of two parents is | crossover | mutation | selection | encoding
+SC.5 | 2 | Mutation is used to | keep variety in the population | sort chromosomes | stop the algorithm | copy the best parent only
+IP.1 | 1 | Turning continuous intensity values into fixed levels is | quantisation | sampling | filtering | zooming
+IP.1 | 2 | An 8 bit grey image has how many grey levels? | 256 | 8 | 128 | 512
+IP.2 | 1 | Histogram equalisation is used to | improve contrast | compress the file | find edges only | add noise
+IP.2 | 2 | A high pass filter in an image mainly keeps | edges and fine detail | smooth areas | the average brightness | only the background
+IP.3 | 1 | Salt and pepper noise is best removed by a | median filter | mean filter | high pass filter | Laplacian
+IP.3 | 2 | The Wiener filter tries to reduce the | mean square error | file size | number of colours | image width
+IP.4 | 1 | The Hough transform is commonly used to detect | lines | colours | noise | text language
+IP.4 | 2 | Watershed segmentation treats the image as a | landscape with hills and valleys | list of words | tree of files | flat colour
+IP.5 | 1 | JPEG is a | lossy compression method | lossless text format | noise model | segmentation method
+IP.5 | 2 | Huffman coding removes | coding redundancy | spatial noise | colour | edges
+DWDM.1 | 1 | In a star schema, the centre table is the | fact table | dimension table | log table | index
+DWDM.1 | 2 | A snowflake schema is a star schema with | normalised dimension tables | no fact table | many fact tables only | random keys
+DWDM.2 | 1 | A small warehouse for one department is a | data mart | data lake | metadata | mainframe
+DWDM.2 | 2 | ETL stands for | extract, transform, load | enter, test, list | edit, transfer, log | extract, train, learn
+DWDM.3 | 1 | Filling missing values and removing noise is | data cleaning | data mining | data cube | roll up
+DWDM.3 | 2 | ID3 chooses the split with the highest | information gain | number of rows | support | distance
+DWDM.4 | 1 | The Apriori rule says that every subset of a frequent itemset is | also frequent | infrequent | empty | a cluster
+DWDM.4 | 2 | Which clustering method finds clusters of any shape using density? | DBSCAN | k-means | k-medoids | Naive Bayes
+DWDM.5 | 1 | Going from yearly sales to monthly sales in OLAP is | drill down | roll up | slice | pivot
+DWDM.5 | 2 | MOLAP stores data in | multidimensional arrays | plain text | relational tables only | web pages
+BD.1 | 1 | Which is one of the Vs of big data? | Velocity | Vacuum | Version | Vector
+BD.1 | 2 | Text messages and videos are examples of | unstructured data | structured data | metadata only | relational data
+BD.2 | 1 | In MapReduce, the mapper gives out | key value pairs | tables | images | queries
+BD.2 | 2 | A combiner is used to | reduce the data sent to reducers | start the name node | split files | encrypt blocks
+BD.3 | 1 | In HDFS the file system metadata is kept by the | name node | data node | mapper | client
+BD.3 | 2 | The default replication factor in HDFS is | 3 | 1 | 2 | 10
+BD.4 | 1 | MongoDB stores data as | documents | rows in fixed tables | graphs only | plain files
+BD.4 | 2 | Spark is faster than MapReduce for repeated work because it | keeps data in memory | uses no cluster | avoids data | writes to disk after each step
+BD.5 | 1 | Hive lets you query big data with a language like | SQL | HTML | C | Prolog
+BD.5 | 2 | ZooKeeper in Hadoop is used for | coordination between nodes | writing queries | storing images | drawing charts
+ARVR.1 | 1 | A headset worn on the head to see a virtual world is an | HMD | HDFS | LCD wall | MRI
+ARVR.1 | 2 | Presence in VR means | the feeling of being inside the virtual place | the number of users | the frame size | battery life
+ARVR.2 | 1 | Full tracking of position and rotation needs how many degrees of freedom? | 6 | 3 | 2 | 9
+ARVR.2 | 2 | Haptic devices give feedback through | touch | smell | text | sound only
+ARVR.3 | 1 | Level of detail means | using simpler models for far objects | adding more users | recording video | louder sound
+ARVR.3 | 2 | View frustum culling skips | objects outside the camera view | near objects | light sources | textures
+ARVR.4 | 1 | Moving from one place to another in a virtual world is | travel | selection | rendering | culling
+ARVR.4 | 2 | Ray casting is a technique to | select objects at a distance | compress images | track eyes only | measure sound
+ARVR.5 | 1 | AR differs from VR because AR | adds virtual objects to the real world | hides the real world | needs no display | is only for text
+ARVR.5 | 2 | Registration in AR means | lining up virtual and real objects correctly | creating an account | buying a device | saving a file
+BC.1 | 1 | Each block is linked to the one before it by its | hash | name | size | owner
+BC.1 | 2 | A Merkle tree lets you | check a transaction without the whole block | mine faster | hide the chain | change old blocks
+BC.2 | 1 | In proof of work, miners compete to | find a nonce that gives a small enough hash | hold the most coins | vote by name | guess a password
+BC.2 | 2 | Practical Byzantine fault tolerance with n nodes can handle at most | (n − 1)/3 faulty nodes | n/2 faulty nodes | n − 1 faulty nodes | no faulty node
+BC.3 | 1 | A smart contract in Hyperledger Fabric is called | chaincode | gas | wallet | nonce
+BC.3 | 2 | In Fabric, who puts transactions into an order and makes blocks? | Ordering service | Endorsing client | Membership provider | Every user
+BC.4 | 1 | In a supply chain, blockchain mainly helps with | tracing where a product came from | making goods cheaper to grow | removing transport | designing logos
+BC.4 | 2 | Shared KYC on a blockchain means | a customer is verified once and banks reuse it | no identity is needed | data is public | loans are free
+BC.5 | 1 | Land records on a blockchain are useful because entries are | hard to change secretly | deleted every year | anonymous only | stored on paper
+BC.5 | 2 | A way to prove a fact without showing the data itself is a | zero knowledge proof | hash collision | hard fork | block reward
+DC.1 | 1 | Compression from which the exact original can be got back is | lossless | lossy | noisy | analog
+DC.1 | 2 | Which set of codes is a prefix code? | 0, 10, 110 | 0, 01, 11 | 1, 10, 100 | 0, 00, 1
+DC.2 | 1 | In Huffman coding, the most frequent symbol gets | the shortest code | the longest code | no code | a fixed 8 bit code
+DC.2 | 2 | The Golomb code is suited to | integers where small values are more likely | images only | equal length blocks | random letters
+DC.3 | 1 | LZ77 replaces repeated text with | a pointer to an earlier copy | a new colour | a sine wave | a checksum
+DC.3 | 2 | Arithmetic coding represents a whole message as | a number between 0 and 1 | a tree | a table of words | a sorted list
+DC.4 | 1 | Quantisation is lossy because | many values are mapped to one | bits are repeated | data is sorted | it uses hashing
+DC.4 | 2 | Companding means | compress, quantise uniformly, then expand | compare and send | combine two codes | copy the frame
+DC.5 | 1 | In vector quantisation the encoder sends | the index of the nearest code vector | all samples | the full codebook each time | only the mean
+DC.5 | 2 | The LBG algorithm is used to | design a codebook | build a Huffman tree | sort text | detect errors
+IOT.1 | 1 | M2M communication means | devices talk to each other without a person | a person calls a machine | email between offices | a video call
+IOT.1 | 2 | A gateway in IoT | connects local devices to the internet | stores food | is a type of sensor | prints reports
+IOT.2 | 1 | Which is an actuator? | Motor | Thermistor | LDR | Microphone
+IOT.2 | 2 | The Raspberry Pi differs from a basic Arduino because it | runs a full operating system | has no pins | needs no power | is only a sensor
+IOT.3 | 1 | Data aggregation in a sensor network helps to | save energy by sending less data | increase traffic | remove sensors | slow the clock
+IOT.3 | 2 | LEACH is a | cluster based routing protocol | programming language | battery type | web server
+IOT.4 | 1 | In an Arduino sketch, which function runs again and again? | loop() | setup() | main_once() | begin()
+IOT.4 | 2 | analogRead() on an Arduino Uno gives values from | 0 to 1023 | 0 to 255 | 0 to 1 | −5 to 5
+IOT.5 | 1 | A meter that sends its reading by itself is part of | smart metering | manual billing | e-health | gaming
+IOT.5 | 2 | A big security problem of IoT devices is | default passwords and no updates | too much memory | large screens | no users
+DDA.1 | 1 | An app written for one platform with its own tools is a | native app | web page | spreadsheet | driver
+DDA.1 | 2 | A mobile web app runs in the | browser | kernel | SIM card | bootloader
+DDA.2 | 1 | A simple sketch of a screen before design is a | wireframe | manifest | thread | database
+DDA.2 | 2 | A memory leak happens when an app | keeps memory it no longer needs | uses no memory | is closed | has small icons
+DDA.3 | 1 | Which feature lets an app know where the user is? | Location services such as GPS | The accelerometer only | The clipboard | The launcher
+DDA.3 | 2 | To save mobile data an app should | cache content and fetch only what changed | download everything each time | keep the radio on | send images as text
+DDA.4 | 1 | One screen with a user interface in Android is an | Activity | Intent | APK | Manifest
+DDA.4 | 2 | Which object is used to open another activity? | Intent | Toast | View | Bundle only
+DDA.5 | 1 | Apple's modern language for iOS apps is | Swift | Kotlin | Dart | Go
+DDA.5 | 2 | iOS apps are built in the IDE called | Xcode | Android Studio | Eclipse | NetBeans
+MFAI.1 | 1 | About how much of a normal distribution lies within one standard deviation of the mean? | 68 percent | 50 percent | 95 percent | 99.7 percent
+MFAI.1 | 2 | The central limit theorem says that sample means become | nearly normal for large samples | equal to zero | uniform | exponential
+MFAI.2 | 1 | Least squares regression minimises the sum of squared | residuals | inputs | weights | means
+MFAI.2 | 2 | The first principal component points along | the largest variance | the smallest variance | the x axis always | the mean
+MFAI.3 | 1 | Monte Carlo methods estimate a value by | repeated random sampling | exact algebra | sorting | graph search
+MFAI.3 | 2 | In Metropolis sampling, a move to a more likely point is | always accepted | always rejected | accepted half the time | not allowed
+MFAI.4 | 1 | Two vectors are orthogonal when their inner product is | 0 | 1 | −1 | infinite
+MFAI.4 | 2 | The Gram-Schmidt process turns a basis into | an orthogonal basis | a larger basis | a single vector | a zero matrix
+MFAI.5 | 1 | For Av = λv, the number λ is an | eigenvalue | index | inner product | inverse
+MFAI.5 | 2 | For a linear map from a space of dimension n, rank + nullity equals | n | n² | 0 | 2n
+NLP.1 | 1 | Splitting a sentence into words is | tokenisation | parsing | tagging | translation
+NLP.1 | 2 | Smoothing in an n-gram model is needed to | give unseen word pairs a small probability | shorten sentences | remove stop words | sort words
+NLP.2 | 1 | Marking each word as noun, verb and so on is | part of speech tagging | stemming | speech synthesis | summarising
+NLP.2 | 2 | The CKY parser needs the grammar in | Chomsky normal form | Greibach form only | regular form | plain English
+NLP.3 | 1 | Finding which meaning of “bank” is used is | word sense disambiguation | tokenisation | stemming | spelling correction
+NLP.3 | 2 | WordNet groups words into sets of synonyms called | synsets | tokens | phonemes | corpora
+NLP.4 | 1 | The smallest unit of sound that changes meaning is a | phoneme | morpheme | sentence | pixel
+NLP.4 | 2 | Linear predictive coding models a speech sample using | a combination of past samples | future words | a dictionary | image pixels
+NLP.5 | 1 | MFCCs are features taken from | speech | images | text length | tables
+NLP.5 | 2 | The most likely hidden state path in an HMM is found by the | Viterbi algorithm | Dijkstra algorithm | Apriori algorithm | Huffman algorithm
+CFA.1 | 1 | Tricking someone by a fake email to get a password is | phishing | spoofing hardware | cyber squatting | data carving
+CFA.1 | 2 | In a denial of service attack, the computer is | the target | only a witness | not involved | a storage of evidence
+CFA.2 | 1 | A write blocker is used so that | the original disk is not changed | files copy faster | the disk is erased | passwords are cracked
+CFA.2 | 2 | Which should be collected first, because it is most volatile? | RAM contents | Hard disk | Printed papers | Backup tape
+CFA.3 | 1 | The path of an email can be traced from its | header | font | subject only | attachment size
+CFA.3 | 2 | Deleted files can often be recovered because | only the pointer is removed at first | files are never stored | the disk makes prints | the mouse keeps them
+CFA.4 | 1 | The record of who handled the evidence and when is the | chain of custody | hash table | audit budget | file system
+CFA.4 | 2 | Matching hash values of the original and the copy show that | the copy is unchanged | the file is large | the suspect is guilty | the disk is new
+CFA.5 | 1 | India's main law on cyber crime is the | IT Act, 2000 | Factories Act | RTI Act | Companies Act
+CFA.5 | 2 | Section 66C of the IT Act deals with | identity theft | cyber terrorism | tax | trade marks
+IMA.1 | 1 | Gamma correction with gamma less than 1 makes dark areas | brighter | darker | blurred | removed
+IMA.1 | 2 | Convolving with an averaging mask will | smooth the image | sharpen edges | rotate the image | invert colours
+IMA.2 | 1 | Which operation makes objects in a binary image smaller? | Erosion | Dilation | Closing | Union
+IMA.2 | 2 | Opening is | erosion followed by dilation | dilation followed by erosion | two dilations | an inversion
+IMA.3 | 1 | In the HSI model, H stands for | hue | height | histogram | high
+IMA.3 | 2 | Otsu's method picks the threshold that | maximises variance between the classes | equals the mean always | makes all pixels black | minimises image size
+IMA.4 | 1 | SIFT features are designed to stay the same under | scale and rotation | file format only | cropping to zero | language
+IMA.4 | 2 | The Harris detector finds | corners | colours | faces only | noise
+IMA.5 | 1 | A pooling layer in a CNN | reduces the size of the feature map | adds labels | increases image colour | sorts pixels
+IMA.5 | 2 | A minimum distance classifier puts a pattern in the class with | the nearest mean | the largest size | the first label | the lowest variance only
+SMA.1 | 1 | Text, actions and hyperlinks are | layers of social media analytics | database keys | network cables | types of virus
+SMA.1 | 2 | The first step of the analytics cycle is to | identify the data source | draw a chart | delete data | publish
+SMA.2 | 1 | In a friendship graph, people are shown as | nodes | edges | weights | matrices
+SMA.2 | 2 | The adjacency matrix of an undirected graph is | symmetric | always zero | triangular only | not square
+SMA.3 | 1 | A node that lies on many shortest paths has high | betweenness centrality | degree zero | noise | sparsity
+SMA.3 | 2 | A small world network has | short paths and high clustering | no edges | only one hub | infinite distance
+SMA.4 | 1 | Preferential attachment means new nodes prefer to join | nodes that already have many links | random empty nodes | nodes with no links | deleted nodes
+SMA.4 | 2 | The share of people who acted after seeing a post is the | engagement rate | bounce time | page size | follower age
+SMA.5 | 1 | People with similar interests becoming friends is | homophily | entropy | latency | parity
+SMA.5 | 2 | Link prediction tries to find | connections likely to form next | broken web pages | passwords | duplicate posts
+SP.1 | 1 | A stream is a data set that is | unbounded | always sorted | fixed in size | on paper
+SP.1 | 2 | Event time is the time when | the event really happened | the server read it | the query ended | the disk was written
+SP.2 | 1 | The Lambda architecture has a batch layer, a serving layer and a | speed layer | paper layer | kernel layer | physical layer
+SP.2 | 2 | The Kappa architecture uses | only a stream layer | only a batch layer | no storage at all | two batch layers
+SP.3 | 1 | Micro batching processes data in | small groups at short intervals | one yearly job | single bits | random order
+SP.3 | 2 | Exactly once processing means each record | affects the result one time only | is read by one person | is stored in one bit | is sent once a day
+SP.4 | 1 | Structured Streaming treats a stream as a | table that keeps growing | fixed file | picture | tree
+SP.4 | 2 | A watermark tells Spark | how long to wait for late data | who owns the data | the file colour | the number of cores
+SP.5 | 1 | A DStream is a series of | RDDs | images | threads only | web pages
+SP.5 | 2 | updateStateByKey is used to | keep running totals for each key | delete keys | start the cluster | read a file once
+DL.1 | 1 | Gradient descent moves the weights | against the gradient of the loss | along the gradient of the loss | randomly | towards larger loss
+DL.1 | 2 | The universal approximation theorem says a network with one hidden layer can | approximate any continuous function | learn without data | never overfit | solve NP-hard problems fast
+DL.2 | 1 | Dropout reduces overfitting by | switching off random neurons in training | removing the data | adding layers | raising the learning rate
+DL.2 | 2 | In a GAN the discriminator tries to | tell real samples from generated ones | make new samples | reduce image size | label the classes
+DL.3 | 1 | ResNet makes very deep training possible with | skip connections | bigger images | no activation | fewer classes
+DL.3 | 2 | An autoencoder is trained to | rebuild its own input | sort labels | play games | predict time
+DL.4 | 1 | LSTM was made to handle | long term dependencies | small images | missing labels | sorted data
+DL.4 | 2 | Adam combines momentum with | a learning rate adapted to each weight | dropout | pooling | one hot coding
+DL.5 | 1 | word2vec turns words into | vectors | images | sounds | rules
+DL.5 | 2 | Image captioning usually joins a CNN with | a sequence model such as an RNN | a sorting algorithm | a database | a k-means model
+GAI.1 | 1 | ChatGPT is built on a | large language model | spreadsheet | search index only | rule book
+GAI.1 | 2 | The key idea of the transformer is | attention | recursion | sorting | hashing
+GAI.2 | 1 | Giving a few examples inside the prompt is | few shot prompting | zero shot prompting | fine tuning | overfitting
+GAI.2 | 2 | Asking a model to work step by step is | chain of thought prompting | tokenising | temperature | pruning
+GAI.3 | 1 | Before using an AI summary in a report you should | check it against the source | trust it fully | hide the source | make it longer
+GAI.3 | 2 | A fair use of AI in assessment is | drafting feedback that a teacher reviews | writing the student's exam | guessing marks | leaking papers
+GAI.4 | 1 | When a model states something false with confidence it is a | hallucination | token | gradient | prompt
+GAI.4 | 2 | In healthcare, AI output should be | checked by a qualified person | used without review | kept secret from doctors | shared publicly with names
+GAI.5 | 1 | Most text to image tools today use | diffusion models | decision trees | Apriori | linear search
+GAI.5 | 2 | Code written by an AI assistant should be | reviewed and tested | shipped at once | left unread | written in capitals
+DAV.1 | 1 | The first phase of the data analytics life cycle is | discovery | model building | operationalise | visualisation
+DAV.1 | 2 | Trying out datasets in a sandbox before modelling belongs to | data preparation | discovery | communication of results | closure
+DAV.2 | 1 | A support vector machine looks for the boundary with the | largest margin | smallest margin | most points on it | lowest slope
+DAV.2 | 2 | A yearly repeating pattern in time series is | seasonality | noise | trend | lag error
+DAV.3 | 1 | A Bloom filter can give | false positives but no false negatives | false negatives only | exact counts | sorted output
+DAV.3 | 2 | The Flajolet-Martin algorithm estimates | the number of distinct elements | the median | the largest item | the slope
+DAV.4 | 1 | Support of an itemset is | the share of baskets that contain it | its price | the number of rules | its distance
+DAV.4 | 2 | CLIQUE and ProCLUS are used to cluster | high dimensional data | sorted lists | single numbers | images only
+DAV.5 | 1 | Which chart is best to show how two numbers are related? | Scatter plot | Pie chart | Word cloud | Gauge
+DAV.5 | 2 | Which visual property is read most accurately for amounts? | Position on a common scale | Colour shade | Area | Volume
+BIA.1 | 1 | KPI stands for | key performance indicator | known process index | key product input | knowledge plan item
+BIA.1 | 2 | A decision on entering a new market is | strategic | operational | routine | clerical
+BIA.2 | 1 | Cleaning and moving data into a warehouse is done by | ETL | OLAP | KPI | ERP only
+BIA.2 | 2 | Looking at sales by region, product and month together uses an | OLAP cube | email list | index card | ER key
+BIA.3 | 1 | A value far away from all others is an | outlier | average | attribute | index
+BIA.3 | 2 | Scaling values to the range 0 to 1 is | normalisation | sampling | auditing | clustering
+BIA.4 | 1 | “What is likely to happen?” is answered by | predictive analytics | descriptive analytics | data entry | reporting only
+BIA.4 | 2 | Prescriptive analytics tells you | what action to take | what happened | who made the report | where data is stored
+BIA.5 | 1 | A BI project should start from | business requirements | the chart colours | the newest tool | the old hardware
+BIA.5 | 2 | BI projects often fail because | users are not trained or involved | charts are clear | data is clean | goals are written
+WDS.1 | 1 | The best protection against SQL injection is | parameterised queries | longer URLs | hidden fields | bigger servers
+WDS.1 | 2 | HTTP is stateless, so web apps track users with | session tokens | IP colours | page titles | DNS
+WDS.2 | 1 | XSS runs the attacker's script in | the victim's browser | the database only | the router | the compiler
+WDS.2 | 2 | A CSRF token protects because the attacker's site | cannot read or guess it | is too slow | has no images | uses HTTP
+WDS.3 | 1 | Data that comes from the user and is not checked yet is | tainted | compiled | encrypted | archived
+WDS.3 | 2 | The safest way to validate input is to | allow only known good values | block a few bad words | trust the browser | check after saving
+WDS.4 | 1 | Which SQL command takes back a permission? | REVOKE | GRANT | DROP | COMMIT
+WDS.4 | 2 | Passwords should be stored as | salted hashes | plain text | reversible codes | images
+WDS.5 | 1 | Least privilege means giving a user | only the rights they need | all rights | no rights ever | admin rights for a day
+WDS.5 | 2 | A first step in database hardening is to | lock or remove default accounts | share the admin password | open all ports | turn off logs
+DFOR.1 | 1 | Driving around to find open Wi-Fi networks is | war driving | port knocking | carving | cloning
+DFOR.1 | 2 | GPS jamming works by | sending noise on the GPS frequency | hacking the satellite password | deleting maps | cutting the phone wire
+DFOR.2 | 1 | In the CIA triad, C stands for | confidentiality | control | cellular | custody
+DFOR.2 | 2 | The number that identifies a mobile subscriber on the SIM is the | IMSI | IMEI | MAC address | PIN
+DFOR.3 | 1 | A Faraday bag is used to | block radio signals to a seized phone | charge the phone | copy the SIM | clean the screen
+DFOR.3 | 2 | A bit by bit copy of phone memory is a | physical extraction | logical extraction | manual reading | backup by the user
+DFOR.4 | 1 | Which is lost first when power goes off? | RAM contents | Hard disk files | SIM contacts | DVD data
+DFOR.4 | 2 | At a scene, a computer that is switched off should be | left switched off | started at once | formatted | connected to the internet
+DFOR.5 | 1 | Investigators should examine | a verified image, not the original | the original only | a photo of the disk | a summary
+DFOR.5 | 2 | Which hash is stronger for evidence checks today? | SHA-256 | MD5 | CRC32 | Parity bit
+CCL.1 | 1 | Registering a famous brand's domain name to sell it later is | cyber squatting | phishing | spamming | hashing
+CCL.1 | 2 | Cyber cases are hard on jurisdiction because | the people and servers can be in different places | computers are slow | laws are in English | there is no evidence
+CCL.2 | 1 | Clicking “I agree” on a website forms a | click wrap contract | will | patent | deed
+CCL.2 | 2 | ICANN manages | domain names and IP address coordination | bank loans | mobile towers | copyright courts
+CCL.3 | 1 | Under the IT Act, a digital signature uses | an asymmetric crypto system | one shared key only | a scanned sign | a stamp paper
+CCL.3 | 2 | A web host or telecom company that carries others' data is an | intermediary | originator | adjudicator | addressee
+CCL.4 | 1 | The IT Act gives electronic records | legal recognition | no value | value only on Sundays | only a tax benefit
+CCL.4 | 2 | A digital signature certificate is issued by a | certifying authority | cyber cafe | bank teller | school
+CCL.5 | 1 | Section 66C of the IT Act is about | identity theft | patents | land records | elections
+CCL.5 | 2 | Who licenses the certifying authorities in India? | Controller of Certifying Authorities | Reserve Bank | Election Commission | NASSCOM
+EH.1 | 1 | A white hat hacker works | with permission | for revenge | without the owner's knowledge | only at night
+EH.1 | 2 | Before a penetration test you must have | written permission and a scope | a new laptop | the admin's phone | a virus
+EH.2 | 1 | Nmap is mainly used for | scanning ports and hosts | editing photos | encrypting disks | writing reports
+EH.2 | 2 | Collecting public details with whois is | passive footprinting | exploitation | covering tracks | privilege escalation
+EH.3 | 1 | ARP spoofing lets an attacker on a LAN | receive traffic meant for another machine | raise the voltage | change the MAC of the router chip | format a disk
+EH.3 | 2 | A salt makes which attack harder? | Rainbow table attack | Phishing | Shoulder surfing | Tailgating
+EH.4 | 1 | Stealing a logged in user's session ID is | session hijacking | footprinting | enumeration | hashing
+EH.4 | 2 | Marking a cookie HttpOnly stops | scripts from reading it | the server from setting it | all network attacks | logging in
+EH.5 | 1 | Which Wi-Fi security is the weakest? | WEP | WPA2 | WPA3 | WPA2 Enterprise
+EH.5 | 2 | A fake access point with the same name as a real one is an | evil twin | access list | ad hoc proxy | open port
+IOTS.1 | 1 | The attack surface of a device is | all the points where it can be attacked | its screen size | its paint | its price
+IOTS.1 | 2 | Security in an IoT product should begin | at the design stage | after the first attack | when sales fall | after delivery
+IOTS.2 | 1 | Small IoT chips prefer | lightweight cryptography | no cryptography | paper keys | 16384 bit RSA only
+IOTS.2 | 2 | A hash function gives | a fixed length output | a reversible output | the original text | a random length
+IOTS.3 | 1 | Replacing names with random IDs is | pseudonymisation | compression | routing | tagging
+IOTS.3 | 2 | Sharing only the city and not the exact point protects | location privacy | battery life | bandwidth | device colour
+IOTS.4 | 1 | Mutual authentication means | both sides prove who they are | only the user logs in | no one logs in | keys are public
+IOTS.4 | 2 | DTLS protects traffic that runs over | UDP | paper | USB only | HDMI
+IOTS.5 | 1 | Secure boot makes sure a device runs only | signed, trusted firmware | the newest game | open ports | two systems
+IOTS.5 | 2 | Firmware updates should be | digitally signed | sent by plain email | optional for attackers | never checked
+MWS.1 | 1 | Wireless traffic is easier to eavesdrop on because | anyone in range can receive the signal | it is slower | it uses no protocol | it has no data
+MWS.1 | 2 | Changing a message on the way breaks its | integrity | availability | battery | speed
+MWS.2 | 1 | Sandboxing on a phone means each app | runs apart from the others | shares all files | needs a cable | runs as admin
+MWS.2 | 2 | MDM lets a company | manage and wipe lost work phones | increase signal | mine coins | read all SMS in a city
+MWS.3 | 1 | In GSM, voice is encrypted by the algorithm | A5 | A3 | SHA-1 | RSA
+MWS.3 | 2 | UMTS improved on GSM by adding | mutual authentication | weaker keys | no SIM | only SMS
+MWS.4 | 1 | In a black hole attack a node | attracts traffic and drops it | gives extra bandwidth | charges others | hides its battery
+MWS.4 | 2 | A wormhole attack uses | a fast tunnel between two bad nodes | one weak password | a phishing page | a power cut
+MWS.5 | 1 | In IaaS, patching the guest operating system is the job of | the customer | the cloud provider | the internet provider | no one
+MWS.5 | 2 | Encryption keys should be kept | apart from the data they protect | in the same file | on a public page | in the code
+SPM.1 | 1 | Comparing expected benefits with costs is | cost benefit analysis | code review | risk transfer | regression
+SPM.1 | 2 | A project with NPV greater than zero is | financially worth doing | always a loss | finished | too risky to start
+SPM.2 | 1 | Function points measure a system by its | functions for the user | lines of comments | number of staff | screen size
+SPM.2 | 2 | COCOMO II estimates | effort | network speed | colour | customer age
+SPM.3 | 1 | The critical path is the | longest path through the network | shortest path | cheapest path | path with most staff
+SPM.3 | 2 | With a = 2, m = 5, b = 8 days, the PERT expected time is | 5 days | 6 days | 15 days | 4 days
+SPM.4 | 1 | In earned value analysis, CPI less than 1 means | over budget | under budget | ahead of schedule | finished
+SPM.4 | 2 | A chart with bars for tasks against time is a | Gantt chart | pie chart | fishbone | histogram
+SPM.5 | 1 | The Oldham-Hackman model is about | job characteristics and motivation | code size | hiring cost | network delay
+SPM.5 | 2 | A team spread over many places and working online is a | virtual team | critical team | matrix table | baseline
+PM.1 | 1 | In SWOT, T stands for | threats | tasks | time | targets
+PM.1 | 2 | A feasibility study is done | before the project is approved | after closing | during packing | once a year
+PM.2 | 1 | At the break even point | total cost equals total revenue | profit is highest | cost is zero | sales stop
+PM.2 | 2 | An activity on the critical path has slack of | zero | one day | the whole project | any value
+PM.3 | 1 | Just in time aims to | keep very little stock | buy as much as possible | avoid suppliers | delay delivery
+PM.3 | 2 | Six Sigma aims for about how many defects per million? | 3.4 | 34 | 340 | 100
+PM.4 | 1 | A request to alter the agreed scope is handled by | change control | layoff | resource levelling | benchmarking
+PM.4 | 2 | Lessons learned are written mainly at | project close-out | kick off only | tender time | never
+PM.5 | 1 | Which matters most in choosing a plant site? | Access to raw material, labour and transport | The company logo | Office furniture | Website design
+PM.5 | 2 | Handover of a project means | giving the finished work to the client | hiring staff | opening a tender | first planning meeting
+RER.1 | 1 | A solar cell works on the | photovoltaic effect | Seebeck effect | Hall effect | Doppler effect
+RER.1 | 2 | Fill factor of a solar cell is maximum power divided by | Voc × Isc | area × time | Vm × Isc | light × mass
+RER.2 | 1 | A flat plate collector is mostly used to | heat water at low temperature | melt steel | make ice | charge phones
+RER.2 | 2 | A solar pond stores heat because | salty water at the bottom does not rise | it has ice on top | it is painted white | wind mixes it
+RER.3 | 1 | A hydrogen fuel cell gives electricity and | water | smoke | coal | ammonia
+RER.3 | 2 | An MHD generator moves a hot conducting gas through a | magnetic field | wooden pipe | water tank | glass filter
+RER.4 | 1 | By the Betz limit a wind turbine can take at most about | 59 percent of the wind power | 100 percent | 25 percent | 90 percent
+RER.4 | 2 | If wind speed doubles, the available power becomes | 8 times | 2 times | 4 times | half
+RER.5 | 1 | The main fuel gas in biogas is | methane | oxygen | nitrogen | helium
+RER.5 | 2 | OTEC uses the difference in ocean | temperature between surface and deep water | salt at two shores | colour | depth of fish
+OR.1 | 1 | The best answer of a linear program lies at | a corner point of the feasible region | the origin always | the middle of the region | outside the region
+OR.1 | 2 | The dual of a maximisation problem is a | minimisation problem | maximisation problem | transport problem | game
+OR.2 | 1 | The Hungarian method solves | assignment problems | queues | inventory | games
+OR.2 | 2 | A balanced transportation problem with m rows and n columns has how many basic cells? | m + n − 1 | m × n | m + n | m − n
+OR.3 | 1 | Kruskal's algorithm finds a | minimum spanning tree | maximum flow | critical path | saddle point
+OR.3 | 2 | Maximum flow in a network equals the | minimum cut | shortest path | number of nodes | longest path
+OR.4 | 1 | A game has a saddle point when | maximin equals minimax | both players lose | the value is zero | there are no rows
+OR.4 | 2 | For an M/M/1 queue with arrival rate 4 and service rate 5, utilisation is | 0.8 | 1.25 | 0.2 | 9
+OR.5 | 1 | EOQ gives the order size with the | lowest total inventory cost | highest stock | fastest delivery | fewest suppliers
+OR.5 | 2 | If yearly demand becomes 4 times, EOQ becomes | 2 times | 4 times | 16 times | half
+DTH.1 | 1 | The first stage of design thinking is | empathise | test | prototype | sell
+DTH.1 | 2 | Human centred design starts from | the needs of people | the newest technology | the lowest price | the competitor
+DTH.2 | 1 | An empathy map records what users | say, think, do and feel | pay, sign, order and return | weigh | download
+DTH.2 | 2 | A journey map shows | a user's steps and feelings over time | a road route | a team's salaries | code flow
+DTH.3 | 1 | During brainstorming you should first | collect many ideas without judging | reject bad ideas | choose the budget | write code
+DTH.3 | 2 | A persona is | a made-up person who represents real users | the project leader | a company logo | a legal document
+DTH.4 | 1 | Looking only for facts that support your belief is | confirmation bias | anchoring | empathy | deduction
+DTH.4 | 2 | Being influenced by the first number you hear is | anchoring | the halo effect | hindsight | logic
+DTH.5 | 1 | Attacking the person and not the argument is | ad hominem | a valid proof | induction | a premise
+DTH.5 | 2 | “All men are mortal. Socrates is a man. So Socrates is mortal” is | deductive reasoning | inductive reasoning | a fallacy | an analogy
+HS.1 | 1 | In this course an undivided society is based on | right understanding and mutual trust | one language | one market | equal income only
+HS.1 | 2 | Universal human order means harmony from | family to the whole world | village to city only | rich to richer | office to home
+HS.2 | 1 | Justice in a relationship leads to | mutual happiness | competition | fear | silence
+HS.2 | 2 | Feelings in a relationship are between | one self and another self | two bodies only | two companies | two machines
+HS.3 | 1 | The smallest unit of human order is the | family | nation | market | school
+HS.3 | 2 | From the family, order grows next to the | village or family group | world at once | army | stock market
+HS.4 | 1 | The programme of education and sanskar aims at | right understanding | only jobs | marks | control
+HS.4 | 2 | Exchange and storage in a humane society should be for | mutual fulfilment | hoarding | highest profit | waste
+HS.5 | 1 | A humane tradition continues mainly through | education and living example | force | advertising | laws only
+HS.5 | 2 | Transition to a humane society begins with | change in one's own understanding | new machines | more taxes | war
+ST.1 | 1 | “Are we building the product right?” describes | verification | validation | deployment | debugging
+ST.1 | 2 | A mistake in code that may cause wrong behaviour is a | fault | failure | test case | driver
+ST.2 | 1 | For a valid range of 1 to 100, boundary value testing would use | 0, 1, 100, 101 | 50 only | 20, 40, 60 | −500, 500
+ST.2 | 2 | Cyclomatic complexity of a flow graph with 9 edges and 7 nodes is | 4 | 2 | 16 | 3
+ST.3 | 1 | Regression testing is done | after the code is changed | before writing code | only once | by customers only
+ST.3 | 2 | Test case prioritisation means | running the most useful tests first | deleting old tests | writing longer tests | testing at night
+ST.4 | 1 | A dummy module that stands in for a called module is a | stub | driver | patch | build
+ST.4 | 2 | Top down integration mainly needs | stubs | drivers | compilers | users
+ST.5 | 1 | The smallest unit tested in object oriented code is usually the | class | line | package folder | comment
+ST.5 | 2 | Opening a site in Chrome, Firefox and Safari is | compatibility testing | load testing | mutation testing | unit testing
+DSYS.1 | 1 | Distributed systems do not have | a common global clock | networks | processes | messages
+DSYS.1 | 2 | Vector clocks are better than Lamport clocks because they | show whether two events are concurrent | use less memory | need no messages | give real time
+DSYS.2 | 1 | In token based mutual exclusion, a site may enter the critical section when it | has the token | has the highest ID | sends a reply | is idle
+DSYS.2 | 2 | Ricart-Agrawala needs how many messages per critical section for n sites? | 2(n − 1) | n | 3(n − 1) | n²
+DSYS.3 | 1 | Distributed shared memory gives programs | the feel of one shared memory | faster disks | no network | one CPU
+DSYS.3 | 2 | Byzantine agreement with unsigned messages and m faulty nodes needs at least | 3m + 1 nodes | 2m nodes | m + 1 nodes | m² nodes
+DSYS.4 | 1 | Saving the state of a process to restart from it later is | checkpointing | caching | paging | routing
+DSYS.4 | 2 | The domino effect in recovery means | one rollback forces many others | faster restart | a lost token | a full disk
+DSYS.5 | 1 | Two phase commit makes sure that | all sites commit or all abort | half the sites commit | no logs are kept | reads are fast
+DSYS.5 | 2 | Optimistic concurrency control checks for conflict | at the end, before commit | before each read | never | only at start
+QCOM.1 | 1 | A qubit can be in | a superposition of 0 and 1 | only 0 | only 1 | ten states at once by rule
+QCOM.1 | 2 | A pure single qubit state is drawn as a point on the | Bloch sphere | number line | truth table | K-map
+QCOM.2 | 1 | The Hadamard gate changes a zero state into | an equal superposition | a one state | an entangled pair | nothing
+QCOM.2 | 2 | Grover's search of N items needs about | √N steps | N steps | log N steps | N² steps
+QCOM.3 | 1 | Ion trap computers hold qubits in | charged atoms | glass wires | magnets on disk | transistors only
+QCOM.3 | 2 | Superconducting qubits must be kept | very cold | at room temperature | in water | in sunlight
+QCOM.4 | 1 | Loss of quantum information to the surroundings is | decoherence | cloning | teleportation | entangling
+QCOM.4 | 2 | A bit flip channel applies which gate by chance? | X | H | CNOT | T
+QCOM.5 | 1 | The no-cloning theorem says | an unknown quantum state cannot be copied exactly | qubits cannot move | gates cannot be reversed | noise is zero
+QCOM.5 | 2 | Shor's error correcting code uses how many physical qubits for one logical qubit? | 9 | 3 | 5 | 2
+MC.1 | 1 | Moving a live call from one cell to another is | handoff | paging | roaming fee | multiplexing
+MC.1 | 2 | Frequency reuse in cellular systems is possible because | cells far apart can use the same channels | every phone has its own band | signals never fade | all cells are equal
+MC.2 | 1 | The hidden terminal problem is reduced by | RTS and CTS | DNS | FTP | NAT
+MC.2 | 2 | In Mobile IP, the address that shows where the node is now is the | care-of address | home address | MAC address | loopback address
+MC.3 | 1 | Disconnected operation lets a mobile user | keep working on cached data | print faster | avoid login | use more power
+MC.3 | 2 | Copying data to a mobile device before it goes offline is called | hoarding | paging | hashing | carving
+MC.4 | 1 | A mobile agent is a program that | can move from one computer to another | runs only on phones | sells SIM cards | is always an app
+MC.4 | 2 | A main worry with mobile agents is | security of the host and the agent | screen size | ring tone | paper cost
+MC.5 | 1 | An ad hoc network works | without fixed base stations | only with towers | with one server | through cable
+MC.5 | 2 | AODV finds a route | only when it is needed | every second for all nodes | from a printed table | by GPS only
